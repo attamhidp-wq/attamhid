@@ -687,7 +687,7 @@ const P = (t: string, dir: "rtl" | "ltr") => t.split(/\n+/).filter((x) => x.trim
   `<p class="tx" dir="${dir}" style="margin:0 0 12px;font-size:16px;line-height:1.7;text-align:${dir === "rtl" ? "right" : "left"}">${esc(x)}</p>`).join("");
 type Tpl = { subject: string; titleAr: string; titleEn: string; dearAr: string; dearEn: string; ar: string; en: string; extraAr?: string; extraEn?: string; btn?: { url: string; ar: string; en: string }; noteAr?: string; noteEn?: string; from?: [string, string] };
 const FR = (t: Tpl): [string, string] => (t.from && t.from[0] && !/رئيس المعهد|President|Chairman/i.test(t.from.join(" ")) ? t.from : ["الإدارة العامة", "General Administration"]);
-const D_REG: [string, string] = ["قسم القبول والتسجيل", "Admission & Registration Department"], D_FIN: [string, string] = ["الإدارة المالية", "Finance Department"], D_MED: [string, string] = ["الإعلام والتواصل", "Media and Communication"];
+const D_REG: [string, string] = ["قسم القبول والتسجيل", "Admission and Registration Department"], D_FIN: [string, string] = ["الإدارة المالية", "Finance Department"], D_MED: [string, string] = ["الإعلام والتواصل", "Media and Communication"];
 async function render(t: Tpl) {
   const B = await brand();
   const btn = t.btn ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 16px"><tr><td align="center"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:${NV};border-radius:8px"><a href="${esc(t.btn.url)}" target="_blank" style="display:inline-block;padding:12px 24px;color:#ffffff;text-decoration:none;font-size:16px;font-weight:700;font-family:Tahoma,Arial,sans-serif"><span dir="rtl">${esc(t.btn.ar)}</span><br><span dir="ltr" style="font-size:14px;font-weight:600">${esc(t.btn.en)}</span></a></td></tr></table></td></tr></table>` : "";
@@ -878,11 +878,11 @@ async function staffRun(q: Array<Record<string, any>>) {
       if (!pre && !unitMails(String(r.data?.unit || "")).length) to = [...new Set([...to, ...central])];
       const rowsA: Array<[string, string]> = [["رقم الطلب", String(r.ref_id)], ["المتقدم", String(r.data?.name || "—")], ["البرنامج", p.ar], ["القسم", u.ar || "—"]];
       const rowsE: Array<[string, string]> = [["Application", String(r.ref_id)], ["Applicant", String(r.data?.name || "—")], ["Programme", p.en], ["Department", u.en || "—"]];
-      t = pre ? { subject: `قبول مبدئي بانتظار القرار النهائي — ${r.ref_id} / Provisional Acceptance Awaiting Final Decision`, titleAr: "قبول مبدئي من القسم", titleEn: "Provisional Acceptance by the Department", dearAr: "إدارة القبول والتسجيل", dearEn: "Admission and Registration Office",
-          ar: "قبل القسم الأكاديمي الطلب التالي قبولاً مبدئياً، وهو الآن بانتظار مراجعة الملف والقرار النهائي من إدارة القبول والتسجيل:", extraAr: card(rowsA, "rtl"),
+      t = pre ? { subject: `قبول مبدئي بانتظار القرار النهائي — ${r.ref_id} / Provisional Acceptance Awaiting Final Decision`, titleAr: "قبول مبدئي من القسم", titleEn: "Provisional Acceptance by the Department", dearAr: "قسم القبول والتسجيل", dearEn: "Admission and Registration Office",
+          ar: "قبل القسم الأكاديمي الطلب التالي قبولاً مبدئياً، وهو الآن بانتظار مراجعة الملف والقرار النهائي من قسم القبول والتسجيل:", extraAr: card(rowsA, "rtl"),
           en: "The academic department has provisionally accepted the following application. It now awaits file review and the final decision by the Admission and Registration Office:", extraEn: card(rowsE, "ltr"),
           btn: { url: adminUrl, ar: "فتح الطلب في بوابة الإدارة", en: "Open it in the admin portal" } }
-        : { subject: `طلب تسجيل جديد — ${p.ar} / New Application — ${p.en}`, titleAr: "طلب تسجيل جديد", titleEn: "New Application", dearAr: "رئاسة القسم وإدارة القبول والتسجيل", dearEn: "Head of Department and Admission Office",
+        : { subject: `طلب تسجيل جديد — ${p.ar} / New Application — ${p.en}`, titleAr: "طلب تسجيل جديد", titleEn: "New Application", dearAr: "رئاسة القسم وقسم القبول والتسجيل", dearEn: "Head of Department and Admission Office",
           ar: "وصل طلب تسجيل جديد، وهو الآن لدى القسم للمراجعة الأولية والقبول المبدئي:", extraAr: card(rowsA, "rtl"),
           en: "A new application has arrived and is now with the department for initial review and provisional acceptance:", extraEn: card(rowsE, "ltr"),
           btn: { url: adminUrl, ar: "مراجعة الطلب", en: "Review the application" } };
@@ -1076,7 +1076,7 @@ async function resetPw(token: string, password: string) {
         subject: "تم تغيير كلمة المرور — معهد التمهيد / Password Changed — At Tamhid", titleAr: "تم تغيير كلمة المرور", titleEn: "Your Password Was Changed",
         dearAr: dearA(p, a?.role === "student" ? "student" : "staff"), dearEn: dearE(p),
         ar: `تغيّرت كلمة المرور لحسابكم ذي الرقم ${r.ref_id} الآن. إن لم تكونوا أنتم من غيّرها فتواصلوا فوراً مع قسم القبول والتسجيل.`,
-        en: `The password for your account number ${r.ref_id} has just been changed. If this was not you, contact the Admission & Registration Department immediately.`,
+        en: `The password for your account number ${r.ref_id} has just been changed. If this was not you, contact the Admission and Registration Department immediately.`,
         btn: { url: B.base + "?p=" + encodeURIComponent(r.ref_id), ar: "الدخول إلى البوابة", en: "Sign in to the portal" } });
     }
   } catch { /* */ }
