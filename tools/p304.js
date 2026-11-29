@@ -151,6 +151,8 @@ X.exp311=exp311;
 function fix(h,c){if(typeof h!=='string')return h;
  if(c&&(c.type==='exp'||c.type==='frec')&&(W.__exp311===1||(X.cfg311&&X.cfg311.exp))){var hx=exp311(c);if(hx)h=hx}
  if(/^(dgrad|gtr)$/.test(c&&c.type||''))h=noMail(h);
+ /* v314: فصل القبول المعدّل يُكتب كما قرّرته الإدارة في الخطاب */
+ if(c&&c.type==='acc'&&c.adm314){h=h.split(/(<[^>]+>)/).map(function(p){return p.charAt(0)==='<'?p:p.replace(/الفصل الدراسي (?:الأول|الثاني|الثالث|الصيفي) من العام الدراسي [\d٠-٩]{4}\s*هـ\s*\([\d٠-٩]{4}\/[\d٠-٩]{4}\s*م\)/g,c.adm314)}).join('')}
  try{h=names311(h);h=noLine311(h);h=cc311(h);h=noSeal311(h,c);h=qr311(h,c)}catch(e){console.error('v311',e)}
  /* v309: أرقام عربية في النص العربي في كل الوثائق */
  if(c&&c.lang!=='en'&&!(c.type==='dgrad'&&ON()&&h.indexOf('g8x')>=0))h=arDigits(h);

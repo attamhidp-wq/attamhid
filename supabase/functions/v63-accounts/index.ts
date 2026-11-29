@@ -68,7 +68,7 @@ function transport() {
   return tx;
 }
 
-type Att = { filename?: string; content?: string; content_type?: string; content_id?: string };
+type Att = { filename?: string; content?: string; content_type?: string; content_id?: string; gh?: string; k?: string };
 type MailIn = { to?: string; subject?: string; html?: string; text?: string; cred_with?: string; cred_with_text?: string; pw?: string; cred_without?: string; cred_without_text?: string; from_name?: string; reply_to?: string; attachments?: Att[] };
 
 // v83: إن كانت لصاحب الرسالة كلمة مرور أولى سارية تُدرج من الخادم ({{PW}})، وإلا نص «بدون كلمة مرور»
@@ -153,6 +153,10 @@ async function bouncedTwice(to: string): Promise<boolean> {
   } catch { return false; }
 }
 async function deliver(b: MailIn & { cur?: boolean }): Promise<Sent> {
+  // v314: رسالة بقالب الخادم المعتمد (tpl) ومرفقات مشفّرة تُجلب من المستودع وتُفك هنا فقط
+  const tp = (b as { tpl?: Tpl }).tpl;
+  if (tp && typeof tp === "object") { const r = await render(tp); b = { ...b, html: r.html, text: r.text, attachments: [...r.attachments, ...(b.attachments || [])] }; }
+  if ((b.attachments || []).some((a) => a && a.gh)) b = { ...b, attachments: await Promise.all((b.attachments || []).map(ghAtt)) };
   if (await bouncedTwice(String(b.to || ""))) throw new Error("suppressed: موقوف تلقائياً — ارتدّ البريد إلى هذا العنوان مرتين؛ صحّح العنوان في ملف صاحبه");
   const { html, text } = compose(b);
   const name = String(b.from_name || "معهد التمهيد").replace(/["<>\r\n]/g, "").slice(0, 120);
@@ -180,6 +184,17 @@ async function deliver(b: MailIn & { cur?: boolean }): Promise<Sent> {
 
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
+async function ghAtt(a: Att): Promise<Att> {
+  if (!a || !a.gh || !a.k || !/^[A-Za-z0-9_./-]+$/.test(a.gh) || !/^[0-9a-f]{64}$/.test(a.k)) return a;
+  const r = await fetch("https://raw.githubusercontent.com/attamhidp-wq/attamhid/main/" + a.gh);
+  if (!r.ok) throw new Error("att fetch " + r.status);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  const kb = new Uint8Array(a.k.match(/../g)!.map((h) => parseInt(h, 16)));
+  const key = await crypto.subtle.importKey("raw", kb, "AES-GCM", false, ["decrypt"]);
+  const pt = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12)));
+  let bin = ""; for (let i = 0; i < pt.length; i += 32768) bin += String.fromCharCode(...pt.subarray(i, i + 32768));
+  return { filename: a.filename, content: btoa(bin), content_type: a.content_type || "application/pdf" };
+}
 async function retryDue() {
   if (!ON) return { error: "mail_off" };
   const { data } = await admin.from("v63_mail_log").select("id,payload,attempts").eq("status", "failed").lt("attempts", 5).not("payload", "is", null).order("at").limit(20);
