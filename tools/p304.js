@@ -1,0 +1,35 @@
+/* =====================================================================
+   v304 — شهادة التخرج والسجل الأكاديمي (نموذج للاعتماد):
+   1) لا بريد إلكتروني في شهادة التخرج ولا في السجل الأكاديمي.
+   2) تخفيف اسم المعهد المائي والشعار الخلفي ليظهر النص الأصلي واضحاً.
+   3) تكبير النص الأصلي درجة ونصفاً.
+   4) ترويسة متناسقة: ثلاثة أسطر بالعربية مقابل ثلاثة بالإنجليزية بالمقاس والتباعد نفسيهما.
+   يعمل على المعاينة فقط حتى الاعتماد (W.__g8v304=1)، ثم يصبح الافتراضي. لا بيانات شخصية.
+   ===================================================================== */
+(function(){try{
+var W=window,X=W.V51;if(!X)return;
+var ON=function(){return W.__g8v304===1||W.__g8v304===true||(X.cfg304&&X.cfg304.on)};
+var MAIL=/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
+function noMail(h){
+ h=h.replace(/<a[^>]+href="mailto:[^"]*"[^>]*>[\s\S]*?<\/a>/gi,'');
+ return h.split(/(<[^>]+>)/).map(function(p){return p.charAt(0)==='<'?p:p.replace(MAIL,'')}).join('')}
+var P='.g5.g8.g8x.g8x ';
+var CSS=P+'.x-wm{opacity:.045!important}'+P+'.i-wm.i-wm304{opacity:1!important;filter:none!important;mix-blend-mode:normal!important;animation:none!important}'+P+'.i-wm.i-wm304,'+P+'.i-wm.i-wm304 *{color:rgba(31,45,61,.045)!important;text-shadow:none!important;-webkit-text-stroke:0!important}'+P+'.x-wm2,'+P+'.g8-wmt{display:none!important}'+
+ P+'.x-lg{opacity:.06!important}'+P+'.g8-wml{opacity:.05!important}'+P+'.x-md{opacity:.3!important}'+
+ P+'.g8-ha,'+P+'.g8-he{top:28px!important;line-height:36px!important}'+
+ P+'.g8-ha>div{font-size:22px!important;line-height:36px!important}'+P+'.g8-ha>div:first-child{font-size:28px!important;font-weight:700!important}'+
+ P+'.g8-he>div{font-size:17px!important;line-height:36px!important;white-space:nowrap;font-family:Tinos,\'Times New Roman\',serif!important;font-weight:700!important}'+P+'.g8-he>div:first-child{font-size:22px!important;letter-spacing:.3px}'+
+ P+'.ftb4 .fm.m{display:none!important}';
+function head(h){
+ return h.replace(/(<div class="g8-he"[^>]*>)<div>([^<]*)<\/div><div>([^<]*)<\/div><div>Admission &amp;<\/div><div>Registration Department<\/div>/,'$1<div>$2</div><div>$3</div><div>Admission &amp; Registration Department</div>')}
+function bump(h){
+ return h.replace(/(<div class="g8-r[ae](?: [a-z]+)?" style="top:[\d.]+px;font-size:)([\d.]+)px/g,function(m,a,n){n=+n;if(n>=24)return m;return a+(n+1.5).toFixed(1)+'px'})}
+function fix(h,c){if(typeof h!=='string')return h;
+ if(/^(dgrad|gtr)$/.test(c&&c.type||''))h=noMail(h);
+ if(!ON()||!c||c.type!=='dgrad'||h.indexOf('g8x')<0)return h;
+ h=head(bump(h)).replace('class="i-wm"','class="i-wm i-wm304"');
+ return h.replace(/(<div class="g5 g8[^"]*")/,'<style data-css304>'+CSS+'</style>$1')}
+X.g8fix304=fix;
+try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v304){var f=function(c){var h=_ch.apply(this,arguments);try{h=fix(h,c)}catch(e){console.error('v304',e)}return h};
+ for(var k in _ch)try{f[k]=_ch[k]}catch(e){}f.__v304=1;certHTML=f;try{W.certHTML=f}catch(e){}}}catch(e){console.error('v304 wrap',e)}
+}catch(e){console.error('v304',e)}})();
