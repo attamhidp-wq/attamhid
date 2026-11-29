@@ -19542,7 +19542,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v305';
+window.__BUILD__='v306';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24778,7 +24778,10 @@ try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v303){var f=
 var W=window,X=W.V51;if(!X)return;
 var ON=function(){return W.__g8v304===1||W.__g8v304===true||(X.cfg304&&X.cfg304.on)};
 var MAIL=/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
+var URLX=/(https?:\/\/)?(www\.)?attamhid\.com[^\s<]*/gi;
 function noMail(h){
+ /* v306: لا رابط ولا بريد في شهادة التخرج والسجل الأكاديمي */
+ h=h.split(/(<[^>]+>)/).map(function(p){return p.charAt(0)==='<'?p:p.replace(URLX,'')}).join('').replace(/<b[^>]*>\s*<\/b>/g,'').replace(/<a[^>]+href="https?:\/\/[^"]*attamhid[^"]*"[^>]*>\s*<\/a>/gi,'');
  h=h.replace(/<a[^>]+href="mailto:[^"]*"[^>]*>[\s\S]*?<\/a>/gi,'');
  return h.split(/(<[^>]+>)/).map(function(p){return p.charAt(0)==='<'?p:p.replace(MAIL,'')}).join('')}
 var P='.g5.g8.g8x.g8x ';

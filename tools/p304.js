@@ -10,7 +10,10 @@
 var W=window,X=W.V51;if(!X)return;
 var ON=function(){return W.__g8v304===1||W.__g8v304===true||(X.cfg304&&X.cfg304.on)};
 var MAIL=/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
+var URLX=/(https?:\/\/)?(www\.)?attamhid\.com[^\s<]*/gi;
 function noMail(h){
+ /* v306: لا رابط ولا بريد في شهادة التخرج والسجل الأكاديمي */
+ h=h.split(/(<[^>]+>)/).map(function(p){return p.charAt(0)==='<'?p:p.replace(URLX,'')}).join('').replace(/<b[^>]*>\s*<\/b>/g,'').replace(/<a[^>]+href="https?:\/\/[^"]*attamhid[^"]*"[^>]*>\s*<\/a>/gi,'');
  h=h.replace(/<a[^>]+href="mailto:[^"]*"[^>]*>[\s\S]*?<\/a>/gi,'');
  return h.split(/(<[^>]+>)/).map(function(p){return p.charAt(0)==='<'?p:p.replace(MAIL,'')}).join('')}
 var P='.g5.g8.g8x.g8x ';
