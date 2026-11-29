@@ -2,7 +2,7 @@
    v303 — الوثائق الرسمية:
    1) الصيغة بحسب الجنس تلقائياً: الطالب/الطالبة، المذكور/المذكورة، طلبه/طلبها ... بحسب جنس صاحب الوثيقة
       المسجّل (الطلاب، هيئة التدريس، الموظفون، المتقدمون)، فلا تظهر صيغ مزدوجة مثل «الطالب/ـة».
-   2) ختم رئيس المعهد يُستعمل مع توقيعه في الخطابات والشهادات (قرار الإدارة 29 نوفمبر 2026).
+   2) (أُلغي في v305: الختم في السجل الأكاديمي وحده، وبقية الوثائق بالتوقيع فقط.)
    لا بيانات شخصية في الشيفرة.
    ===================================================================== */
 (function(){try{
@@ -41,6 +41,6 @@ function withHolder(c,fn){var undo=[];try{if(c&&(c.uid||c.sid)&&c.name){var id=S
  if(k==='m'){S.v51=S.v51||{};S.v51.members=S.v51.members||[];L=S.v51.members}else if(k==='s'){S.students=S.students||[];L=S.students}else{S.faculty=S.faculty||[];L=S.faculty}
  if(!L.some(function(o){return o&&String(o.id)===id})){var o={id:id,name:c.name,nameEn:c.nameEn||'',sex:c.sex||'',title:c.pTitle||'',titleEn:c.pTitleEn||'',kind:'admin',active:1,progName:c.progName||'',_tmp303:1};L.push(o);undo.push([L,o])}}}catch(e){}
  try{return fn()}finally{undo.forEach(function(u){var i=u[0].indexOf(u[1]);if(i>=0)u[0].splice(i,1)})}}
-try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v303){var f=function(c){var self=this,args=arguments;var h=withHolder(c,function(){return _ch.apply(self,args)});try{h=seal(h)}catch(e){}try{h=gender(h,sexOf(c))}catch(e){}return h};
+try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v303){var f=function(c){var self=this,args=arguments;var h=withHolder(c,function(){return _ch.apply(self,args)});/* v305: لا ختم إلا في السجل الأكاديمي */try{h=gender(h,sexOf(c))}catch(e){}return h};
  for(var k in _ch)try{f[k]=_ch[k]}catch(e){}f.__v303=1;certHTML=f;try{W.certHTML=f}catch(e){}}}catch(e){console.error('v303 wrap',e)}
 }catch(e){console.error('v303',e)}})();

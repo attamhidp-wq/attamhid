@@ -19542,7 +19542,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v304';
+window.__BUILD__='v305';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24722,7 +24722,7 @@ if(typeof _gb==='function'&&!_gb.__v302){W.gradBox=function(){var h=_gb.apply(th
    v303 — الوثائق الرسمية:
    1) الصيغة بحسب الجنس تلقائياً: الطالب/الطالبة، المذكور/المذكورة، طلبه/طلبها ... بحسب جنس صاحب الوثيقة
       المسجّل (الطلاب، هيئة التدريس، الموظفون، المتقدمون)، فلا تظهر صيغ مزدوجة مثل «الطالب/ـة».
-   2) ختم رئيس المعهد يُستعمل مع توقيعه في الخطابات والشهادات (قرار الإدارة 29 نوفمبر 2026).
+   2) (أُلغي في v305: الختم في السجل الأكاديمي وحده، وبقية الوثائق بالتوقيع فقط.)
    لا بيانات شخصية في الشيفرة.
    ===================================================================== */
 (function(){try{
@@ -24761,7 +24761,7 @@ function withHolder(c,fn){var undo=[];try{if(c&&(c.uid||c.sid)&&c.name){var id=S
  if(k==='m'){S.v51=S.v51||{};S.v51.members=S.v51.members||[];L=S.v51.members}else if(k==='s'){S.students=S.students||[];L=S.students}else{S.faculty=S.faculty||[];L=S.faculty}
  if(!L.some(function(o){return o&&String(o.id)===id})){var o={id:id,name:c.name,nameEn:c.nameEn||'',sex:c.sex||'',title:c.pTitle||'',titleEn:c.pTitleEn||'',kind:'admin',active:1,progName:c.progName||'',_tmp303:1};L.push(o);undo.push([L,o])}}}catch(e){}
  try{return fn()}finally{undo.forEach(function(u){var i=u[0].indexOf(u[1]);if(i>=0)u[0].splice(i,1)})}}
-try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v303){var f=function(c){var self=this,args=arguments;var h=withHolder(c,function(){return _ch.apply(self,args)});try{h=seal(h)}catch(e){}try{h=gender(h,sexOf(c))}catch(e){}return h};
+try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v303){var f=function(c){var self=this,args=arguments;var h=withHolder(c,function(){return _ch.apply(self,args)});/* v305: لا ختم إلا في السجل الأكاديمي */try{h=gender(h,sexOf(c))}catch(e){}return h};
  for(var k in _ch)try{f[k]=_ch[k]}catch(e){}f.__v303=1;certHTML=f;try{W.certHTML=f}catch(e){}}}catch(e){console.error('v303 wrap',e)}
 }catch(e){console.error('v303',e)}})();
 </script>
@@ -24782,12 +24782,12 @@ function noMail(h){
  h=h.replace(/<a[^>]+href="mailto:[^"]*"[^>]*>[\s\S]*?<\/a>/gi,'');
  return h.split(/(<[^>]+>)/).map(function(p){return p.charAt(0)==='<'?p:p.replace(MAIL,'')}).join('')}
 var P='.g5.g8.g8x.g8x ';
-var CSS=P+'.x-wm{opacity:.045!important}'+P+'.i-wm.i-wm304{opacity:1!important;filter:none!important;mix-blend-mode:normal!important;animation:none!important}'+P+'.i-wm.i-wm304,'+P+'.i-wm.i-wm304 *{color:rgba(31,45,61,.045)!important;text-shadow:none!important;-webkit-text-stroke:0!important}'+P+'.x-wm2,'+P+'.g8-wmt{display:none!important}'+
- P+'.x-lg{opacity:.06!important}'+P+'.g8-wml{opacity:.05!important}'+P+'.x-md{opacity:.3!important}'+
+var CSS=P+'.x-wm{opacity:.045!important}'+P+'.i-wm.i-wm304{opacity:1!important;filter:none!important;mix-blend-mode:normal!important;animation:none!important}'+P+'.i-wm.i-wm304,'+P+'.i-wm.i-wm304 *{color:rgba(31,45,61,.075)!important;text-shadow:none!important;-webkit-text-stroke:0!important}'+P+'.x-wm2,'+P+'.g8-wmt{display:none!important}'+
+ P+'.x-lg{opacity:.12!important}'+P+'.g8-wml{opacity:.05!important}'+P+'.x-md{opacity:.45!important}'+
  P+'.g8-ha,'+P+'.g8-he{top:28px!important;line-height:36px!important}'+
  P+'.g8-ha>div{font-size:22px!important;line-height:36px!important}'+P+'.g8-ha>div:first-child{font-size:28px!important;font-weight:700!important}'+
  P+'.g8-he>div{font-size:17px!important;line-height:36px!important;white-space:nowrap;font-family:Tinos,\'Times New Roman\',serif!important;font-weight:700!important}'+P+'.g8-he>div:first-child{font-size:22px!important;letter-spacing:.3px}'+
- P+'.ftb4 .fm.m{display:none!important}';
+ P+'.g8-ha{right:110px!important;width:330px!important;text-align:center!important}'+P+'.g8-he{left:110px!important;width:330px!important;text-align:center!important}'+P+'.g8-hc{top:22px!important}'+P+'.g8-hc .g6-bs{margin-bottom:4px!important}'+P+'.g8-hc .g8-lg{height:54px!important;width:auto!important;margin:0 0 8px!important}'+P+'.g8-hc .ti{font:700 33px/1.55 "Aref Ruqaa",serif!important;letter-spacing:0!important;word-spacing:6px!important;margin:0!important;white-space:nowrap}'+P+'.g8-hc .tie{margin-top:9px!important}'+P+'.ftb4 .fm.m{display:none!important}';
 function head(h){
  return h.replace(/(<div class="g8-he"[^>]*>)<div>([^<]*)<\/div><div>([^<]*)<\/div><div>Admission &amp;<\/div><div>Registration Department<\/div>/,'$1<div>$2</div><div>$3</div><div>Admission &amp; Registration Department</div>')}
 function bump(h){
