@@ -24799,7 +24799,10 @@ function fix(h,c){if(typeof h!=='string')return h;
  if(/^(dgrad|gtr)$/.test(c&&c.type||''))h=noMail(h);
  if(!ON()||!c||c.type!=='dgrad'||h.indexOf('g8x')<0)return h;
  h=head(bump(h)).replace('class="i-wm"','class="i-wm i-wm304"');
- return h.replace(/(<div class="g5 g8[^"]*")/,'<style data-css304>'+CSS+'</style>$1')}
+ var CL=W.__g8col304||(X.cfg304&&X.cfg304.col)||'a',CC='';
+ if(CL==='a')CC=P+'.g8-in,'+P+'.g8-in *:not(img):not(svg):not(path),'+P+'.x-vu,'+P+'.x-vu *{color:#1B3567!important;-webkit-text-fill-color:#1B3567!important}';
+ if(CL==='b')CC=P+'.g8-in,'+P+'.g8-in *:not(img):not(svg):not(path),'+P+'.x-vu,'+P+'.x-vu *{color:#1F4E9A!important;-webkit-text-fill-color:#1F4E9A!important}';
+ return h.replace(/(<div class="g5 g8[^"]*")/,'<style data-css304>'+CSS+CC+'</style>$1')}
 X.g8fix304=fix;
 try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v304){var f=function(c){var h=_ch.apply(this,arguments);try{h=fix(h,c)}catch(e){console.error('v304',e)}return h};
  for(var k in _ch)try{f[k]=_ch[k]}catch(e){}f.__v304=1;certHTML=f;try{W.certHTML=f}catch(e){}}}catch(e){console.error('v304 wrap',e)}
