@@ -24797,14 +24797,21 @@ function bump(h){
  return h.replace(/(<div class="g8-r[ae](?: [a-z]+)?" style="top:[\d.]+px;font-size:)([\d.]+)px/g,function(m,a,n){n=+n;if(n>=24)return m;return a+(n+1.5).toFixed(1)+'px'})}
 
 /* v306: شريط زخرفي هندسي رسمي بلون الشهادة نفسه بدل القبة */
-function top306(){var W0=1123,N='#0B1F4A',o='',y=14,s=26,r=6.5;
- function st(cx,cy,r){var p=[];for(var i=0;i<16;i++){var a=Math.PI/8*i-Math.PI/2,R=i%2?r*.62:r;p.push((cx+R*Math.cos(a)).toFixed(2)+','+(cy+R*Math.sin(a)).toFixed(2))}return '<polygon points="'+p.join(' ')+'" fill="none" stroke="'+N+'" stroke-opacity=".5" stroke-width=".8"/>'}
- o+='<rect x="0" y="0" width="'+W0+'" height="3" fill="'+N+'" opacity=".9"/><rect x="0" y="5" width="'+W0+'" height=".8" fill="'+N+'" opacity=".55"/>';
- for(var x=s/2;x<W0;x+=s){o+=st(x,y,r)+'<circle cx="'+x+'" cy="'+y+'" r="1.6" fill="'+N+'" fill-opacity=".45"/>';
-  var mx=x+s/2;o+='<path d="M'+(mx-5)+','+y+'L'+mx+','+(y-4)+'L'+(mx+5)+','+y+'L'+mx+','+(y+4)+'Z" fill="'+N+'" fill-opacity=".28"/>'}
- o+='<rect x="0" y="'+(y+11)+'" width="'+W0+'" height=".8" fill="'+N+'" opacity=".55"/><rect x="0" y="'+(y+13.5)+'" width="'+W0+'" height=".5" fill="'+N+'" opacity=".3"/>';
- var sv='<svg width="100%" height="30" viewBox="0 0 '+W0+' 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+o+'</svg>';
- return '<div class="i-top306" style="position:absolute;left:0;top:0;width:100%;height:30px;pointer-events:none">'+sv+'</div><div class="i-bot306" style="position:absolute;left:0;bottom:0;width:100%;height:30px;pointer-events:none;transform:scaleY(-1)">'+sv+'</div>'}
+function top306(){var W0=1123,H0=794,N='#0B1F4A',D=W.__g8dec304||(X.cfg304&&X.cfg304.dec)||'a';
+ function st(cx,cy,r,op){var p=[];for(var i=0;i<16;i++){var a=Math.PI/8*i-Math.PI/2,R=i%2?r*.62:r;p.push((cx+R*Math.cos(a)).toFixed(2)+','+(cy+R*Math.sin(a)).toFixed(2))}return '<polygon points="'+p.join(' ')+'" fill="#eef1f6" stroke="'+N+'" stroke-opacity="'+(op||.5)+'" stroke-width=".8"/>'}
+ function dm(cx,cy,h,vert){return vert?'<path d="M'+cx+','+(cy-5)+'L'+(cx+4)+','+cy+'L'+cx+','+(cy+5)+'L'+(cx-4)+','+cy+'Z" fill="'+N+'" fill-opacity=".28"/>':'<path d="M'+(cx-5)+','+cy+'L'+cx+','+(cy-4)+'L'+(cx+5)+','+cy+'L'+cx+','+(cy+4)+'Z" fill="'+N+'" fill-opacity=".28"/>'}
+ function ln(x,y,w,h,op){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+N+'" opacity="'+op+'"/>'}
+ var o='';
+ if(D==='a'){var y=14,s=26,r=6.5;var b=ln(0,0,W0,3,.9)+ln(0,5,W0,.8,.55);for(var x=s/2;x<W0;x+=s)b+=st(x,y,r)+dm(x+s/2,y);b+=ln(0,y+9,W0,.8,.55)+ln(0,y+11.5,W0,.5,.3);
+  o=b+'<g transform="translate(0,'+H0+') scale(1,-1)">'+b+'</g>'}
+ if(D==='b'){var i1=16,i2=22;o=ln(0,0,W0,H0,0).replace('opacity="0"','opacity="0"')+
+  '<rect x="'+i1+'" y="'+i1+'" width="'+(W0-2*i1)+'" height="'+(H0-2*i1)+'" fill="none" stroke="'+N+'" stroke-opacity=".85" stroke-width="2.2"/>'+
+  '<rect x="'+i2+'" y="'+i2+'" width="'+(W0-2*i2)+'" height="'+(H0-2*i2)+'" fill="none" stroke="'+N+'" stroke-opacity=".45" stroke-width=".7"/>';
+  [[i1,i1],[W0-i1,i1],[i1,H0-i1],[W0-i1,H0-i1]].forEach(function(c){o+=st(c[0],c[1],15,.75)+st(c[0],c[1],8.5,.55)+'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="2" fill="'+N+'" fill-opacity=".6"/>'});
+  [[W0/2,i1],[W0/2,H0-i1]].forEach(function(c){o+=dm(c[0]-14,c[1])+st(c[0],c[1],7,.6)+dm(c[0]+14,c[1])})}
+ if(D==='c'){var s2=26,cx1=22,cx2=W0-22;function col(cx){var g=ln(cx-12,0,.8,H0,.55)+ln(cx+11.2,0,.8,H0,.55)+ln(cx-15,0,.5,H0,.3)+ln(cx+14.5,0,.5,H0,.3);for(var yy=s2/2;yy<H0;yy+=s2)g+=st(cx,yy,6.5)+dm(cx,yy+s2/2,0,1);return g}
+  o=col(cx1)+col(cx2)+ln(0,0,W0,3,.9)+ln(0,H0-3,W0,3,.9)}
+ return '<div class="i-top306" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><svg width="100%" height="100%" viewBox="0 0 '+W0+' '+H0+'" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+o+'</svg></div>'}
 function fix(h,c){if(typeof h!=='string')return h;
  if(/^(dgrad|gtr)$/.test(c&&c.type||''))h=noMail(h);
  if(!ON()||!c||c.type!=='dgrad'||h.indexOf('g8x')<0)return h;
