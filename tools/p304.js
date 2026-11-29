@@ -75,8 +75,82 @@ function arDigits(h){try{var d=document.createElement('div');d.innerHTML=h;var A
  var w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=w.nextNode())L.push(n);
  L.forEach(function(t){if(!/[0-9]/.test(t.nodeValue))return;var p=t.parentNode;if(!p||/^(STYLE|SCRIPT)$/.test(p.nodeName))return;var b=p.closest?p.closest('p,td,th,li,div'):p;var tx=(b||p).textContent||'';if(AR.test(tx)&&!LA.test(tx)){var v=t.nodeValue.replace(/(^|[^0-9.])([0-9]+)\s*ساعة(?![\u0621-\u064A])/g,function(m,a,n){n=+n;return a+(n===1?'ساعة واحدة':n===2?'ساعتان':(n>=3&&n<=10?n+' ساعات':n+' ساعة'))}),fr=document.createDocumentFragment(),last=0;v.replace(/[0-9][0-9\/.\-]*[0-9]|[0-9]/g,function(tok,i){if(i>last)fr.appendChild(document.createTextNode(v.slice(last,i)));var sp=document.createElement('span');sp.className='ad307';sp.textContent=tok.replace(/([0-9])\.([0-9])/g,'$1\u066B$2').replace(/[0-9]/g,function(x){return M[+x]});fr.appendChild(sp);last=i+tok.length;return tok});if(last<v.length)fr.appendChild(document.createTextNode(v.slice(last)));p.replaceChild(fr,t)}});
  return d.innerHTML}catch(e){return h}}
+
+/* v311: تسميات الجهات الموحّدة، وملف الإدارة المركزية أولاً في «صورة مع التحية»، وإطار محدد لرمز التحقق */
+var NAMES311=[[/إدارة القبول والتسجيل|عمادة القبول والتسجيل/g,'قسم القبول والتسجيل'],[/إدارة شؤون أعضاء هيئة التدريس/g,'قسم شؤون أعضاء هيئة التدريس'],[/إدارة شؤون الموظفين/g,'قسم شؤون الموظفين'],[/إدارة شؤون الطلاب/g,'قسم شؤون الطلاب'],
+ [/Admission\s*(?:&amp;|&|and)\s*Registration(?:\s+Department)?/g,'Admission and Registration Department'],[/Student Affairs(?:\s+Department)?/g,'Student Affairs Department']];
+function names311(h){return h.split(/(<[^>]+>)/).map(function(p){if(p.charAt(0)==='<')return p;NAMES311.forEach(function(r){p=p.replace(r[0],r[1])});return p}).join('')}
+function cc311(h){return h.replace(/(صورة مع التحية إلى\s*:?\s*<\/b>\s*<br\s*\/?>)(?!\s*- ملف الإدارة المركزية)/g,'$1- ملف الإدارة المركزية.<br>')}
+var BOX='display:inline-flex;align-items:center;gap:8px;border:1px solid #14284B;border-radius:6px;padding:4px 10px 4px 4px;background:#fff;vertical-align:middle;flex:none';
+function qr311(h,c){if(h.indexOf('مسح الرمز')<0)return h;try{var d=document.createElement('div');d.innerHTML=h;
+ if(c&&c.type==='dgrad'){var q=d.querySelector('img.g8-qr');if(q&&!q.closest('.qrbox311')){var b=document.createElement('div');b.className='qrbox311';b.setAttribute('style',BOX+';margin-top:4px');q.parentNode.insertBefore(b,q);q.setAttribute('style','display:block;width:52px;height:52px;border:0;margin:0;padding:0');b.appendChild(q);var s=document.createElement('div');s.setAttribute('style','font:700 10.5px/1.45 Tinos,serif;text-align:center');s.innerHTML='<div style="font-family:Amiri,serif;font-size:12px">للتحقق امسح الرمز</div><div>Scan to verify</div>';b.appendChild(s);var v=d.querySelector('.x-vu');if(v)v.style.display='none'}return d.innerHTML}
+ [].slice.call(d.querySelectorAll('b,strong')).forEach(function(b){var t=(b.textContent||'').trim();if(!/^للتحقق/.test(t)||t.indexOf('مسح الرمز')<0||b.closest('.qrbox311'))return;var tb=b.parentElement,row=tb&&tb.parentElement;if(!row)return;var img=null,k=tb.previousElementSibling;while(k){if(k.tagName==='IMG'){img=k;break}k=k.previousElementSibling}if(!img)return;
+  var box=document.createElement('div');box.className='qrbox311';box.setAttribute('style',BOX);row.insertBefore(box,img);box.appendChild(img);var cap=document.createElement('div');cap.setAttribute('style','font-size:12.5px;line-height:1.5;font-weight:700');cap.appendChild(b);box.appendChild(cap);
+  var f=tb.firstChild;while(f&&(f.nodeType===3&&!f.nodeValue.trim()||f.nodeName==='BR')){var nx=f.nextSibling;tb.removeChild(f);f=nx}if(!tb.textContent.trim())tb.parentNode.removeChild(tb)});
+ return d.innerHTML}catch(e){return h}}
+function noSeal311(h,c){if(c&&c.type==='appt'){h=h.replace(/<img[^>]*right:-52px;top:-18px;width:88px[^>]*>/g,'');h=h.replace('position:absolute;top:842px;right:64px;','position:absolute;top:812px;right:64px;').replace(/(top:812px;right:64px;[^"]*?)line-height:1\.7/,'$1line-height:1.5')}return h}
+
+/* v311: النموذج الجديد لشهادة الخبرة وخطاب التوصية لأعضاء هيئة التدريس والإداريين (معاينة حتى الاعتماد: W.__exp311=1) */
+function exp311(c){try{
+ var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]})};
+ var id=String(c.uid||''),L1=[].concat(S.faculty||[],(S.v51&&S.v51.members)||[]),o=L1.find(function(x){return String(x.id)===id})||{};
+ var STF=/^2/.test(id),a=Object.assign({},o.adm||{},o.appt64||{},c.ap64||{});
+ var F=(X.sex303?X.sex303(c):'')==='f',w=function(m,f){return F?f:m};
+ var nm=c.name||o.name||'',ne=c.nameEn||o.nameEn||'';
+ var rank=a.rank||a.title||o.title||c.pTitle||o.role||'',dept=a.dept||a.unitAr||o.unitAr||'الإدارة المركزية';
+ var st=c.from||a.start||o.start||'',to=c.to||new Date().toISOString().slice(0,10);
+ var dmy=function(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||''));return m?m[3]+'/'+m[2]+'/'+m[1]:''};
+ var hij=function(d){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(d)).replace(/\s*AH/,'').replace(/(\d+)\/(\d+)\/(\d+)/,function(_,mm,dd,yy){return dd+'/'+mm+'/'+yy})}catch(e){return ''}};
+ var mons=0;try{var A=new Date(st),B=new Date(to);mons=(B.getFullYear()-A.getFullYear())*12+(B.getMonth()-A.getMonth());if(B.getDate()<A.getDate())mons--}catch(e){}
+ var yy=Math.floor(mons/12),mm=mons%12,dur=(yy?(yy===1?'سنة واحدة':yy===2?'سنتان':yy<=10?yy+' سنوات':yy+' سنة'):'')+(yy&&mm?' و':'')+(mm?(mm===1?'شهر واحد':mm===2?'شهران':mm<=10?mm+' أشهر':mm+' شهراً'):'');
+ var duties=String(a.duties||'').split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);
+ var AB=['أ','ب','ج','د','هـ','و','ز','ح','ط','ي'];
+ var REC=c.type==='frec'||c.k311==='rec';
+ var lg='';try{lg=LOGO}catch(e){}
+ var sg=(c.v51&&c.v51.sg&&c.v51.sg[0])||{n:'أ. المفتي منير الإسلام بن معيذ الدين',t:'رئيس المعهد'};
+ var sig='';try{var IO=X.imgOf||(window.__c51&&__c51.imgOf);sig=IO&&sg.img?IO(sg.img):''}catch(e){}if(!sig)sig='img/sig-f4f02376.webp';
+ var ver='';try{ver=X.qrV64?X.qrV64(c.rec):'https://attamhid.com/?v='+encodeURIComponent(c.rec)}catch(e){}
+ var QV='';try{QV=qr(ver)}catch(e){}
+ var Ar="font-family:Amiri,'Traditional Arabic',serif",En="font-family:Tinos,'Times New Roman',serif",NV='#14284B';
+ var unit=STF?'قسم شؤون الموظفين':'قسم شؤون أعضاء هيئة التدريس',unitE=STF?'Staff Affairs Department':'Faculty Affairs Department';
+ var AD=function(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})};var row=function(k,v,full){return v?'<div style="'+(full?'grid-column:1 / -1;':'')+'padding:3px 10px;border-bottom:1px solid #e3e8ef;line-height:1.7"><b style="color:'+NV+';display:inline-block;min-width:96px">'+k+'</b>: '+v+'</div>':''};
+ var T=REC?'خطاب توصية':'شهادة خبرة',TE=REC?'Letter of Recommendation':'Experience Certificate';
+ var intro=REC?'يسرّ معهد التمهيد أن يوصي ب'+w('المكرم','المكرمة')+'/ <b>'+esc(nm)+'</b>، '+w('الذي يعمل','التي تعمل')+' لدى المعهد في وظيفة <b>'+esc(rank)+'</b> ب'+esc(dept)+' منذ '+dmy(st)+'م، وقد عرفناه'+w('','ا')+' خلال هذه المدة':'يشهد معهد التمهيد بأن '+w('المكرم','المكرمة')+'/ <b>'+esc(nm)+'</b> '+w('يعمل','تعمل')+' لدى المعهد في وظيفة <b>'+esc(rank)+'</b> ب'+esc(dept)+'، '+(a.type==='perm'||a.perm?'تعييناً رسمياً دائماً، ':'')+'وذلك منذ '+dmy(st)+'م وحتى تاريخه'+(dur?'، بمدة خدمة قدرها '+dur:'')+'.';
+ var mid=REC?' مثالاً في '+w('أداء الأمانة','أداء الأمانة')+' والانضباط والإتقان، وحسن التعامل مع الزملاء والطلاب، والإسهام الفاعل في تطوير العمل. ونوصي به'+w('','ا')+' لدى أي جهة علمية أو مهنية، واثقين من أن'+w('ه','ها')+' سيكون'+w('','ت')+' إضافة قيّمة لها.':''+w('وقد اضطلع','وقد اضطلعت')+' خلال مدة عمل'+w('ه','ها')+' بالمهام الآتية:';
+ var h='<div class="tmw" data-d14="1" data-l287="1" data-exp311="1"><div class="tmp d14 l287" style="background:#fff;position:relative;width:900px;height:1130px;overflow:hidden">'+
+ (lg?'<img src="'+lg+'" alt="" style="position:absolute;top:50%;left:50%;width:430px;transform:translate(-50%,-50%);opacity:.045">':'')+
+ '<div style="position:absolute;top:0;right:0;left:0;height:6px;background:'+NV+'"></div><div style="position:absolute;top:8px;right:0;left:0;height:1px;background:'+NV+';opacity:.5"></div>'+
+ '<div style="position:absolute;top:30px;right:0;left:0;text-align:center;'+Ar+';font-size:15px;color:'+NV+'">بسم الله الرحمن الرحيم</div>'+
+ '<div style="position:absolute;top:56px;right:54px;left:54px;display:flex;align-items:center;justify-content:space-between">'+
+  '<div style="text-align:center;'+Ar+';font-size:15px;line-height:1.6;color:'+NV+';min-width:230px"><b style="font-size:18px">معهد التمهيد</b><br>مجلس الشؤون التعليمية<br>'+unit+'</div>'+
+  (lg?'<img src="'+lg+'" alt="" style="height:64px">':'')+
+  '<div dir="ltr" style="text-align:center;'+En+';font-size:13px;line-height:1.6;color:'+NV+';min-width:230px"><b style="font-size:15px">At Tamhid Institute</b><br>Board of Educational Affairs<br>'+unitE+'</div></div>'+
+ '<div style="position:absolute;top:150px;right:54px;left:54px;border-top:2.5px solid '+NV+'"></div><div style="position:absolute;top:155px;right:54px;left:54px;border-top:.8px solid '+NV+'"></div>'+
+ '<div style="position:absolute;top:166px;left:58px;'+Ar+';font-size:14px;line-height:1.8;color:#111;direction:rtl">'+
+  '<div><span style="display:inline-block;width:62px">الرقم</span>: <bdi dir="ltr">'+esc(c.rec)+'</bdi></div>'+
+  '<div><span style="display:inline-block;width:62px">التاريخ</span>: <bdi dir="ltr">'+hij(c.date)+'</bdi>هـ الموافق <bdi dir="ltr">'+dmy(c.date)+'</bdi>م</div>'+
+  '<div><span style="display:inline-block;width:62px">المرفقات</span>: بدون</div></div>'+
+ '<div style="position:absolute;top:244px;right:64px;left:64px;'+Ar+';color:#111">'+
+  '<p style="margin:0 0 10px;font-size:15.5px"><b>الموضوع:</b> '+T+' '+w('للمكرم','للمكرمة')+'/ '+esc(nm)+'</p>'+
+  '<div style="text-align:center;margin:0 0 4px"><span style="display:inline-block;font-size:25px;font-weight:700;color:'+NV+';border-bottom:2px solid '+NV+';padding:0 22px 2px">'+T+'</span></div>'+
+  '<div dir="ltr" style="text-align:center;'+En+';font-size:13px;color:'+NV+';margin:0 0 10px;letter-spacing:.5px">'+TE+'</div>'+
+  '<p style="margin:0 0 6px;font-size:16px;font-weight:700">إلى من يهمه الأمر</p><p style="margin:0 0 8px;font-size:15.5px">السلام عليكم ورحمة الله وبركاته، وبعد:</p>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;font-size:14.5px;margin:0 0 10px;background:rgba(20,40,75,.03);border:1px solid #e3e8ef;border-radius:6px">'+row('الاسم',esc(nm)+(ne?' <span dir="ltr" style="'+En+';font-size:12.5px;color:#555">('+esc(ne)+')</span>':''),1)+row('الجنسية',esc(o.nat||''))+row('رقم الهوية',/[A-Za-z]/.test(o.pid||'')?esc(o.pid||''):AD(esc(o.pid||'')))+row(STF?'الرقم الوظيفي':'رقم العضوية',AD(esc(id)))+row('الوظيفة',esc(rank))+row('الجهة',esc(dept))+row('تاريخ المباشرة',dmy(st)?AD(dmy(st))+'م':'')+(REC?'':row('مدة الخدمة',AD(dur)))+row('نوع التعيين',a.type==='perm'||a.perm?'تعيين رسمي دائم':'')+'</div>'+
+  '<p style="margin:0 0 6px;font-size:15.5px;line-height:1.95;text-align:justify">'+intro+(REC?mid:'')+'</p>'+
+  (!REC&&duties.length?'<p style="margin:0 0 4px;font-size:15.5px">'+mid+'</p>'+duties.slice(0,6).map(function(x,k){return '<div style="font-size:14.5px;line-height:1.65;padding-right:20px">'+AB[k]+'- '+esc(x.replace(/[.،]+$/,''))+'.</div>'}).join(''):'')+
+  '<p style="margin:8px 0 0;font-size:15.5px;line-height:1.95;text-align:justify">'+(REC?'':'وقد عُرف عن'+w('ه','ها')+' الانضباط والأمانة والإتقان وحسن التعامل. ')+'وقد أُعطي'+w('','ت')+' '+(REC?'هذا الخطاب':'هذه الشهادة')+' بناءً على طلب'+w('ه','ها')+' دون أدنى مسؤولية على المعهد.</p>'+
+  '<p style="margin:8px 0 0;font-size:15.5px;text-align:center">وتقبلوا خالص التحية والتقدير،،،</p></div>'+
+ '<div style="position:absolute;top:868px;left:66px;width:280px;text-align:center;'+Ar+';color:#111"><div style="font-size:16px;font-weight:700">'+esc(sg.t||'رئيس المعهد')+'</div><div style="height:58px;margin:2px 0">'+(sig?'<img src="'+sig+'" alt="" style="height:54px;max-width:170px;object-fit:contain">':'')+'</div><div style="font-size:15.5px;font-weight:700">'+esc(sg.n||'')+'</div></div>'+
+ '<div style="position:absolute;top:872px;right:64px;'+Ar+';font-size:12.5px;line-height:1.6;color:#333"><b>صورة مع التحية إلى:</b><br>- ملف الإدارة المركزية.<br>- '+unit+'.<br>- الملف الوظيفي.</div>'+
+ '<div style="position:absolute;bottom:62px;right:54px;left:54px;display:flex;align-items:center;gap:12px;'+Ar+';font-size:12.5px;color:#222;border-top:1px dashed #9aa4b1;padding-top:8px"><div class="qrbox311" style="'+BOX+'">'+(QV?'<img src="'+QV+'" alt="" style="width:54px;height:54px">':'')+'<div style="font-size:12.5px;line-height:1.5;font-weight:700">للتحقق يرجى مسح الرمز.</div></div></div>'+
+ '<div style="position:absolute;bottom:50px;right:54px;left:54px;border-top:1.5px solid '+NV+'"></div><div style="position:absolute;bottom:24px;right:54px;left:54px;text-align:center;'+Ar+';font-size:11.5px;color:#333">دكا - بنغلاديش &nbsp;|&nbsp; <span dir="ltr">+8801822510180</span> &nbsp;|&nbsp; <b dir="ltr">attamhid.com</b></div>'+
+ '<div style="position:absolute;bottom:0;right:0;left:0;height:6px;background:'+NV+'"></div>'+
+ '</div></div>';return h}catch(e){console.error('exp311',e);return null}}
+X.exp311=exp311;
 function fix(h,c){if(typeof h!=='string')return h;
+ if(c&&(c.type==='exp'||c.type==='frec')&&(W.__exp311===1||(X.cfg311&&X.cfg311.exp))){var hx=exp311(c);if(hx)h=hx}
  if(/^(dgrad|gtr)$/.test(c&&c.type||''))h=noMail(h);
+ try{h=names311(h);h=cc311(h);h=noSeal311(h,c);h=qr311(h,c)}catch(e){console.error('v311',e)}
  /* v309: أرقام عربية في النص العربي في كل الوثائق */
  if(c&&c.lang!=='en'&&!(c.type==='dgrad'&&ON()&&h.indexOf('g8x')>=0))h=arDigits(h);
  if(!ON()||!c||c.type!=='dgrad'||h.indexOf('g8x')<0)return h;
@@ -87,6 +161,9 @@ function fix(h,c){if(typeof h!=='string')return h;
  h=arDigits(h).replace(/>ID\. ?(?=[0-9])/g,'>Academic No.: ');
  return h.replace(/(<div class="g5 g8[^"]*")/,'<style data-css304>'+CSS+CC+'</style>$1')}
 X.g8fix304=fix;
+/* v311: كل مستند يُعرض في نافذة المعاينة (ومنها نماذج بوابة الخريجين) يمر بالتوحيد نفسه */
+try{var _sh=W.show||(typeof show==='function'?show:null);if(_sh&&!_sh.__v311){var sh2=function(h,n){try{if(typeof h==='string'&&h.length>200){h=names311(h);h=cc311(h);h=arDigits(h)}}catch(e){}return _sh.call(this,h,n)};sh2.__v311=1;try{show=sh2}catch(e){}W.show=sh2}}catch(e){}
+
 try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v304){var f=function(c){var h=_ch.apply(this,arguments);try{h=fix(h,c)}catch(e){console.error('v304',e)}return h};
  for(var k in _ch)try{f[k]=_ch[k]}catch(e){}f.__v304=1;certHTML=f;try{W.certHTML=f}catch(e){}}}catch(e){console.error('v304 wrap',e)}
 }catch(e){console.error('v304',e)}})();
