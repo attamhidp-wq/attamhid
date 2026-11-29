@@ -15,6 +15,9 @@ function sexOf(c){if(!c)return '';var s=norm(c.sex||c.gender);if(s)return s;
  for(var i=0;i<L.length;i++){var o=L[i];if(o&&ids.indexOf(String(o.id))>=0){s=norm(o.sex||o.gender);if(s)return s}}
  return ''}
 X.sex303=sexOf;
+/* v308: نافذة المستند فوق شريط التنقل السفلي على الجوال، فلا يحجب أي جزء منه */
+try{var st308=document.createElement('style');st308.id='css308';st308.textContent='html body #mod,html body .xov{z-index:9000!important}body:has(#mod[style*="block"]) #mb185,body:has(.xov) #mb185,body:has(#mod[style*="block"]) #pwa132,body:has(.xov) #pwa132{display:none!important}@media (max-width:900px){#mod,.xov{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}}';document.head.appendChild(st308)}catch(e){}
+
 /* صيغ مزدوجة ← صيغة واحدة */
 var AR='ء-ي';
 var RX=[
