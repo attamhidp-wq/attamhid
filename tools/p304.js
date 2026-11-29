@@ -77,6 +77,8 @@ function arDigits(h){try{var d=document.createElement('div');d.innerHTML=h;var A
  return d.innerHTML}catch(e){return h}}
 function fix(h,c){if(typeof h!=='string')return h;
  if(/^(dgrad|gtr)$/.test(c&&c.type||''))h=noMail(h);
+ /* v309: أرقام عربية في النص العربي في كل الوثائق */
+ if(c&&c.lang!=='en'&&!(c.type==='dgrad'&&ON()&&h.indexOf('g8x')>=0))h=arDigits(h);
  if(!ON()||!c||c.type!=='dgrad'||h.indexOf('g8x')<0)return h;
  h=head(bump(h)).replace('class="i-wm"','class="i-wm i-wm304"').replace('<div class="i-top"',top306()+'<div class="i-top"');
  var CL=W.__g8col304||(X.cfg304&&X.cfg304.col)||'a',CC='';
