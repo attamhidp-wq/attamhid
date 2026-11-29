@@ -19542,7 +19542,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v309';
+window.__BUILD__='v310';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24735,6 +24735,17 @@ function sexOf(c){if(!c)return '';var s=norm(c.sex||c.gender);if(s)return s;
  for(var i=0;i<L.length;i++){var o=L[i];if(o&&ids.indexOf(String(o.id))>=0){s=norm(o.sex||o.gender);if(s)return s}}
  return ''}
 X.sex303=sexOf;
+/* v309: صفحة التحقق — تواريخ يوم/شهر/سنة، وأرقام عربية في النص العربي */
+try{(function(){var M='٠١٢٣٤٥٦٧٨٩',AR=/[ء-ي]/,LA=/[A-Za-z]/;
+ function fx(el){if(!el||el.__v309)return;var tx=el.textContent||'';if(!AR.test(tx))return;el.__v309=1;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=w.nextNode())L.push(n);
+  L.forEach(function(t){var v=t.nodeValue;if(!/[0-9]/.test(v))return;v=v.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g,'$3/$2/$1');var p=t.parentNode,line=p&&p.closest?p.closest('div,td,li,p'):p;var lt=(line||p).textContent||'';
+   /* السطر الثنائي اللغة: نحوّل الجزء العربي فقط */
+   if(LA.test(lt)&&!(p&&p.closest&&p.closest('[dir=ltr],bdi,span[dir=ltr]'))&&AR.test(v)&&!LA.test(v))v=v.replace(/[0-9]/g,function(x){return M[+x]});
+   else if(!LA.test(lt))v=v.replace(/[0-9]/g,function(x){return M[+x]});
+   t.nodeValue=v})}
+ function scan(){if(!/^#\/verify/.test(location.hash||''))return;[].slice.call(document.querySelectorAll('main .msg')).forEach(fx)}
+ new MutationObserver(function(){clearTimeout(scan.t);scan.t=setTimeout(scan,60)}).observe(document.documentElement,{childList:true,subtree:true});})()}catch(e){}
+
 /* v308: نافذة المستند فوق شريط التنقل السفلي على الجوال، فلا يحجب أي جزء منه */
 try{var st308=document.createElement('style');st308.id='css308';st308.textContent='html body #mod,html body .xov{z-index:9000!important}body:has(#mod[style*="block"]) #mb185,body:has(.xov) #mb185,body:has(#mod[style*="block"]) #pwa132,body:has(.xov) #pwa132{display:none!important}@media (max-width:900px){#mod,.xov{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}}';document.head.appendChild(st308)}catch(e){}
 
@@ -24844,7 +24855,7 @@ function top306(){var W0=1123,H0=794,N='#0B1F4A',D=W.__g8dec304||(X.cfg304&&X.cf
 /* v307: أرقام عربية في النص العربي، وإنجليزية في الإنجليزي */
 function arDigits(h){try{var d=document.createElement('div');d.innerHTML=h;var AR=/[؀-ۿ]/,LA=/[A-Za-z]/,M='٠١٢٣٤٥٦٧٨٩';
  var w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=w.nextNode())L.push(n);
- L.forEach(function(t){if(!/[0-9]/.test(t.nodeValue))return;var p=t.parentNode;if(!p||/^(STYLE|SCRIPT)$/.test(p.nodeName))return;var b=p.closest?p.closest('div'):p;var tx=(b||p).textContent||'';if(AR.test(tx)&&!LA.test(tx)){var v=t.nodeValue,fr=document.createDocumentFragment(),last=0;v.replace(/[0-9][0-9\/.\-]*[0-9]|[0-9]/g,function(tok,i){if(i>last)fr.appendChild(document.createTextNode(v.slice(last,i)));var sp=document.createElement('span');sp.className='ad307';sp.textContent=tok.replace(/([0-9])\.([0-9])/g,'$1\u066B$2').replace(/[0-9]/g,function(x){return M[+x]});fr.appendChild(sp);last=i+tok.length;return tok});if(last<v.length)fr.appendChild(document.createTextNode(v.slice(last)));p.replaceChild(fr,t)}});
+ L.forEach(function(t){if(!/[0-9]/.test(t.nodeValue))return;var p=t.parentNode;if(!p||/^(STYLE|SCRIPT)$/.test(p.nodeName))return;var b=p.closest?p.closest('p,td,th,li,div'):p;var tx=(b||p).textContent||'';if(AR.test(tx)&&!LA.test(tx)){var v=t.nodeValue.replace(/(^|[^0-9.])([0-9]+)\s*ساعة(?![\u0621-\u064A])/g,function(m,a,n){n=+n;return a+(n===1?'ساعة واحدة':n===2?'ساعتان':(n>=3&&n<=10?n+' ساعات':n+' ساعة'))}),fr=document.createDocumentFragment(),last=0;v.replace(/[0-9][0-9\/.\-]*[0-9]|[0-9]/g,function(tok,i){if(i>last)fr.appendChild(document.createTextNode(v.slice(last,i)));var sp=document.createElement('span');sp.className='ad307';sp.textContent=tok.replace(/([0-9])\.([0-9])/g,'$1\u066B$2').replace(/[0-9]/g,function(x){return M[+x]});fr.appendChild(sp);last=i+tok.length;return tok});if(last<v.length)fr.appendChild(document.createTextNode(v.slice(last)));p.replaceChild(fr,t)}});
  return d.innerHTML}catch(e){return h}}
 function fix(h,c){if(typeof h!=='string')return h;
  if(/^(dgrad|gtr)$/.test(c&&c.type||''))h=noMail(h);

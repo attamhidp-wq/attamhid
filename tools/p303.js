@@ -15,6 +15,17 @@ function sexOf(c){if(!c)return '';var s=norm(c.sex||c.gender);if(s)return s;
  for(var i=0;i<L.length;i++){var o=L[i];if(o&&ids.indexOf(String(o.id))>=0){s=norm(o.sex||o.gender);if(s)return s}}
  return ''}
 X.sex303=sexOf;
+/* v309: صفحة التحقق — تواريخ يوم/شهر/سنة، وأرقام عربية في النص العربي */
+try{(function(){var M='٠١٢٣٤٥٦٧٨٩',AR=/[ء-ي]/,LA=/[A-Za-z]/;
+ function fx(el){if(!el||el.__v309)return;var tx=el.textContent||'';if(!AR.test(tx))return;el.__v309=1;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=w.nextNode())L.push(n);
+  L.forEach(function(t){var v=t.nodeValue;if(!/[0-9]/.test(v))return;v=v.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g,'$3/$2/$1');var p=t.parentNode,line=p&&p.closest?p.closest('div,td,li,p'):p;var lt=(line||p).textContent||'';
+   /* السطر الثنائي اللغة: نحوّل الجزء العربي فقط */
+   if(LA.test(lt)&&!(p&&p.closest&&p.closest('[dir=ltr],bdi,span[dir=ltr]'))&&AR.test(v)&&!LA.test(v))v=v.replace(/[0-9]/g,function(x){return M[+x]});
+   else if(!LA.test(lt))v=v.replace(/[0-9]/g,function(x){return M[+x]});
+   t.nodeValue=v})}
+ function scan(){if(!/^#\/verify/.test(location.hash||''))return;[].slice.call(document.querySelectorAll('main .msg')).forEach(fx)}
+ new MutationObserver(function(){clearTimeout(scan.t);scan.t=setTimeout(scan,60)}).observe(document.documentElement,{childList:true,subtree:true});})()}catch(e){}
+
 /* v308: نافذة المستند فوق شريط التنقل السفلي على الجوال، فلا يحجب أي جزء منه */
 try{var st308=document.createElement('style');st308.id='css308';st308.textContent='html body #mod,html body .xov{z-index:9000!important}body:has(#mod[style*="block"]) #mb185,body:has(.xov) #mb185,body:has(#mod[style*="block"]) #pwa132,body:has(.xov) #pwa132{display:none!important}@media (max-width:900px){#mod,.xov{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}}';document.head.appendChild(st308)}catch(e){}
 
