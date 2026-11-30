@@ -19542,7 +19542,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v322';
+window.__BUILD__='v323';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24793,6 +24793,12 @@ try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v303){var f=
 var W=window,X=W.V51;if(!X)return;
 /* v307: اعتُمد التصميم الجديد لشهادة التخرج (إطار مزدوج بنجوم الزوايا) */
 var ON=function(){return W.__g8v304!==0};
+/* v323: ملاءمة كل وثيقة لعرض الشاشة في المعاينة (الجوال خصوصاً): يُقاس العرض الحقيقي للصفحة لا الغلاف */
+(function(){function fit(){var pv=document.getElementById('pvw');if(!pv||!pv.firstElementChild)return;pv.style.setProperty('--z',1);var nat=0;[].forEach.call(pv.children,function(c){if(/^(STYLE|SCRIPT|LINK)$/.test(c.tagName))return;nat=Math.max(nat,c.offsetWidth||0);var cl=function(e){var o=getComputedStyle(e).overflowX;return o==='hidden'||o==='clip'};if(cl(c))return;[].forEach.call(c.children,function(g){if(getComputedStyle(g).position==='absolute')return;nat=Math.max(nat,g.offsetWidth||0);if(cl(g))return;[].forEach.call(g.children,function(h){if(getComputedStyle(h).position!=='absolute')nat=Math.max(nat,h.offsetWidth||0)})})});var ps=getComputedStyle(pv),pd=(parseFloat(ps.paddingLeft)||0)+(parseFloat(ps.paddingRight)||0);var cw=pv.clientWidth-4;if(nat>0&&cw>0){var z=Math.min(1,cw/nat);pv.style.setProperty('--z',z)}}
+W.fit323=fit;try{var st323=document.createElement('style');st323.textContent='#v36sum{overflow-x:auto;-webkit-overflow-scrolling:touch}#v36sum table{min-width:560px}#mod .box table{max-width:none}@media(max-width:640px){#mod{padding:8px}#v36sum td,#v36sum th{white-space:nowrap;font-size:13px}}';document.head.appendChild(st323)}catch(e){}var mo=null;function hook(){var pv=document.getElementById('pvw');if(!pv||pv.__f323)return!!pv;pv.__f323=1;mo=new MutationObserver(function(){fit();setTimeout(fit,250);setTimeout(fit,900)});mo.observe(pv,{childList:true});return true}
+if(!hook()){var t=setInterval(function(){if(hook())clearInterval(t)},500);setTimeout(function(){clearInterval(t)},30000)}
+window.addEventListener('resize',fit);try{document.fonts&&document.fonts.ready.then(fit)}catch(e){}})();
+
 /* v316: توازن ترويسة الخطابات — عمودان متساويان حول الشعار، والعربي والإنجليزي بالارتفاع والتباعد نفسيهما */
 try{if(!document.getElementById('css316')){var st316=document.createElement('style');st316.id='css316';st316.textContent=
 '.tmp.l287>div[style*="top:56px"][style*="space-between"]{display:grid!important;grid-template-columns:1fr auto 1fr;column-gap:14px;align-items:center}'+
