@@ -120,7 +120,7 @@ function exp311(c){try{
  var yy=Math.floor(mons/12),mm=mons%12,dur=(yy?(yy===1?'سنة واحدة':yy===2?'سنتان':yy<=10?yy+' سنوات':yy+' سنة'):'')+(yy&&mm?' و':'')+(mm?(mm===1?'شهر واحد':mm===2?'شهران':mm<=10?mm+' أشهر':mm+' شهراً'):'');
  var duties=String(a.duties||'').split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);
  var AB=['أ','ب','ج','د','هـ','و','ز','ح','ط','ي'];
- var REC=c.type==='frec'||c.k311==='rec';
+ var REC=c.type==='frec'||c.type==='rec'||c.k311==='rec';
  var lg='';try{lg=LOGO}catch(e){}
  var sg=(c.v51&&c.v51.sg&&c.v51.sg[0])||{n:'أ. المفتي منير الإسلام بن معيذ الدين',t:'رئيس المعهد'};
  var sig='';try{var IO=X.imgOf||(window.__c51&&__c51.imgOf);sig=IO&&sg.img?IO(sg.img):''}catch(e){}if(!sig)sig='img/sig-f4f02376.webp';
@@ -132,7 +132,7 @@ function exp311(c){try{
  var T=REC?'خطاب توصية':'شهادة خبرة',TE=REC?'Letter of Recommendation':'Experience Certificate';
  var intro=REC?'يسرّ معهد التمهيد أن يوصي ب'+w('المكرم','المكرمة')+'/ <b>'+esc(nm)+'</b>، '+w('الذي يعمل','التي تعمل')+' لدى المعهد في وظيفة <b>'+esc(rank)+'</b> ب'+esc(dept)+' منذ '+dmy(st)+'م، وقد عرفناه'+w('','ا')+' خلال هذه المدة':'يشهد معهد التمهيد بأن '+w('المكرم','المكرمة')+'/ <b>'+esc(nm)+'</b> '+w('يعمل','تعمل')+' لدى المعهد في وظيفة <b>'+esc(rank)+'</b> ب'+esc(dept)+'، '+(a.type==='perm'||a.perm?'تعييناً رسمياً دائماً، ':'')+'وذلك منذ '+dmy(st)+'م وحتى تاريخه'+(dur?'، بمدة خدمة قدرها '+dur:'')+'.';
  var mid=REC?' مثالاً في '+w('أداء الأمانة','أداء الأمانة')+' والانضباط والإتقان، وحسن التعامل مع الزملاء والطلاب، والإسهام الفاعل في تطوير العمل. ونوصي به'+w('','ا')+' لدى أي جهة علمية أو مهنية، واثقين من أن'+w('ه','ها')+' سيكون'+w('','ت')+' إضافة قيّمة لها.':''+w('وقد اضطلع','وقد اضطلعت')+' خلال مدة عمل'+w('ه','ها')+' بالمهام الآتية:';
- var h='<div class="tmw" data-d14="1" data-l287="1" data-exp311="1"><div class="tmp d14 l287" style="background:#fff;position:relative;width:900px;height:1130px;overflow:hidden">'+
+ var h='<div class="tmw" data-d14="1" data-l287="1" data-exp311="1"><div class="tmp d14 l287" style="background:#fff;position:relative;width:794px;height:1122px;overflow:hidden">'+
  (lg?'<img src="'+lg+'" alt="" style="position:absolute;top:50%;left:50%;width:430px;transform:translate(-50%,-50%);opacity:.045">':'')+
  '<div style="position:absolute;top:0;right:0;left:0;height:6px;background:'+NV+'"></div><div style="position:absolute;top:8px;right:0;left:0;height:1px;background:'+NV+';opacity:.5"></div>'+
  '<div style="position:absolute;top:30px;right:0;left:0;text-align:center;'+Ar+';font-size:15px;color:'+NV+'">بسم الله الرحمن الرحيم</div>'+
@@ -163,7 +163,7 @@ function exp311(c){try{
  '</div></div>';return h}catch(e){console.error('exp311',e);return null}}
 X.exp311=exp311;
 function fix(h,c){if(typeof h!=='string')return h;
- if(c&&(c.type==='exp'||c.type==='frec')&&(W.__exp311===1||(X.cfg311&&X.cfg311.exp))){var hx=exp311(c);if(hx)h=hx}
+ if(c&&(c.type==='exp'||c.type==='frec'||(c.type==='rec'&&!c.sid&&/^[12]\d{7}$/.test(String(c.uid||''))))&&W.__exp311!==0){var hx=exp311(c);if(hx)h=hx}
  if(/^(dgrad|gtr)$/.test(c&&c.type||''))h=noMail(h);
  /* v314: فصل القبول المعدّل يُكتب كما قرّرته الإدارة في الخطاب */
  if(c&&c.type==='acc'&&c.adm314){h=h.split(/(<[^>]+>)/).map(function(p){return p.charAt(0)==='<'?p:p.replace(/الفصل الدراسي (?:الأول|الثاني|الثالث|الصيفي) من العام الدراسي [\d٠-٩]{4}\s*هـ\s*\([\d٠-٩]{4}\/[\d٠-٩]{4}\s*م\)/g,c.adm314)}).join('')}
