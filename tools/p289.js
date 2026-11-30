@@ -57,9 +57,9 @@ var F={head:head,meta:meta,metaLine:metaLine,sign:sign,cc:cc,verify:verify,foot:
 X.f289=F;
 
 /* ---------- الخطابات (القبول، التوصية، التعريف، الإفادة المالية): نص رسمي متصل على نموذج خطاب التعيين، دون جداول ---------- */
-var CFG={acc:{unit:'إدارة القبول والتسجيل',unitEn:'Admission & Registration',login:'stu',vl:'التحقق من الخطاب',cc:['إدارة القبول والتسجيل','الإدارة المالية','الملف الأكاديمي']},
- rec:{unit:'إدارة شؤون الطلاب',unitEn:'Student Affairs',vl:'التحقق من الخطاب',cc:['الملف الأكاديمي']},
- intro:{unit:'إدارة شؤون الطلاب',unitEn:'Student Affairs',vl:'التحقق من الخطاب',cc:['الملف']},
+var CFG={acc:{unit:'قسم القبول والتسجيل',unitEn:'Admission and Registration Department',login:'stu',vl:'التحقق من الخطاب',cc:['قسم القبول والتسجيل','الإدارة المالية','الملف الأكاديمي']},
+ rec:{unit:'قسم شؤون الطلاب',unitEn:'Student Affairs Department',vl:'التحقق من الخطاب',cc:['الملف الأكاديمي']},
+ intro:{unit:'قسم شؤون الطلاب',unitEn:'Student Affairs Department',vl:'التحقق من الخطاب',cc:['الملف']},
  fin:{unit:'الإدارة المالية',unitEn:'Finance Department',vl:'التحقق من الإفادة',cc:['الإدارة المالية','الملف الأكاديمي']}};
 var ORD=['أولاً','ثانياً','ثالثاً','رابعاً','خامساً','سادساً'];
 var ITEM=function(t,k){return '<p style="margin:0 0 7px;font-size:16px;line-height:1.95;text-align:justify;padding-right:64px;text-indent:-64px"><b style="display:inline-block;width:64px;text-indent:0">'+ORD[k]+':</b>'+t+'</p>'};

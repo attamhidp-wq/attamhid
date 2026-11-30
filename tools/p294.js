@@ -56,7 +56,7 @@ var cover=function(st,certs){var F=X.f289;if(!F)return '';var d=new Date().toISO
   ((tr||gp)?'<p style="font-size:16px;font-weight:700;color:#14284B;margin:8px 0 4px">التدريب الميداني ومشروع التخرج</p>'+(tr?row('جهة التدريب',e9(((tr.data||{}).app||{}).ent||((tr.data||{}).app||{}).org||''))+row('تقدير التدريب',e9(gr('P23-4401'))):'')+(gp?row('عنوان المشروع',e9(((gp.data||{}).reg||{}).title||'')):''):'')+
   (certs.length?'<p style="font-size:16px;font-weight:700;color:#14284B;margin:10px 0 4px">الوثائق والشهادات الصادرة</p><ol style="font-size:14.5px;line-height:1.8;margin:0;padding-right:22px">'+certs.slice(0,14).map(function(c){return '<li>'+e9(CTN(c))+(c.title?' — '+e9(c.title):'')+' — <bdi dir="ltr">'+e9(c.rec)+'</bdi></li>'}).join('')+'</ol>':'')+'</div>';
  var vu='https://attamhid.com/#/verify/'+encodeURIComponent(st.id);
- return F.page(F.head({unit:'إدارة شؤون الطلاب',unitEn:'Student Affairs'})+F.meta({rec:'PF-'+st.id,date:d,att:'السجل الأكاديمي والشهادات'})+body+F.verify({rec:st.id,qr:vu,vl:'التحقق من الخريج'})+F.foot(),'pf')};
+ return F.page(F.head({unit:'قسم شؤون الطلاب',unitEn:'Student Affairs Department'})+F.meta({rec:'PF-'+st.id,date:d,att:'السجل الأكاديمي والشهادات'})+body+F.verify({rec:st.id,qr:vu,vl:'التحقق من الخريج'})+F.foot(),'pf')};
 H.pf294=async function(sid){try{var st=(S.students||[]).find(function(x){return String(x.id)===String(sid||((typeof me!=='undefined'&&me)?me.id:''))});if(!st){T(Lx('لم يُعثر على بيانات الطالب.','Student data not found.'));return}
  T(Lx('جارٍ تجهيز ملف الخريج… قد يستغرق دقيقة.','Preparing the graduate portfolio… this may take a minute.'));await pdfLib();
  var certs=(S.certs||[]).filter(function(c){return !c.revoked&&(String(c.sid)===String(st.id)||String(c.uid)===String(st.id))&&c.type!=='fin'});

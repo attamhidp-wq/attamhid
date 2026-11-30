@@ -44,7 +44,7 @@ function doc287(c){
   dutiesE.length?'Assigned duties: '+dutiesE.map(function(x){return esc(x.replace(/[.;]+$/,''))}).join('; ')+'.':'',
   'This decision is communicated to all concerned for implementation, effective from its date.'].filter(Boolean);
  var s0=sg[0]||{},AN=function(n){return String(n)};
- var unit=a.unitAr||(STF?'إدارة شؤون الموظفين':'إدارة شؤون أعضاء هيئة التدريس');
+ var unit=a.unitAr||(STF?'قسم شؤون الموظفين':'قسم شؤون أعضاء هيئة التدريس');
  var ORDW=['أولاً','ثانياً','ثالثاً','رابعاً','خامساً','سادساً'];
  var P=function(t,st){return '<p style="margin:0 0 7px;font-size:16px;line-height:1.95;text-align:justify;'+(st||'')+'">'+t+'</p>'};
  var h='<div class="tmw" data-d14="1" data-l287="1"><div class="tmp d14 l287" style="background:#fff">'+

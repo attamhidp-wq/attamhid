@@ -3,6 +3,9 @@
 حتى يخزّنها المتصفح ويعيد استخدامها دون إعادة تحميل أو إعادة تحليل، وتُحمَّل الخطوط دون حجب العرض.
 التعديل يكون دائماً في src/index.html ثم: python3 tools/build.py"""
 import re, hashlib, json, os, sys, subprocess
+# v322: فحص أسماء الجهات قبل البناء — يتوقف البناء عند أي مخالفة
+if subprocess.call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'doclint.py')]) != 0:
+    sys.exit('build aborted: doclint failed')
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UG = os.path.join(R, 'tools/uglify/bin/uglifyjs')
 CACHE = os.path.join(R, 'tools/.mincache')
