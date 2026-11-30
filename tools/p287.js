@@ -35,12 +35,12 @@ function doc287(c){
  var AB=['أ','ب','ج','د','هـ','و','ز','ح','ط','ي'];
  var items=[
   'تعيين '+w('المكرم','المكرمة')+'/ <b>'+esc(nm)+'</b>'+(o.nat?' (الجنسية: '+esc(o.nat)+')':'')+' على وظيفة <b>'+esc(a.rank||'—')+'</b> ب'+esc(a.dept||'القسم المختص')+(TPH?'، '+TPH:'')+'، ويكون '+w('رقمه','رقمها')+(STF?' الوظيفي (':' العضوي (')+esc(id)+').',
-  'تبدأ مدة التكليف من '+esc(dmy(a.start))+'م'+(a.end?' إلى '+esc(dmy(a.end))+'م'+(mo?' ('+mo+' شهراً)':''):'')+'، ويُعدّ التعيين نافذاً اعتباراً من تاريخ المباشرة.',
+  (a.termAr?'مدة التكليف '+esc(a.termAr)+'.':'تبدأ مدة التكليف من '+esc(dmy(a.start))+'م'+(a.end?' إلى '+esc(dmy(a.end))+'م'+(mo?' ('+mo+' شهراً)':''):'')+'، ويُعدّ التعيين نافذاً اعتباراً من تاريخ المباشرة.'),
   duties.length?'يُكلَّف'+w('','')+' بالمهام الآتية:'+duties.map(function(x,k){return '<span style="display:block;padding-right:22px">'+(AB[k]||(k+1))+'- '+esc(x.replace(/[.،]+$/,''))+'.</span>'}).join(''):'',
   'يُبلَّغ هذا القرار لمن يلزم لتنفيذه، ويُعمل به من تاريخه.'].filter(Boolean);
  var itemsE=[
   'To appoint '+w('Mr.','Ms.')+' <b>'+esc(ne||nm)+'</b> as <b>'+esc(a.rankEn||a.rank||'—')+'</b>, '+esc(a.deptEn||a.dept||'')+', on a '+esc(tp[1])+' basis, faculty no. '+esc(id)+'.',
-  'The term runs from '+esc(dmy(a.start))+(a.end?' to '+esc(dmy(a.end))+(mo?' ('+mo+' months)':''):'')+', effective from the date of reporting for duty.',
+  (a.termEn?'The term of assignment is '+esc(a.termEn)+', effective from the date of reporting for duty ('+esc(dmy(a.start))+').':'The term runs from '+esc(dmy(a.start))+(a.end?' to '+esc(dmy(a.end))+(mo?' ('+mo+' months)':''):'')+', effective from the date of reporting for duty.'),
   dutiesE.length?'Assigned duties: '+dutiesE.map(function(x){return esc(x.replace(/[.;]+$/,''))}).join('; ')+'.':'',
   'This decision is communicated to all concerned for implementation, effective from its date.'].filter(Boolean);
  var s0=sg[0]||{},AN=function(n){return String(n)};

@@ -19542,7 +19542,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v315';
+window.__BUILD__='v316';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -23754,12 +23754,12 @@ function doc287(c){
  var AB=['أ','ب','ج','د','هـ','و','ز','ح','ط','ي'];
  var items=[
   'تعيين '+w('المكرم','المكرمة')+'/ <b>'+esc(nm)+'</b>'+(o.nat?' (الجنسية: '+esc(o.nat)+')':'')+' على وظيفة <b>'+esc(a.rank||'—')+'</b> ب'+esc(a.dept||'القسم المختص')+(TPH?'، '+TPH:'')+'، ويكون '+w('رقمه','رقمها')+(STF?' الوظيفي (':' العضوي (')+esc(id)+').',
-  'تبدأ مدة التكليف من '+esc(dmy(a.start))+'م'+(a.end?' إلى '+esc(dmy(a.end))+'م'+(mo?' ('+mo+' شهراً)':''):'')+'، ويُعدّ التعيين نافذاً اعتباراً من تاريخ المباشرة.',
+  (a.termAr?'مدة التكليف '+esc(a.termAr)+'.':'تبدأ مدة التكليف من '+esc(dmy(a.start))+'م'+(a.end?' إلى '+esc(dmy(a.end))+'م'+(mo?' ('+mo+' شهراً)':''):'')+'، ويُعدّ التعيين نافذاً اعتباراً من تاريخ المباشرة.'),
   duties.length?'يُكلَّف'+w('','')+' بالمهام الآتية:'+duties.map(function(x,k){return '<span style="display:block;padding-right:22px">'+(AB[k]||(k+1))+'- '+esc(x.replace(/[.،]+$/,''))+'.</span>'}).join(''):'',
   'يُبلَّغ هذا القرار لمن يلزم لتنفيذه، ويُعمل به من تاريخه.'].filter(Boolean);
  var itemsE=[
   'To appoint '+w('Mr.','Ms.')+' <b>'+esc(ne||nm)+'</b> as <b>'+esc(a.rankEn||a.rank||'—')+'</b>, '+esc(a.deptEn||a.dept||'')+', on a '+esc(tp[1])+' basis, faculty no. '+esc(id)+'.',
-  'The term runs from '+esc(dmy(a.start))+(a.end?' to '+esc(dmy(a.end))+(mo?' ('+mo+' months)':''):'')+', effective from the date of reporting for duty.',
+  (a.termEn?'The term of assignment is '+esc(a.termEn)+', effective from the date of reporting for duty ('+esc(dmy(a.start))+').':'The term runs from '+esc(dmy(a.start))+(a.end?' to '+esc(dmy(a.end))+(mo?' ('+mo+' months)':''):'')+', effective from the date of reporting for duty.'),
   dutiesE.length?'Assigned duties: '+dutiesE.map(function(x){return esc(x.replace(/[.;]+$/,''))}).join('; ')+'.':'',
   'This decision is communicated to all concerned for implementation, effective from its date.'].filter(Boolean);
  var s0=sg[0]||{},AN=function(n){return String(n)};
@@ -23914,6 +23914,7 @@ function letter289(h,c){
   salute='<p style="margin:0 0 6px;font-size:16px"><b>'+w('عزيزي الطالب','عزيزتي الطالبة','عزيزي الطالب/ عزيزتي الطالبة')+'/ '+esc(nm)+'</b></p>';
   var it=['قبول'+w('ك','كِ','ك')+' '+w('طالباً','طالبةً','طالباً/ـة')+' في '+(prog?'برنامج <b>«'+prog+'»</b>':'البرنامج المذكور أعلاه')+'، بعد استيفائ'+w('ك','كِ','ك')+' شروط القبول المعتمدة.',
    'تبدأ دراست'+w('ك','كِ','ك')+' في الفصل الدراسي والتاريخ المذكورين أعلاه، وتُستكمل إجراءات التسجيل عبر البوابة قبل ذلك.',
+   (c.fast314?'يجوز تسريع بدء دراست'+w('ك','كِ','ك')+' قبل الموعد المذكور بحسب نتيجة المفاضلة متى توفّرت المقاعد.':''),
    (R['الرقم الأكاديمي']?'رقم'+w('ك','كِ','ك')+' الأكاديمي المذكور أعلاه هو رقم الدخول إلى البوابة ورقم جميع المعاملات في المعهد.':''),
    'الالتزام بسداد رسوم البرنامج المقررة لكل فصل دراسي، وما يتعلق بها من رسوم مقررة إن وُجدت، في مواعيدها المحددة.',
    c.adm_cond?'يكون القبول مشروطاً بما يلي: '+esc(c.adm_cond)+'.':'',
@@ -24792,6 +24793,9 @@ try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v303){var f=
 var W=window,X=W.V51;if(!X)return;
 /* v307: اعتُمد التصميم الجديد لشهادة التخرج (إطار مزدوج بنجوم الزوايا) */
 var ON=function(){return W.__g8v304!==0};
+/* v315: مدة تكليف مكتوبة نصاً (للتجديد) تتقدّم على الحساب الآلي */
+(function t314(n){try{var d=X.dur274;if(typeof d==='function'){if(!d.__t314){var nd=function(a){if(a&&a.termAr)return[String(a.termAr),String(a.termEn||'')];return d.apply(this,arguments)};nd.__t314=1;X.dur274=nd}return}}catch(e){}if(n<100)setTimeout(function(){t314(n+1)},300)})(0);
+
 var MAIL=/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
 var URLX=/(https?:\/\/)?(www\.)?attamhid\.com[^\s<]*/gi;
 function noMail(h){

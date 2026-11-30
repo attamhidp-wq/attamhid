@@ -10,6 +10,9 @@
 var W=window,X=W.V51;if(!X)return;
 /* v307: اعتُمد التصميم الجديد لشهادة التخرج (إطار مزدوج بنجوم الزوايا) */
 var ON=function(){return W.__g8v304!==0};
+/* v315: مدة تكليف مكتوبة نصاً (للتجديد) تتقدّم على الحساب الآلي */
+(function t314(n){try{var d=X.dur274;if(typeof d==='function'){if(!d.__t314){var nd=function(a){if(a&&a.termAr)return[String(a.termAr),String(a.termEn||'')];return d.apply(this,arguments)};nd.__t314=1;X.dur274=nd}return}}catch(e){}if(n<100)setTimeout(function(){t314(n+1)},300)})(0);
+
 var MAIL=/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
 var URLX=/(https?:\/\/)?(www\.)?attamhid\.com[^\s<]*/gi;
 function noMail(h){
