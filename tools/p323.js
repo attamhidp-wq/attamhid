@@ -1,0 +1,120 @@
+/* =====================================================================
+   v323 — أدوات الإدارة المركزية:
+   1) مؤشرات الأداء الإدارية (لوحة أرقام حيّة من الخادم).
+   2) المفاضلة (60% اختبار تحديد المستوى + 40% معدل آخر مؤهل) مع زر التسريع،
+      وسير عمل التأجيل: نقل الفصل، إلغاء تسجيل المقررات، تحديث خطاب القبول والبطاقة،
+      إلغاء وثائق لا تصح قبل بدء الدراسة، وبريد اختياري للطالب.
+   3) مركز أسماء الجهات والتواقيع: اسم واحد معتمد لكل جهة يُطبَّق على الوثائق عند عرضها وإصدارها.
+   كل العمليات على الخادم بصلاحية الإدارة فقط. لا بيانات شخصية في الشيفرة.
+   ===================================================================== */
+(function(){try{
+var W=window,V5=W.V51||{};
+var L=function(a,e){try{return V5.L?V5.L(a,e):a}catch(x){return a}};
+var e0=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var central=function(){return typeof me!=='undefined'&&me&&me.r==='admin'&&!me.unit&&!V5.imp64};
+var rpc=async function(n,a){if(typeof sb==='undefined'||!sb)throw new Error('offline');var r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data};
+var T=function(m){try{toast(m)}catch(e){}};
+var re=function(){try{go()}catch(e){}};
+var P=W.P323||(W.P323={kpi:null,rank:{},terms:null,term:'2027-1',busy:0,err:''});
+var f1=function(x){return x==null||x===''?'—':(Math.round(x*10)/10).toString()};
+var tLab=function(t){if(!t)return '—';var o=t.n==1?L('الأول','First'):t.n==2?L('الثاني','Second'):L('الصيفي','Summer');return L('الفصل '+o+' '+t.hy+'هـ ('+t.gy+'م)',o+' Semester '+t.gy)};
+var termById=function(id){return (P.terms||[]).find(function(t){return t.id===id})};
+var css='.k323{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}.k323>div{background:#F4F7FB;border:1px solid #D9E1EC;border-radius:10px;padding:10px 12px}.k323 b{display:block;font-size:24px;color:#14284B}.k323 span{font-size:13px;color:#4A5466}.t323{overflow-x:auto}.t323 table{min-width:720px}.t323 td,.t323 th{white-space:nowrap}.w323{color:#9A5B00}.ok323{color:#1F7A4D}';
+try{var st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}catch(e){}
+
+function loadTerms(){if(P.terms||P._lt)return;P._lt=1;rpc('v323_terms').then(function(d){P.terms=d||[];re()}).catch(function(e){P._lt=0;P.err=String(e.message||e)})}
+
+/* ---------- 1) مؤشرات الأداء ---------- */
+function kpiView(){
+ if(!central())return '<p class="msg er">'+L('هذه الخدمة للإدارة المركزية فقط.','This service is for the central administration only.')+'</p>';
+ if(!P.kpi&&!P._lk){P._lk=1;rpc('v323_kpi').then(function(d){P.kpi=d;P._lk=0;re()}).catch(function(e){P._lk=0;P.err=String(e.message||e);re()})}
+ var k=P.kpi;if(!k)return '<div class="box"><p>'+L('جارٍ تحميل المؤشرات…','Loading indicators…')+'</p>'+(P.err?'<p class="msg er">'+e0(P.err)+'</p>':'')+'</div>';
+ var c=function(n,a,e){return '<div><b>'+e0(n==null?'—':n)+'</b><span>'+L(a,e)+'</span></div>'};
+ var pct=function(a,b){return b?Math.round(a/b*100)+'٪':'—'};
+ var bt=Object.keys(k.byTerm||{}).sort().map(function(t){return '<tr><td>'+e0(t)+'</td><td>'+k.byTerm[t]+'</td></tr>'}).join('');
+ var bs=Object.keys(k.byStatus||{}).map(function(t){return '<tr><td>'+e0(t)+'</td><td>'+k.byStatus[t]+'</td></tr>'}).join('');
+ var ct=(k.contracts90||[]).map(function(x){return '<li>'+e0(x.name||x.id)+' — '+e0(x.end)+'</li>'}).join('');
+ var eid=k.eid&&k.eid.at?L('آخر مزامنة لإجازتي العيدين: ','Last Eid holiday sync: ')+e0(String(k.eid.at).slice(0,10))+((k.eid.last||[]).length?L(' — عُدّلت ',' — updated ')+(k.eid.last||[]).length+L(' فترة',' period(s)'):L(' — مطابقة للتقويم المعتمد',' — matches the official calendar')):'';
+ return '<div class="box"><h3>'+L('مؤشرات الأداء الإدارية','Administrative KPIs')+'</h3><p class="mu">'+L('الفصل الجاري: ','Current semester: ')+e0(k.cur||'—')+' · '+L('آخر تحديث: ','Updated: ')+e0(String(k.at||'').slice(0,16).replace('T',' '))+' <button type="button" class="btn s" onclick="V51.h.k323r()">'+L('تحديث','Refresh')+'</button></p>'+
+  '<div class="k323">'+c(k.students,'الطلاب المقيدون','Enrolled students')+c(k.deferred,'مؤجَّل بدء دراستهم','Deferred start')+c(k.accelerated,'مُسرَّع بدء دراستهم','Accelerated')+c(k.female,'طالبات','Female students')+c(k.countries,'دولة','Countries')+c(k.faculty,'أعضاء هيئة التدريس','Faculty')+c(k.staff,'الموظفون','Staff')+
+  c(k.requests,'طلبات التسجيل','Registration requests')+c(k.docReq,'طلبات الوثائق','Document requests')+c(k.certs,'وثائق سارية','Valid documents')+c(k.certs30,'وثائق صدرت خلال 30 يوماً','Issued in 30 days')+c(k.revoked,'وثائق ملغاة','Revoked documents')+
+  c(k.pltReg,'مسجلون في اختبار تحديد المستوى','Placement registrations')+c(k.pltDone,'نتائج صادرة','Results issued')+c(k.pltAvg==null?null:f1(k.pltAvg)+'٪','متوسط نتائج الاختبار','Average placement score')+
+  c(k.mail7,'رسائل بريد خلال 7 أيام','Emails in 7 days')+c(pct(k.mailOk7,k.mail7),'نسبة التسليم','Delivery rate')+c(k.mailFail7,'رسائل لم تُسلَّم','Undelivered')+'</div>'+
+  '<div class="t323" style="display:flex;gap:16px;flex-wrap:wrap"><table class="tb"><tr><th>'+L('فصل القبول','Intake')+'</th><th>'+L('العدد','Count')+'</th></tr>'+bt+'</table><table class="tb"><tr><th>'+L('حالة القيد','Status')+'</th><th>'+L('العدد','Count')+'</th></tr>'+bs+'</table></div>'+
+  '<p><b>'+L('عقود وتكليفات تنتهي خلال 90 يوماً:','Contracts ending within 90 days:')+'</b> '+(ct?'<ul>'+ct+'</ul>':L('لا يوجد.','None.'))+'</p>'+(eid?'<p class="mu">'+eid+'</p>':'')+'</div>'}
+V5.h=V5.h||{};var H=V5.h;
+H.k323r=function(){P.kpi=null;re()};
+
+/* ---------- 2) المفاضلة والتأجيل والتسريع ---------- */
+function rankView(){
+ if(!central())return '<p class="msg er">'+L('هذه الخدمة للإدارة المركزية فقط.','This service is for the central administration only.')+'</p>';
+ loadTerms();
+ var r=P.rank[P.term];if(r===undefined&&!P['_lr'+P.term]){P['_lr'+P.term]=1;rpc('v323_rank',{p_term:P.term}).then(function(d){P.rank[P.term]=d||[];P['_lr'+P.term]=0;re()}).catch(function(e){P['_lr'+P.term]=0;P.err=String(e.message||e);re()})}
+ var terms=P.terms||[];
+ var opt=function(sel,excl){return terms.filter(function(t){return t.id!==excl}).map(function(t){return '<option value="'+e0(t.id)+'"'+(t.id===sel?' selected':'')+'>'+e0(tLab(t))+'</option>'}).join('')};
+ var h='<div class="box"><h3>'+L('المفاضلة وتسريع بدء الدراسة','Ranking and accelerated start')+'</h3>'+
+  '<p class="mu">'+L('الدرجة المركّبة = 60٪ من درجة اختبار تحديد المستوى + 40٪ من المعدل في آخر مؤهل دراسي (محوّلاً إلى نسبة مئوية). لا يُرتَّب إلا من له نتيجة اختبار صادرة.','Composite = 60% placement test score + 40% GPA of the last qualification (as a percentage). Only students with an issued placement result are ranked.')+'</p>'+
+  '<label>'+L('فصل القبول الحالي: ','Current intake: ')+'<select onchange="V51.h.t323(this.value)">'+opt(P.term)+(termById(P.term)?'':'<option selected>'+e0(P.term)+'</option>')+'</select></label> '+
+  '<label><input type="checkbox" id="m323" checked> '+L('إرسال بريد للطالب بعد الإجراء','Email the student after the action')+'</label>';
+ if(r===undefined)return h+'<p>'+L('جارٍ التحميل…','Loading…')+'</p></div>'+deferBox(opt);
+ var tgt='<select id="to323">'+opt('',P.term)+'</select>';
+ h+='<p>'+L('الفصل المستهدف للتسريع: ','Target semester for acceleration: ')+tgt+'</p><div class="t323"><table class="tb"><tr><th>#</th><th>'+L('الرقم','ID')+'</th><th>'+L('الاسم','Name')+'</th><th>'+L('الدولة','Country')+'</th><th>'+L('المعدل ٪','GPA %')+'</th><th>'+L('الاختبار ٪','Test %')+'</th><th>'+L('المركّبة','Composite')+'</th><th>'+L('الحالة','Status')+'</th><th></th></tr>'+
+  (r||[]).map(function(x){var stt=x.a?'<span class="ok323">'+L('مُسرَّع','Accelerated')+'</span>':x.plt==null?'<span class="w323">'+(x.pst==='registered'?L('مسجّل، لم يختبر بعد','Registered, not tested'):L('لم يسجّل في الاختبار','Not registered for the test'))+'</span>':L('مرتَّب','Ranked');
+   return '<tr><td>'+(x.rank||'—')+'</td><td dir="ltr">'+e0(x.id)+'</td><td>'+e0(L(x.name,x.nameEn||x.name))+'</td><td>'+e0(x.country||'')+'</td><td>'+f1(x.gpa)+'</td><td>'+f1(x.plt)+'</td><td><b>'+f1(x.score)+'</b></td><td>'+stt+'</td><td>'+(x.a?'':x.score==null?'<span class="mu">'+L('بعد صدور نتيجة الاختبار','After the test result')+'</span>':'<button type="button" class="btn s" onclick="V51.h.acc323(\''+e0(x.id)+'\')"'+(P.busy?' disabled':'')+'>'+L('تسريع','Accelerate')+'</button>')+'</td></tr>'}).join('')+'</table></div>'+
+  (P.err?'<p class="msg er">'+e0(P.err)+'</p>':'')+'</div>';
+ return h+deferBox(opt)}
+function deferBox(opt){
+ var sts=(S.students||[]).slice().sort(function(a,b){return String(a.id).localeCompare(String(b.id))});
+ return '<div class="box"><h3>'+L('تأجيل بدء دراسة طالب مقبول','Defer an admitted student\'s start')+'</h3><p class="mu">'+L('ينقل الطالب إلى الفصل المختار، ويلغي تسجيل مقرراته الحالية (مع حفظها في سجله)، ويحدّث خطاب القبول وبطاقة الطالب وطلب التسجيل، ويلغي إفادة القيد وشهادة التعريف إن كان بدء الدراسة لاحقاً، مع بريد اختياري للطالب.','Moves the student to the chosen semester, drops current course registrations (kept in history), updates the acceptance letter, ID card and registration request, revokes enrolment/introduction letters if the new start is later, and optionally emails the student.')+'</p>'+
+  '<form onsubmit="return V51.h.def323(this)"><label>'+L('الطالب: ','Student: ')+'<select name="sid" required><option value=""></option>'+sts.map(function(s){return '<option value="'+e0(s.id)+'">'+e0(s.id)+' — '+e0(s.name||'')+' ('+e0(s.admTerm||s.regTerm64||'—')+')</option>'}).join('')+'</select></label> '+
+  '<label>'+L('إلى: ','To: ')+'<select name="to" required>'+opt('')+'</select></label> '+
+  '<label><input type="checkbox" name="mail" checked> '+L('إرسال بريد','Send email')+'</label> <button class="btn"'+(P.busy?' disabled':'')+'>'+L('تنفيذ التأجيل','Apply deferral')+'</button></form></div>'}
+function applyLocal(sid,d){try{var s=(S.students||[]).find(function(x){return String(x.id)===String(sid)});if(s&&d.student){Object.keys(d.student).forEach(function(k){s[k]=d.student[k]})}
+ if(d.acc){var c=(S.certs||[]).find(function(x){return String(x.rec||x.id)===String(d.acc.id)});if(c)Object.keys(d.acc.data).forEach(function(k){c[k]=d.acc.data[k]})}
+ if(d.revoked&&S.certs){S.certs.forEach(function(c){if(String(c.sid)===String(sid)&&(c.type==='intro'||c.type==='fin'))c.revoked=true})}}catch(e){}}
+async function move(sid,to,mode,mail){
+ if(P.busy)return;P.busy=1;P.err='';re();
+ try{var d=await rpc('v323_move',{p_sid:sid,p_to:to,p_mode:mode,p_mail:!!mail});
+  if(d&&d.ok){applyLocal(sid,d);T((mode==='defer'?L('تم التأجيل','Deferred'):L('تم التسريع','Accelerated'))+' — '+sid+(d.mail?L(' · أُرسل البريد',' · email queued'):''));P.rank={};P.kpi=null}
+  else{P.err=(d&&d.err)==='same term'?L('الطالب مقيد أصلاً في هذا الفصل.','The student is already in this semester.'):String((d&&d.err)||'')}}
+ catch(e){P.err=L('تعذّر التنفيذ: ','Could not complete: ')+String(e.message||e)}
+ P.busy=0;re()}
+H.t323=function(v){P.term=v;re()};
+H.acc323=function(sid){var to=(document.getElementById('to323')||{}).value;if(!to){T(L('اختر الفصل المستهدف.','Choose the target semester.'));return}
+ var mail=(document.getElementById('m323')||{}).checked;var t=termById(to);
+ if(!confirm(L('تسريع بدء دراسة الطالب '+sid+' إلى '+tLab(t)+(mail?' مع إرسال بريد له':'')+'؟','Accelerate student '+sid+' to '+tLab(t)+(mail?' and email them':'')+'?')))return;move(sid,to,'accel',mail)};
+H.def323=function(f){var sid=f.sid.value,to=f.to.value,mail=f.mail.checked;if(!sid||!to)return false;var t=termById(to);
+ if(confirm(L('تأجيل بدء دراسة الطالب '+sid+' إلى '+tLab(t)+'؟ سيُلغى تسجيل مقرراته الحالية'+(mail?' ويُرسل له بريد':'')+'.','Defer student '+sid+' to '+tLab(t)+'? Current course registrations will be dropped'+(mail?' and an email sent':'')+'.')))move(sid,to,'defer',mail);return false};
+
+/* ---------- 3) مركز أسماء الجهات والتواقيع ---------- */
+var CANON=[['adm','قسم القبول والتسجيل','Admission and Registration Department'],['sa','قسم شؤون الطلاب','Student Affairs Department'],['fa','قسم شؤون أعضاء هيئة التدريس','Faculty Affairs Department'],['hr','قسم شؤون الموظفين','Staff Affairs Department'],['fin','الإدارة المالية','Finance Department'],['gen','الإدارة العامة','General Administration']];
+var UN=function(){try{return (S.v51&&S.v51.un323)||{}}catch(e){return {}}};
+function mapNames(h){if(typeof h!=='string')return h;var u=UN(),out=h;CANON.forEach(function(c){var o=u[c[0]];if(!o)return;if(o.ar&&o.ar!==c[1])out=out.split(c[1]).join(o.ar);if(o.en&&o.en!==c[2])out=out.split(c[2]).join(o.en)});return out}
+V5.unitName323=function(k,lang){var c=CANON.find(function(x){return x[0]===k});if(!c)return '';var o=UN()[k]||{};return lang==='en'?(o.en||c[2]):(o.ar||c[1])};
+function wrapCert(){try{var f=W.certHTML;if(typeof f!=='function'||f.__u323)return;var g=function(){var h=f.apply(this,arguments);try{return h&&typeof h.then==='function'?h.then(mapNames):mapNames(h)}catch(e){return h}};g.__u323=1;W.certHTML=g;try{certHTML=g}catch(e){}}catch(e){}}
+setTimeout(wrapCert,0);setTimeout(wrapCert,1500);setTimeout(wrapCert,5000);
+function unitView(){
+ if(!central())return '<p class="msg er">'+L('هذه الخدمة للإدارة المركزية فقط.','This service is for the central administration only.')+'</p>';
+ var u=UN();
+ var sg={};(S.certs||[]).forEach(function(c){var a=c.v51&&c.v51.sg;if(!a||c.revoked)return;a.forEach(function(x){var k=(x.n||'')+'|'+(x.t||'');if(!sg[k])sg[k]={n:x.n,ne:x.ne,t:x.t,te:x.te,c:0};sg[k].c++})});
+ var sgl=Object.keys(sg).map(function(k){return sg[k]}).sort(function(a,b){return b.c-a.c});
+ return '<div class="box"><h3>'+L('أسماء الجهات المعتمدة','Approved unit names')+'</h3><p class="mu">'+L('اسم واحد لكل جهة بالعربية والإنجليزية. أي تعديل هنا يُطبَّق تلقائياً على جميع الوثائق والخطابات عند عرضها وإصدارها، ويبقى الاسم المعتمد الحالي إن تُرك الحقل كما هو.','One name per unit in Arabic and English. Any change here applies automatically to every document and letter when it is viewed or issued; leaving a field unchanged keeps the current approved name.')+'</p>'+
+  '<form onsubmit="return V51.h.un323(this)"><div class="t323"><table class="tb"><tr><th>'+L('الجهة','Unit')+'</th><th>'+L('الاسم العربي','Arabic name')+'</th><th>'+L('الاسم الإنجليزي','English name')+'</th></tr>'+
+  CANON.map(function(c){var o=u[c[0]]||{};return '<tr><td>'+e0(c[1])+'</td><td><input name="ar_'+c[0]+'" value="'+e0(o.ar||c[1])+'" style="min-width:220px"></td><td><input dir="ltr" name="en_'+c[0]+'" value="'+e0(o.en||c[2])+'" style="min-width:260px"></td></tr>'}).join('')+
+  '</table></div><button class="btn">'+L('حفظ الأسماء المعتمدة','Save approved names')+'</button> <button type="button" class="btn s" onclick="V51.h.un323x()">'+L('استعادة الأسماء الأصلية','Restore original names')+'</button></form></div>'+
+  '<div class="box"><h3>'+L('التواقيع المستعملة في الوثائق السارية','Signatures used in valid documents')+'</h3><div class="t323"><table class="tb"><tr><th>'+L('الموقّع','Signatory')+'</th><th>'+L('الصفة','Title')+'</th><th>'+L('عدد الوثائق','Documents')+'</th></tr>'+
+  (sgl.map(function(x){return '<tr><td>'+e0(L(x.n,x.ne||x.n))+'</td><td>'+e0(L(x.t,x.te||x.t))+'</td><td>'+x.c+'</td></tr>'}).join('')||'<tr><td colspan="3">'+L('لا توجد.','None.')+'</td></tr>')+'</table></div>'+
+  '<p class="mu">'+L('الرئيس يوقّع، والختم على السجل الأكاديمي فقط. لتغيير الموقّعين أو صورهم استعمل «التوقيعات والأختام».','The President signs; the seal appears on the academic record only. To change signatories or their images, use “Signatures & seals”.')+'</p><button type="button" class="btn s" onclick="V51.h.sig323()">'+L('فتح التوقيعات والأختام','Open Signatures & seals')+'</button></div>'}
+H.un323=function(f){var u={};CANON.forEach(function(c){var a=String(f['ar_'+c[0]].value||'').trim(),e=String(f['en_'+c[0]].value||'').trim();if((a&&a!==c[1])||(e&&e!==c[2]))u[c[0]]={ar:a||c[1],en:e||c[2]}});
+ S.v51=S.v51||{};S.v51.un323=u;S.v51.un323At=new Date().toISOString();try{V5.aud&&V5.aud(L('تعديل أسماء الجهات المعتمدة','Approved unit names changed'),'un323',JSON.stringify(u))}catch(e){}
+ try{save()}catch(e){}T(L('حُفظت الأسماء المعتمدة.','Approved names saved.'));re();return false};
+H.un323x=function(){if(!confirm(L('استعادة الأسماء الأصلية لكل الجهات؟','Restore the original names for all units?')))return;S.v51=S.v51||{};S.v51.un323={};try{save()}catch(e){}T(L('استُعيدت الأسماء الأصلية.','Original names restored.'));re()};
+H.sig323=function(){var b=document.querySelector('[data-v51="v51s"]');if(b)b.click()};
+
+/* ---------- تسجيل التبويبات (للإدارة المركزية فقط) ---------- */
+var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView]];
+function reg(){try{var C=V5.core;if(!C||!C.V51TABS)return false;TABS.forEach(function(t){if(C.V51TABS.some(function(x){return x[0]===t[0]}))return;C.V51TABS.push([t[0],t[1],t[2],function(){return t[3]()}]);C.TABLBL[t[1]]=t[0];C.TABLBL[t[2]]=t[0];C.SVC_ADMIN.push([t[0],t[1],t[2]])});
+ var _can=V5.can;if(_can&&!_can.__p323){V5.can=function(s){if(/^v323/.test(s))return central();return _can.apply(this,arguments)};V5.can.__p323=1;V5.can.__f263=_can.__f263;V5.can.__p270=_can.__p270;try{C.can=V5.can}catch(e){}}return true}catch(e){return false}}
+if(!reg()){var n=0,iv=setInterval(function(){if(reg()||++n>60)clearInterval(iv)},500)}
+W.P323F={kpiView:kpiView,rankView:rankView,unitView:unitView,mapNames:mapNames};
+}catch(e){console.error('v323',e)}})();
