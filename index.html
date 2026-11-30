@@ -127,7 +127,7 @@
         var ok = Array.isArray(rows) && rows.length && rows.every(function (c) { return c && c.rec && c.type !== 'exam' && c.type !== 'plt' && c.type && CT252[c.type]; });
         if (!ok) throw new Error('fallback');
         clearTimeout(t252);
-        D.getElementById('o252').innerHTML = rows.map(card252).join('') + '<div class="more"><a class="btn" id="m252" href="/#/verify/' + encodeURIComponent(V252) + '">مشاركة الشهادة وخيارات أخرى</a></div>';
+        D.getElementById('o252').innerHTML = rows.map(card252).join('') + '<div class="more"><a class="btn" id="m252" style="color:#fff;text-decoration:none" href="/#/verify/' + encodeURIComponent(V252) + '">مشاركة الشهادة وخيارات أخرى</a></div>';
         D.getElementById('m252').addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); full252(); }, true);
         try { D.title = 'التحقق من الشهادات والوثائق — معهد التمهيد'; } catch (x) { }
         });
