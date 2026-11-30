@@ -19542,7 +19542,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v316';
+window.__BUILD__='v317';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24793,6 +24793,17 @@ try{var _ch=W.certHTML||certHTML;if(typeof _ch==='function'&&!_ch.__v303){var f=
 var W=window,X=W.V51;if(!X)return;
 /* v307: اعتُمد التصميم الجديد لشهادة التخرج (إطار مزدوج بنجوم الزوايا) */
 var ON=function(){return W.__g8v304!==0};
+/* v316: توازن ترويسة الخطابات — عمودان متساويان حول الشعار، والعربي والإنجليزي بالارتفاع والتباعد نفسيهما */
+try{if(!document.getElementById('css316')){var st316=document.createElement('style');st316.id='css316';st316.textContent=
+'.tmp.l287>div[style*="top:56px"][style*="space-between"]{display:grid!important;grid-template-columns:1fr auto 1fr;column-gap:14px;align-items:center}'+
+'.tmp.l287>div[style*="top:56px"][style*="space-between"]>img{height:50px!important;justify-self:center}'+
+'.tmp.l287>div[style*="top:56px"][style*="space-between"]>div{min-width:0!important;width:auto!important;white-space:nowrap;text-align:center!important}'+
+'.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:first-child{font-size:17px!important;line-height:25px!important}'+
+'.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:first-child b{font-size:20px!important;line-height:25px}'+
+'.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:last-child{font-size:13px!important;line-height:25px!important}'+
+'.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:last-child b{font-size:16px!important;line-height:25px}';
+document.head.appendChild(st316)}}catch(e){}
+
 /* v315: مدة تكليف مكتوبة نصاً (للتجديد) تتقدّم على الحساب الآلي */
 (function t314(n){try{var d=X.dur274;if(typeof d==='function'){if(!d.__t314){var nd=function(a){if(a&&a.termAr)return[String(a.termAr),String(a.termEn||'')];return d.apply(this,arguments)};nd.__t314=1;X.dur274=nd}return}}catch(e){}if(n<100)setTimeout(function(){t314(n+1)},300)})(0);
 
