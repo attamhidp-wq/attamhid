@@ -18,7 +18,10 @@ try{if(!document.getElementById('css316')){var st316=document.createElement('sty
 '.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:first-child{font-size:17px!important;line-height:25px!important}'+
 '.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:first-child b{font-size:20px!important;line-height:25px}'+
 '.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:last-child{font-size:13px!important;line-height:25px!important}'+
-'.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:last-child b{font-size:16px!important;line-height:25px}';
+'.tmp.l287>div[style*="top:56px"][style*="space-between"]>div:last-child b{font-size:16px!important;line-height:25px}'+
+'.l59 .l59-ha,.l59 .l59-he{width:250px!important;text-align:center!important;line-height:25px!important;font-weight:400!important;top:48px!important}'+
+'.l59 .l59-ha{font-size:17px!important}.l59 .l59-he{font-size:13px!important}'+
+'.l59 .l59-ha>div:first-child{font-size:20px;font-weight:700}.l59 .l59-he>div:first-child{font-size:16px;font-weight:700}';
 document.head.appendChild(st316)}}catch(e){}
 
 /* v315: مدة تكليف مكتوبة نصاً (للتجديد) تتقدّم على الحساب الآلي */

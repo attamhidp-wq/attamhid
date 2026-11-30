@@ -78,7 +78,7 @@ function letter289(h,c){
  var nm=c.name||R['الاسم']||'',prog=R['البرنامج']||'';
  var ids=[];if(R['الجنسية'])ids.push('الجنسية: '+R['الجنسية']);if(R['رقم الهوية'])ids.push('رقم الهوية: <bdi dir="ltr" style="white-space:nowrap">'+R['رقم الهوية']+'</bdi>');if(R['الرقم الأكاديمي']&&c.type!=='acc')ids.push('الرقم الأكاديمي: <bdi dir="ltr" style="white-space:nowrap">'+R['الرقم الأكاديمي']+'</bdi>');if(R['الرقم الوظيفي'])ids.push('الرقم الوظيفي: <bdi dir="ltr" style="white-space:nowrap">'+R['الرقم الوظيفي']+'</bdi>');
  var who=(isStu?w('الطالب','الطالبة','الطالب/ـة'):w('المكرم','المكرمة','المكرم/ـة'))+'/ <b>'+esc(nm)+'</b>'+(ids.length?' ('+ids.join('، ')+')':'');
- var unit=K.unit;if(c.type==='intro'&&!isStu)unit='إدارة الموارد البشرية';
+ var unit=K.unit,unitEn0=K.unitEn;if(c.type==='intro'&&!isStu){var fac=/^1/.test(String(c.uid||''));unit=fac?'قسم شؤون أعضاء هيئة التدريس':'قسم شؤون الموظفين';unitEn0=fac?'Faculty Affairs Department':'Staff Affairs Department'}
  var body='',salute='',subj='';
  if(c.type==='acc'){
   subj='قبول '+w('الطالب','الطالبة','الطالب/ـة')+'/ '+esc(nm)+(prog?' في برنامج '+prog:'');
@@ -100,7 +100,7 @@ function letter289(h,c){
  }
  var KCC=K.cc.map(function(x){return x==='@'?w('الطالب المعني','الطالبة المعنية','الطالب/ـة المعني/ـة'):x==='الملف'?(isStu?'الملف الأكاديمي':'الملف الوظيفي'):x});
  var sigH=sgs.slice(0,3).map(function(s){return sign(s,sgs.length>2?200:250)}).join('');
- var h2=head({unit:unit,unitEn:unit===K.unit?K.unitEn:'Human Resources'})+meta({rec:c.rec,date:c.date||new Date().toISOString().slice(0,10),att:c.att})+
+ var h2=head({unit:unit,unitEn:unitEn0})+meta({rec:c.rec,date:c.date||new Date().toISOString().slice(0,10),att:c.att})+
   '<div style="position:absolute;top:262px;right:64px;left:64px;'+A+';color:#111">'+
    '<p style="margin:0 0 12px;font-size:16px"><b>الموضوع:</b> '+subj+'</p>'+TITLE(tt||'خطاب')+salute+
    '<p style="margin:0 0 8px;font-size:16px">السلام علي'+(c.type==='acc'?'ك':'كم')+' ورحمة الله وبركاته، وبعد:</p>'+DATA+body+
