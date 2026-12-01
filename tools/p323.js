@@ -14,7 +14,7 @@ var e0=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){re
 var central=function(){return typeof me!=='undefined'&&me&&me.r==='admin'&&!me.unit&&!V5.imp64};
 var rpc=async function(n,a){if(typeof sb==='undefined'||!sb)throw new Error('offline');var r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data};
 var T=function(m){try{toast(m)}catch(e){}};
-var re=function(){try{go()}catch(e){}};
+var re=function(){try{W.__force71=1;go()}catch(e){}};
 var P=W.P323||(W.P323={kpi:null,rank:{},terms:null,term:'2027-1',busy:0,err:''});
 var f1=function(x){return x==null||x===''?'—':(Math.round(x*10)/10).toString()};
 var tLab=function(t){if(!t)return '—';var o=t.n==1?L('الأول','First'):t.n==2?L('الثاني','Second'):L('الصيفي','Summer');return L('الفصل '+o+' '+t.hy+'هـ ('+t.gy+'م)',o+' Semester '+t.gy)};
@@ -197,13 +197,11 @@ H.rt324=function(v,force){P.rt=v;if(force&&P.rd)delete P.rd[v];re()};
  function box(d){var en=L('a','b')==='b';var st={registered:L('مسجّل، بانتظار تحديد الموعد','Registered, awaiting a time'),scheduled:L('مجدول','Scheduled'),started:L('جارٍ الآن','In progress'),submitted:L('أُدّي، بانتظار الدفع','Taken, awaiting payment'),paid_claimed:L('أُدّي، بانتظار تأكيد الدفع','Taken, payment being confirmed'),paid:L('أُدّي، تصدر الشهادة قريباً','Taken, certificate coming'),issued:L('صدرت النتيجة','Result issued')};
   var p=d.plt,r=d.rank||{},rows=[];
   rows.push([L('بدء دراستك','Your studies start'),en?dmy(d.start):AD(dmy(d.start))+'م']);
-  rows.push([L('اختبار تحديد المستوى (إلزامي)','Placement test (mandatory)'),p?(st[p.status]||p.status)+(p.status==='scheduled'&&p.at?' — '+mk(p.at)+L(' بتوقيت مكة',' Makkah time'):'')+(p.score!=null?' — '+p.score+'٪ '+(p.level||''):''):'<a href="#/plt">'+L('لم تسجّل بعد — سجّل الآن','Not registered — register now')+'</a>']);
+  rows.push([L('اختبار تحديد المستوى','Placement test'),p?(st[p.status]||p.status)+(p.status==='scheduled'&&p.at?' — '+mk(p.at)+L(' بتوقيت مكة',' Makkah time'):'')+(p.score!=null?' — '+p.score+'٪ '+(p.level||''):''):'<a href="#/plt">'+L('لم تسجّل بعد — سجّل الآن','Not registered — register now')+'</a>']);
   if(d.fast)rows.push([L('تسريع بدء الدراسة','Earlier start'),r.rank?L('ترتيبك في المفاضلة: ','Your ranking: ')+r.rank+L(' من ',' of ')+r.of:L('يُحتسب ترتيبك بعد صدور نتيجة اختبارك (٦٠٪ الاختبار + ٤٠٪ معدل آخر مؤهل).','Your ranking is computed after your test result (60% test + 40% last-qualification GPA).')]);
   if((d.missing||[]).length)rows.push([L('مطلوب منك','Still needed'),d.missing.map(e0).join('، ')]);
   return '<div class="box p330" style="border-inline-start:4px solid #1f5fa8"><h3>'+L('قبل بدء دراستك','Before your studies start')+'</h3><table class="tb">'+rows.map(function(x){return '<tr><th style="width:38%">'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join('')+'</table></div>'}
- setInterval(function(){try{var k=location.hash.replace(/^#\/?/,'').split('/')[0];if(k!=='student'||typeof me==='undefined'||!me||me.r!=='student'||document.querySelector('.p330'))return;
-  if(C.d===undefined){if(C.ld||typeof sb==='undefined'||!sb)return;C.ld=1;sb.rpc('v330_my_prestart').then(function(x){C.d=(x&&x.data)||null;C.ld=0},function(){C.d=null;C.ld=0});return}
-  if(!C.d||C.d.started)return;var a=document.querySelector('#app');if(a)a.insertAdjacentHTML('afterbegin',box(C.d))}catch(e){}},1200)})();
+ window.box330=function(){try{if(typeof me==='undefined'||!me||me.r!=='student')return '';if(C.d===undefined){if(!C.ld&&typeof sb!=='undefined'&&sb){C.ld=1;sb.rpc('v330_my_prestart').then(function(x){C.d=(x&&x.data)||null;C.ld=0;window.__force71=1;try{go()}catch(e){}},function(){C.d=null;C.ld=0})}return ''}if(!C.d||C.d.started)return '';return box(C.d)}catch(e){return ''}}})();
 
 /* ---------- v330: فحص بيانات طلب الالتحاق قبل إرساله، وتعليمات أوضح لإرسال المستندات ---------- */
 (function(){document.addEventListener('submit',function(ev){try{var f=ev.target;if(!f||!f.querySelector||!f.querySelector('#q64o')||!f.birth)return;var bad=[];

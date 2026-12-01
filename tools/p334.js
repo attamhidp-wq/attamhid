@@ -15,7 +15,7 @@ var rpc=async function(n,a){if(typeof sb==='undefined'||!sb)throw new Error('off
 var who=function(){return typeof me!=='undefined'&&me?me:null};
 var central=function(){var m=who();return m&&m.r==='admin'&&!m.unit&&!V5.imp64};
 var A=W.A334={v:'list'},H=V5.h=V5.h||{};
-var re=function(){try{go()}catch(e){}};
+var re=function(){try{W.__force71=1;go()}catch(e){}};
 var MK=[['','بدون تحضير','Not taken'],['present','حاضر','Present'],['absent','غائب','Absent'],['excused','غائب بعذر','Excused'],['leave','إجازة','Leave'],['sick','مريض','Sick']];
 var SS={sched:['مجدولة','Scheduled'],held:['منعقدة','Held'],cancel:['ملغاة','Cancelled'],post:['مؤجلة','Postponed']};
 var MD={'in':['حضورية','In person'],rec:['مسجلة','Recorded'],online:['مباشرة','Live']};
@@ -94,7 +94,7 @@ function cfgBox(){var c=(A.course&&A.course.cfg)||A.cfg||{w1:10,w2:20,ban:25,max
 H.cfg334=function(f){var p={};['w1','w2','ban','max','selfDays'].forEach(function(k){if(f[k].value!=='')p[k]=+f[k].value});rpc('att334_admin',{p_act:'cfg',p:p}).then(function(r){if(r&&r.error)alert(L('تحقق من القيم: حد الحرمان لا يزيد على الحد الأقصى، والحد الأقصى لا يزيد على ٥٠٪.','Check values: the ban limit cannot exceed the maximum, and the maximum cannot exceed 50%.'));else{A.cfg=r.cfg;try{toast(L('حُفظت الإعدادات.','Settings saved.'))}catch(e){}}}).catch(function(e){alert(String(e.message||e))});return false};
 
 /* ----- الطالب ----- */
-function stuView(){load('my',function(){return rpc('att334_my',{p_term:null})});var d=A.my;
+function stuView(){load('my',function(){return rpc('att334_my',{p_term:null,p_sid:V5.imp64&&V5.imp64.id?String(V5.imp64.id):null})});var d=A.my;
  var h='<div class="box"><h2>'+L('حضوري وغيابي','My attendance')+'</h2>';if(!d)return h+'<p>'+L('جارٍ التحميل…','Loading…')+'</p></div>';if(d.err)return h+'<p class="msg er">'+e0(d.err)+'</p></div>';
  h+=rules(d.cfg)+'</div>';if(!(d.courses||[]).length)return h+'<p class="mu">'+L('لا توجد محاضرات مسجلة لك في هذا الفصل بعد.','No lectures recorded for you this semester yet.')+'</p>';
  return h+d.courses.map(function(c){var s=c.s||{};return '<div class="box"><h3>'+e0(c.code)+' '+e0(L(c.name,c.nameEn||c.name))+' — '+badge(s)+'</h3><p>'+L('حاضر: ','Present: ')+s.present+' · '+L('غائب: ','Absent: ')+s.absent+' · '+L('بعذر/إجازة/مرض: ','Excused/leave/sick: ')+s.excused+' · '+L('من ','of ')+s.n+L(' محاضرة',' lectures')+'</p><p>'+L('غيابك بلا عذر: ','Unexcused absence: ')+pct(s.pctAbs)+L(' (الحد ',' (limit ')+pct(s.cap)+') · '+L('مع الأعذار: ','With excuses: ')+pct(s.pctAll)+L(' (الحد الأقصى ',' (maximum ')+pct(s.max)+')</p>'+
@@ -107,7 +107,6 @@ function page(){var m=who();if(!m)return '<div class="box"><p>'+L('سجّل ال
  return '<p class="mu">'+L('هذه الصفحة للطلاب وأعضاء هيئة التدريس والإدارة.','This page is for students, faculty and the administration.')+'</p>'}
 if(typeof V!=='undefined'&&V)V.att=page;
 W.P334F={page:page};
-setInterval(function(){try{var k=location.hash.replace(/^#\/?/,'').split('/')[0],m=who();if(!m||(k!=='student'&&k!=='fp')||document.querySelector('.p334l'))return;if(k==='student'&&m.r!=='student')return;if(k==='fp'&&m.r!=='faculty')return;
- var a=document.querySelector('#app');if(a)a.insertAdjacentHTML('afterbegin','<div class="box p334l" style="border-inline-start:4px solid #1a7f37"><b>'+L('الحضور والغياب','Attendance')+'</b> — '+(m.r==='student'?L('اطّلع على حضورك ونسب غيابك وأكّد مشاهدة المحاضرات المسجلة.','See your attendance and absence rates and confirm recorded lectures.'):L('حضّر طلابك، وألغِ المحاضرة أو أجّلها.','Take attendance, cancel or postpone lectures.'))+' <a class="btn" href="#/att">'+L('فتح','Open')+'</a></div>')}catch(e){}},1200);
+W.box334=function(){try{var m=who();if(!m||(m.r!=='student'&&m.r!=='faculty'))return '';return '<div class="box p334l" style="border-inline-start:4px solid #1a7f37"><b>'+L('الحضور والغياب','Attendance')+'</b> — '+(m.r==='student'?L('اطّلع على حضورك ونسب غيابك وأكّد مشاهدة المحاضرات المسجلة.','See your attendance and absence rates and confirm recorded lectures.'):L('حضّر طلابك، وألغِ المحاضرة أو أجّلها.','Take attendance, cancel or postpone lectures.'))+' <a class="btn" href="#/att">'+L('فتح','Open')+'</a></div>'}catch(e){return ''}};
 try{if(V5.core&&V5.core.V51TABS&&!V5.core.V51TABS.some(function(x){return x[0]==='v334a'}))V5.core.V51TABS.push(['v334a','الحضور والغياب','Attendance',function(){return '<p><a class="btn" href="#/att">'+L('فتح صفحة الحضور والغياب','Open the attendance page')+'</a></p>'}])}catch(e){}
 }catch(e){try{console.warn('p334',e)}catch(_){}}})();
