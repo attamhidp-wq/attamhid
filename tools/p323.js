@@ -41,7 +41,7 @@ function kpiView(){
   c(k.pltReg,'مسجلون في اختبار تحديد المستوى','Placement registrations')+c(k.pltDone,'نتائج صادرة','Results issued')+c(k.pltAvg==null?null:f1(k.pltAvg)+'٪','متوسط نتائج الاختبار','Average placement score')+
   c(k.mail7,'رسائل بريد خلال 7 أيام','Emails in 7 days')+c(pct(k.mailOk7,k.mail7),'نسبة التسليم','Delivery rate')+c(k.mailFail7,'رسائل لم تُسلَّم','Undelivered')+'</div>'+
   '<div class="t323" style="display:flex;gap:16px;flex-wrap:wrap"><table class="tb"><tr><th>'+L('فصل القبول','Intake')+'</th><th>'+L('العدد','Count')+'</th></tr>'+bt+'</table><table class="tb"><tr><th>'+L('حالة القيد','Status')+'</th><th>'+L('العدد','Count')+'</th></tr>'+bs+'</table></div>'+
-  '<p><b>'+L('عقود وتكليفات تنتهي خلال 90 يوماً:','Contracts ending within 90 days:')+'</b> '+(ct?'<ul>'+ct+'</ul>':L('لا يوجد.','None.'))+'</p>'+(eid?'<p class="mu">'+eid+'</p>':'')+'</div>'}
+  '<p><b>'+L('عقود وتكليفات تنتهي خلال 90 يوماً:','Contracts ending within 90 days:')+'</b> '+(ct?'<ul>'+ct+'</ul>':L('لا يوجد.','None.'))+'</p>'+(eid?'<p class="mu">'+eid+'</p>':'')+'</div>'+mailBox()}
 V5.h=V5.h||{};var H=V5.h;
 H.k323r=function(){P.kpi=null;re()};
 
@@ -62,7 +62,7 @@ function rankView(){
   (r||[]).map(function(x){var stt=x.a?'<span class="ok323">'+L('مُسرَّع','Accelerated')+'</span>':x.plt==null?'<span class="w323">'+(x.pst==='registered'?L('مسجّل، لم يختبر بعد','Registered, not tested'):L('لم يسجّل في الاختبار','Not registered for the test'))+'</span>':L('مرتَّب','Ranked');
    return '<tr><td>'+(x.rank||'—')+'</td><td dir="ltr">'+e0(x.id)+'</td><td>'+e0(L(x.name,x.nameEn||x.name))+'</td><td>'+e0(x.country||'')+'</td><td>'+f1(x.gpa)+'</td><td>'+f1(x.plt)+'</td><td><b>'+f1(x.score)+'</b></td><td>'+stt+'</td><td>'+(x.a?'':x.score==null?'<span class="mu">'+L('بعد صدور نتيجة الاختبار','After the test result')+'</span>':'<button type="button" class="btn s" onclick="V51.h.acc323(\''+e0(x.id)+'\')"'+(P.busy?' disabled':'')+'>'+L('تسريع','Accelerate')+'</button>')+'</td></tr>'}).join('')+'</table></div>'+
   (P.err?'<p class="msg er">'+e0(P.err)+'</p>':'')+'</div>';
- return h+deferBox(opt)}
+ return h+remBox()+deferBox(opt)}
 function deferBox(opt){
  var sts=(S.students||[]).slice().sort(function(a,b){return String(a.id).localeCompare(String(b.id))});
  return '<div class="box"><h3>'+L('تأجيل بدء دراسة طالب مقبول','Defer an admitted student\'s start')+'</h3><p class="mu">'+L('ينقل الطالب إلى الفصل المختار، ويلغي تسجيل مقرراته الحالية (مع حفظها في سجله)، ويحدّث خطاب القبول وبطاقة الطالب وطلب التسجيل، ويلغي إفادة القيد وشهادة التعريف إن كان بدء الدراسة لاحقاً، مع بريد اختياري للطالب.','Moves the student to the chosen semester, drops current course registrations (kept in history), updates the acceptance letter, ID card and registration request, revokes enrolment/introduction letters if the new start is later, and optionally emails the student.')+'</p>'+
@@ -111,10 +111,62 @@ H.un323=function(f){var u={};CANON.forEach(function(c){var a=String(f['ar_'+c[0]
 H.un323x=function(){if(!confirm(L('استعادة الأسماء الأصلية لكل الجهات؟','Restore the original names for all units?')))return;S.v51=S.v51||{};S.v51.un323={};try{save()}catch(e){}T(L('استُعيدت الأسماء الأصلية.','Original names restored.'));re()};
 H.sig323=function(){var b=document.querySelector('[data-v51="v51s"]');if(b)b.click()};
 
+
+/* ---------- v324: البريد غير المسلَّم ---------- */
+function mailBox(){
+ if(P.mi===undefined&&!P._lm){P._lm=1;rpc('v324_mail_issues').then(function(d){P.mi=d||[];P._lm=0;re()}).catch(function(e){P._lm=0;P.mi=[];P.err=String(e.message||e);re()})}
+ var a=P.mi;var h='<div class="box"><h3>'+L('البريد غير المسلَّم','Undelivered email')+'</h3><p class="mu">'+L('عناوين ارتدّ إليها البريد أو أُوقف الإرسال إليها تلقائياً. صحّح العنوان فيُحدَّث في ملف صاحبه وتُعاد آخر رسالة من كل نوع، أو ارفع الإيقاف إن كان العنوان صحيحاً والارتداد مؤقتاً.','Addresses that bounced or were auto-suppressed. Correct the address to update the owner\'s record and resend the latest message of each kind, or lift the block if the address is correct and the bounce was temporary.')+'</p>';
+ if(a===undefined)return h+'<p>'+L('جارٍ التحميل…','Loading…')+'</p></div>';
+ if(!a.length)return h+'<p class="ok323">'+L('لا توجد مشكلات تسليم حالياً.','No delivery problems right now.')+'</p></div>';
+ return h+'<div class="t323"><table class="tb"><tr><th>'+L('العنوان','Address')+'</th><th>'+L('صاحبه','Owner')+'</th><th>'+L('السبب','Reason')+'</th><th>'+L('رسائل','Messages')+'</th><th>'+L('العنوان الصحيح','Correct address')+'</th><th></th></tr>'+
+  a.map(function(x,i){var o=x.owner||{};var ok={student:L('طالب','Student'),faculty:L('عضو هيئة تدريس','Faculty'),staff:L('موظف','Staff'),placement:L('اختبار تحديد المستوى','Placement')}[o.kind]||'—';
+   var why=String(x.why||'');why=/^suppressed/.test(why)?L('موقوف بعد ارتدادين','Suppressed after two bounces'):/MailboxFull/i.test(why)?L('صندوق البريد ممتلئ','Mailbox full'):why.slice(0,60);
+   return '<tr><td dir="ltr">'+e0(x.addr)+'</td><td>'+e0(o.name||'—')+'<br><span class="mu">'+ok+' '+e0(o.id||'')+'</span></td><td>'+e0(why)+'</td><td>'+x.n+'</td><td><input dir="ltr" id="mf324_'+i+'" type="email" placeholder="name@example.com" style="min-width:200px"></td><td><button type="button" class="btn s" onclick="V51.h.mf324('+i+')"'+(P.busy?' disabled':'')+'>'+L('تصحيح وإعادة الإرسال','Correct & resend')+'</button> <button type="button" class="btn s" onclick="V51.h.mu324('+i+')"'+(P.busy?' disabled':'')+'>'+L('رفع الإيقاف','Lift block')+'</button></td></tr>'}).join('')+'</table></div></div>'}
+H.mf324=async function(i){var x=(P.mi||[])[i];if(!x)return;var v=String((document.getElementById('mf324_'+i)||{}).value||'').trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)){T(L('اكتب عنواناً صحيحاً.','Enter a valid address.'));return}
+ if(!confirm(L('تغيير '+x.addr+' إلى '+v+' في ملف صاحبه وإعادة إرسال آخر رسالة من كل نوع؟','Change '+x.addr+' to '+v+' in the owner\'s record and resend the latest message of each kind?')))return;
+ P.busy=1;re();try{var d=await rpc('v324_mail_fix',{p_old:x.addr,p_new:v,p_resend:true});T(L('حُدِّث ','Updated ')+d.updated+L(' سجل، وأُعيد إرسال ',' record(s); resent ')+d.resent+L(' رسالة.',' message(s).'));
+  try{['students','faculty'].forEach(function(k){(S[k]||[]).forEach(function(r){if(String(r.email||'').toLowerCase()===x.addr)r.email=v})});((S.v51&&S.v51.members)||[]).forEach(function(r){if(String(r.email||'').toLowerCase()===x.addr)r.email=v})}catch(e){}
+  P.mi=undefined}catch(e){T(L('تعذّر: ','Failed: ')+String(e.message||e))}P.busy=0;re()};
+H.mu324=async function(i){var x=(P.mi||[])[i];if(!x)return;if(!confirm(L('رفع الإيقاف عن '+x.addr+' وإعادة المحاولة؟ استعمله فقط إن كان العنوان صحيحاً.','Lift the block on '+x.addr+' and retry? Use only if the address is correct.')))return;
+ P.busy=1;re();try{var d=await rpc('v324_mail_unblock',{p_addr:x.addr});T(L('رُفع الإيقاف، وأُعيدت ','Block lifted; requeued ')+d.requeued+L(' رسالة.',' message(s).'));P.mi=undefined}catch(e){T(L('تعذّر: ','Failed: ')+String(e.message||e))}P.busy=0;re()};
+
+/* ---------- v324: تذكير اختبار تحديد المستوى ---------- */
+function remBox(){return '<div class="box"><h3>'+L('تذكير اختبار تحديد المستوى','Placement test reminders')+'</h3><p class="mu">'+L('يُرسَل تلقائياً كل أحد للمؤجَّلين الذين لم تصدر نتيجة اختبارهم (من سجّل ولم يختبر، ومن لم يسجّل)، بحدّ أقصى ثلاث مرات لكل طالب، ويتوقف فور صدور النتيجة. تتحدث المفاضلة تلقائياً مع كل نتيجة.','Sent automatically every Sunday to deferred students without an issued result (registered but untested, or unregistered), at most three times per student; stops once the result is issued. Ranking updates automatically with each result.')+'</p><button type="button" class="btn s" onclick="V51.h.rm324()"'+(P.busy?' disabled':'')+'>'+L('إرسال التذكير الآن لمن يستحقه','Send the reminder now to those due')+'</button></div>'}
+H.rm324=async function(){try{var d=await rpc('v324_plt_remind',{p_send:false,p_preview_to:null});if(!d.count){T(L('لا يوجد من يستحق التذكير الآن.','Nobody is due a reminder now.'));return}
+ if(!confirm(L('إرسال تذكير لـ '+d.count+' طالباً الآن؟','Send a reminder to '+d.count+' student(s) now?')))return;P.busy=1;re();var r=await rpc('v324_plt_remind',{p_send:true,p_preview_to:null});T(L('أُرسل التذكير إلى ','Reminder sent to ')+r.count)}catch(e){T(L('تعذّر: ','Failed: ')+String(e.message||e))}P.busy=0;re()};
+
+/* ---------- v324: جاهزية الفصل ---------- */
+function readyView(){
+ if(!central())return '<p class="msg er">'+L('هذه الخدمة للإدارة المركزية فقط.','This service is for the central administration only.')+'</p>';
+ loadTerms();P.rt=P.rt||'2026-2';P.rd=P.rd||{};var d=P.rd[P.rt];
+ if(d===undefined&&!P['_rd'+P.rt]){P['_rd'+P.rt]=1;rpc('v324_ready',{p_term:P.rt}).then(function(x){P.rd[P.rt]=x;P['_rd'+P.rt]=0;re()}).catch(function(e){P['_rd'+P.rt]=0;P.err=String(e.message||e);re()})}
+ var terms=P.terms||[];
+ var h='<div class="box"><h3>'+L('جاهزية الفصل الدراسي','Semester readiness')+'</h3><label>'+L('الفصل: ','Semester: ')+'<select onchange="V51.h.rt324(this.value)">'+terms.map(function(t){return '<option value="'+e0(t.id)+'"'+(t.id===P.rt?' selected':'')+'>'+e0(tLab(t))+'</option>'}).join('')+'</select></label> <button type="button" class="btn s" onclick="V51.h.rt324(P323.rt,1)">'+L('إعادة الفحص','Re-check')+'</button>';
+ if(!d)return h+'<p>'+L('جارٍ الفحص…','Checking…')+'</p></div>';
+ if(!d.ok)return h+'<p class="msg er">'+e0(d.err||'')+'</p></div>';
+ var ok=function(b,a,e){return '<li>'+(b?'<span class="ok323">✓</span> ':'<span class="w323">✗</span> ')+L(a,e)+'</li>'};
+ var ev=d.events||[],reg=ev.find(function(x){return x.cat==='reg'}),st=d.students||[],cr=d.courses||[];
+ var noT=cr.filter(function(c){return !c.teacher}).length,noS=cr.filter(function(c){return !c.sched}).length,noR=cr.filter(function(c){return !c.room}).length;
+ var noInv=st.filter(function(s){return !s.inv}).length,noCard=st.filter(function(s){return !s.cardOk}).length,noMail=st.filter(function(s){return !s.email}).length;
+ h+='<ul style="line-height:2">'+
+  ok(!!reg,'فترة تسجيل المقررات محددة في التقويم'+(reg?': '+reg.start+' → '+reg.end:''),'Course registration window is set'+(reg?': '+reg.start+' → '+reg.end:''))+
+  ok(st.length>0,st.length+' طالباً منتظماً يدرسون في هذا الفصل',st.length+' active student(s) in this semester')+
+  ok(!noMail,noMail?noMail+' طالباً بلا بريد صالح':'لكل الطلاب بريد صالح',noMail?noMail+' without a valid email':'All students have a valid email')+
+  ok(!noCard,noCard?noCard+' بطاقة تنتهي قبل نهاية الفصل':'البطاقات سارية حتى نهاية الفصل',noCard?noCard+' card(s) expire before the semester ends':'Cards valid through the semester')+
+  ok(!noInv,noInv?noInv+' طالباً بلا مطالبة رسوم لهذا الفصل (الرسوم: '+(d.fee||'—')+')':'مطالبات الرسوم صادرة',noInv?noInv+' student(s) without a fee claim for this semester':'Fee claims issued')+
+  ok(!noT,noT?noT+' من '+cr.length+' مقررات المستوى الأول بلا أستاذ مُسنَد':'لكل المقررات أستاذ مُسنَد',noT?noT+' of '+cr.length+' level-one courses have no assigned teacher':'Every course has a teacher')+
+  ok(!noS,noS?noS+' مقرراً بلا يوم ووقت':'جداول المقررات مكتملة',noS?noS+' course(s) without day and time':'Course timetable complete')+
+  ok(!noR,noR?noR+' مقرراً بلا قاعة أو رابط':'لكل مقرر قاعة أو رابط',noR?noR+' course(s) without a room or link':'Every course has a room or link')+
+  ok(true,'تنبيهات التقويم للطلاب تُرسل آلياً قبل التسجيل والاختبارات والنتائج بيوم','Calendar reminders go out automatically a day before registration, exams and results')+'</ul>';
+ h+='<div class="t323"><table class="tb"><tr><th>'+L('المقرر','Course')+'</th><th>'+L('الساعات','Hours')+'</th><th>'+L('الأستاذ','Teacher')+'</th><th>'+L('الجدول','Timetable')+'</th><th>'+L('القاعة','Room')+'</th></tr>'+cr.map(function(c){return '<tr><td>'+e0(c.code+' '+c.name)+'</td><td>'+e0(c.hrs)+'</td><td>'+(c.teacher?e0(c.teacher):'<span class="w323">—</span>')+'</td><td>'+(c.sched?'✓':'<span class="w323">—</span>')+'</td><td>'+(c.room?'✓':'<span class="w323">—</span>')+'</td></tr>'}).join('')+'</table></div>';
+ h+='<p class="mu">'+L('إسناد الأساتذة والجداول والقاعات من «إدارة البرامج الأكاديمية»، والرسوم من «السجل المالي».','Assign teachers, timetable and rooms in “Academic Programs Management”, and fees in “Finance Ledger”.')+'</p></div>';
+ return h}
+H.rt324=function(v,force){P.rt=v;if(force&&P.rd)delete P.rd[v];re()};
 /* ---------- تسجيل التبويبات (للإدارة المركزية فقط) ---------- */
-var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView]];
+var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView],['v324g','جاهزية الفصل','Semester readiness',readyView]];
 function reg(){try{var C=V5.core;if(!C||!C.V51TABS)return false;TABS.forEach(function(t){if(C.V51TABS.some(function(x){return x[0]===t[0]}))return;C.V51TABS.push([t[0],t[1],t[2],function(){return t[3]()}]);C.TABLBL[t[1]]=t[0];C.TABLBL[t[2]]=t[0];C.SVC_ADMIN.push([t[0],t[1],t[2]])});
- var _can=V5.can;if(_can&&!_can.__p323){V5.can=function(s){if(/^v323/.test(s))return central();return _can.apply(this,arguments)};V5.can.__p323=1;V5.can.__f263=_can.__f263;V5.can.__p270=_can.__p270;try{C.can=V5.can}catch(e){}}return true}catch(e){return false}}
+ var _can=V5.can;if(_can&&!_can.__p323){V5.can=function(s){if(/^v32[34]/.test(s))return central();return _can.apply(this,arguments)};V5.can.__p323=1;V5.can.__f263=_can.__f263;V5.can.__p270=_can.__p270;try{C.can=V5.can}catch(e){}}return true}catch(e){return false}}
 if(!reg()){var n=0,iv=setInterval(function(){if(reg()||++n>60)clearInterval(iv)},500)}
-W.P323F={kpiView:kpiView,rankView:rankView,unitView:unitView,mapNames:mapNames};
+W.P323F={kpiView:kpiView,rankView:rankView,unitView:unitView,readyView:readyView,mapNames:mapNames};
 }catch(e){console.error('v323',e)}})();
