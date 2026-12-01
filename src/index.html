@@ -19549,7 +19549,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v333';
+window.__BUILD__='v334';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24462,12 +24462,26 @@ async function fee332(){if(!central()||!V5.due72||!V5.prog)return null;if(W._f33
  if(!items.length)return {open:true,n:0};var x=await rpc('fin_admin',{act:'sem',p_id:null,p:{items:items}});return {open:true,n:x&&x.created||0}}
 V5.fee332=fee332;
 (function wr(n){var f=V5.robot134;if(!f){if(n<60)setTimeout(function(){wr(n+1)},1000);return}if(f._f332)return;var g=async function(o){var res=await f.apply(this,arguments);if(!o||!o.pid){try{res.fee332=await fee332()}catch(e){try{res.err.push('fee332: '+(e.message||e))}catch(_){}}}return res};g._f332=1;V5.robot134=g})(0);
+
+/* ---------- v333: المتابعة والجودة (الطلاب الجدد، جودة البيانات، المراقبة، الأمان) ---------- */
+function watchView(){if(!central())return '<p class="msg er">'+L('هذه الخدمة للإدارة المركزية فقط.','This service is for the central administration only.')+'</p>';
+ var d=P.wv333;if(d===undefined&&!P._wl){P._wl=1;rpc('v333_admin_view',{p_term:'2027-1'}).then(function(x){P.wv333=x||{};P._wl=0;re()}).catch(function(e){P.wv333={err:String(e.message||e)};P._wl=0;re()})}
+ if(!d)return '<p>'+L('جارٍ التحميل…','Loading…')+'</p>';if(d.err)return '<p class="msg er">'+e0(d.err)+'</p>';
+ var ok=function(b){return b?'<span style="color:#1a7f37">✓</span>':'<span style="color:#b42318">✗</span>'};
+ var KQ={nameEn:L('الاسم بالإنجليزية (الطالب/الطلب)','English name (student/application)'),pid:L('رقم الجواز (الطالب/الطلب)','Passport no. (student/application)'),birth:L('تاريخ الميلاد (الطالب/الطلب)','Date of birth (student/application)'),'acc.nameEn':L('الاسم في خطاب القبول','Name on acceptance letter'),'acc.pid':L('الجواز في خطاب القبول','Passport on acceptance letter')};
+ var it=d.intl||[],pend=it.filter(function(x){return !(x.docs&&x.final&&x.acc&&x.card&&x.email)});
+ var h='<div class="box"><h3>'+L('طلاب الفصل الأول ٢٠٢٧/٢٠٢٨','First semester 2027/2028 students')+' <small class="mu">('+it.length+' · '+L('غير مكتمل: ','incomplete: ')+pend.length+')</small></h3><div class="t323"><table class="tb"><tr><th>'+L('الطالب','Student')+'</th><th>'+L('البريد','Email')+'</th><th>'+L('الوثائق','Documents')+'</th><th>'+L('قبول نهائي','Final')+'</th><th>'+L('خطاب القبول','Acceptance')+'</th><th>'+L('البطاقة','Card')+'</th></tr>'+
+  (P.wa333?it:pend).map(function(x){return '<tr><td><span dir="ltr">'+e0(x.id)+'</span> '+e0(x.name)+'</td><td>'+ok(x.email)+'</td><td>'+ok(x.docs)+'</td><td>'+ok(x.final)+'</td><td>'+ok(x.acc)+'</td><td>'+ok(x.card)+'</td></tr>'}).join('')+'</table></div><p><button class="btn" onclick="V51.h.wa333()">'+(P.wa333?L('غير المكتمل فقط','Incomplete only'):L('عرض الكل','Show all'))+'</button></p></div>';
+ var q=d.quality||[];h+='<div class="box"><h3>'+L('جودة البيانات','Data quality')+'</h3>'+(q.length?'<ul>'+q.map(function(x){return '<li><span dir="ltr">'+e0(x.id)+'</span> '+e0(x.name)+': '+(x.diff||[]).map(function(k){return e0(KQ[k]||k)}).join('، ')+'</li>'}).join('')+'</ul>':'<p>'+ok(1)+' '+L('لا اختلاف بين بيانات الطلاب وطلباتهم وخطابات قبولهم.','No differences between students, their applications and acceptance letters.')+'</p>')+'</div>';
+ var w=d.watch||{};h+='<div class="box"><h3>'+L('مراقبة الأنظمة (كل ٣٠ دقيقة)','System monitoring (every 30 minutes)')+'</h3><ul><li>'+L('آخر فحص: ','Last check: ')+'<span dir="ltr">'+e0(String(w.at||'').slice(0,16).replace('T',' '))+'</span></li><li>'+L('آخر تشغيل للمنفّذ الآلي: ','Robot last ran: ')+'<span dir="ltr">'+e0(String(w.robot||'').slice(0,16).replace('T',' '))+'</span></li><li>'+L('آخر نسخة احتياطية: ','Last backup: ')+'<span dir="ltr">'+e0(String(w.backup||'').slice(0,16).replace('T',' '))+'</span></li><li>'+L('بريد متكدّس: ','Queued mail: ')+e0(w.mailq||0)+'</li><li>'+((w.issues||[]).length?L('أعطال: ','Issues: ')+e0((w.issues||[]).join('؛ ')):ok(1)+' '+L('لا أعطال','No issues'))+'</li></ul></div>';
+ return h}
+H.wa333=function(){P.wa333=!P.wa333;re()};
 /* ---------- تسجيل التبويبات (للإدارة المركزية فقط) ---------- */
-var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView],['v324g','جاهزية الفصل','Semester readiness',readyView],['v331l','سجل التعديلات','Change log',logView],['v332a','الإسناد والجدول','Assignments & timetable',asgView]];
+var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView],['v324g','جاهزية الفصل','Semester readiness',readyView],['v331l','سجل التعديلات','Change log',logView],['v332a','الإسناد والجدول','Assignments & timetable',asgView],['v333w','المتابعة والجودة','Monitoring & quality',watchView]];
 function reg(){try{var C=V5.core;if(!C||!C.V51TABS)return false;TABS.forEach(function(t){if(C.V51TABS.some(function(x){return x[0]===t[0]}))return;C.V51TABS.push([t[0],t[1],t[2],function(){return t[3]()}]);C.TABLBL[t[1]]=t[0];C.TABLBL[t[2]]=t[0];C.SVC_ADMIN.push([t[0],t[1],t[2]])});
  var _can=V5.can;if(_can&&!_can.__p323){V5.can=function(s){if(/^v3[23]\d/.test(s))return central();return _can.apply(this,arguments)};V5.can.__p323=1;V5.can.__f263=_can.__f263;V5.can.__p270=_can.__p270;try{C.can=V5.can}catch(e){}}return true}catch(e){return false}}
 if(!reg()){var n=0,iv=setInterval(function(){if(reg()||++n>60)clearInterval(iv)},500)}
-W.P323F={kpiView:kpiView,rankView:rankView,unitView:unitView,readyView:readyView,mapNames:mapNames,logView:logView,asgView:asgView};
+W.P323F={kpiView:kpiView,rankView:rankView,unitView:unitView,readyView:readyView,mapNames:mapNames,logView:logView,asgView:asgView,watchView:watchView};
 }catch(e){console.error('v323',e)}})();
 </script>
 <script id="p296">
