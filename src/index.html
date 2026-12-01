@@ -19549,7 +19549,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v341';
+window.__BUILD__='v342';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24649,17 +24649,22 @@ var examDate=function(fx,day){var d=new Date(fx.start+'T12:00:00');for(var i=0;i
 
 /* ----- البيانات ----- */
 function ctxStudent(){var m=who();if(!m||m.r!=='student')return null;var s=((typeof S!=='undefined'&&S.students)||[]).find(function(x){return String(x.id)===String(m.id)});if(!s)return null;
- var term=s.regTerm64||'',t=termOf(term),P=prog(s.prog);if(!t||!P)return {s:s,err:'term'};
+ var term=s.regTerm64||'',t=termOf(term),P=prog(s.prog);if(!t||!P)return {kind:'stu',s:s,id:s.id,name:s.name,nameEn:s.nameEn,sex:s.sex,P:P,t:t,term:term,pub:false,C:[],lvl:s.lvl,err:'term'};
  var pub=((P.sched64||{})[term])!==0,reg=(s.reg||[]).map(String),C=(P.coursesAll||P.courses||[]).filter(function(c){return c&&!c.deleted&&reg.indexOf(String(c.id))>-1});
  return {kind:'stu',s:s,id:s.id,name:s.name,nameEn:s.nameEn,sex:s.sex,P:P,t:t,term:term,pub:pub,C:C,lvl:s.lvl}}
 function ctxFaculty(){var m=who();if(!m||m.r!=='faculty')return null;var f=((typeof S!=='undefined'&&S.faculty)||[]).find(function(x){return String(x.id)===String(m.id)});if(!f)return null;
  var t=null;try{t=V5.curTerm61()}catch(e){}var P=prog(1000);if(!t||!P)return {f:f,err:'term'};
  var ids=(f.teach||[]).concat(f.courses||[]).map(String),C=(P.coursesAll||P.courses||[]).filter(function(c){return c&&!c.deleted&&(ids.indexOf(String(c.id))>-1||String(c.teacher||'')===String(f.id))&&slotsOf(c).length});
  return {kind:'fac',f:f,id:f.id,name:f.name,nameEn:f.nameEn,sex:f.sex,P:P,t:t,term:t.id,pub:((P.sched64||{})[t.id])!==0,C:C,role:f.role}}
+var LVN=['','الأول','الثاني','الثالث','الرابع'];
+function levelsDone(x){if(!x||x.kind!=='stu'||!x.s||!x.P)return [];var gr=x.s.gr||{},all=(x.P.coursesAll||x.P.courses||[]).filter(function(c){return c&&!c.deleted}),out=[];
+ var pass=function(c){var g=gr[c.id];return !!(g&&g.ok&&(g.fin||g.rel))};
+ for(var L=1;L<=4;L++){var by={};all.filter(function(c){return +c.term===L}).forEach(function(c){var k=c.plan||'2023';(by[k]=by[k]||[]).push(c)});
+  var hit=Object.keys(by).map(function(k){return by[k]}).filter(function(C){return C.length&&C.every(pass)});if(hit.length)out.push({L:L,C:hit[0]})}return out}
 function rowsOf(x){var R=[];x.C.forEach(function(c){slotsOf(c).forEach(function(s){R.push({c:c,s:s})})});R.sort(function(a,b){return dayOrd(a.s.day)-dayOrd(b.s.day)||String(a.s.from).localeCompare(String(b.s.from))});return R}
 
 /* ----- الوثيقة: قالب خطاب القبول ثم تعديل محتواه ----- */
-async function shell(x,num){var c={type:'acc',id:'D337',rec:num,sid:String(x.id),uid:String(x.id),name:x.name||'',nameEn:x.nameEn||'',sex:x.sex||'',prog:x.P.id,progName:x.P.name||'',date:today(),lang:'ar',adm_term:x.term,from:x.t.start};
+async function shell(x,num){var c={type:'acc',id:'D337',rec:num,sid:String(x.id),uid:String(x.id),name:x.name||'',nameEn:x.nameEn||'',sex:x.sex||'',prog:x.P.id,progName:x.P.name||'',date:today(),lang:'ar',adm_term:x.term,from:x.t?x.t.start:''};
  var h=certHTML(c);if(h&&h.then)h=await h;return h}
 function fill(h,x,kind,num){var box=document.createElement('div');box.innerHTML=h;var root=box.querySelector('.tmp');if(!root)throw new Error('template');
  var findTxt=function(sel,re){return [].slice.call(root.querySelectorAll(sel)).find(function(e){return re.test(e.textContent.trim())})};
@@ -24668,12 +24673,12 @@ function fill(h,x,kind,num){var box=document.createElement('div');box.innerHTML=
  var nm=findTxt('div',/^الرقم/);if(nm){var b=nm.querySelector('bdi');if(b)b.innerHTML=e0(num)}
  var at=findTxt('div',/^المرفقات/);if(at)at.remove();
  var dt=findTxt('div',/^التاريخ/);if(dt){var bs=dt.querySelectorAll('bdi');if(bs[0])bs[0].innerHTML=AD(hj(today()));if(bs[1])bs[1].innerHTML=AD(dmy(today()))}
- var tl=findTxt('span',/^خطاب قبول$/);if(tl)tl.textContent=tt?'الجدول الدراسي':'إفادة مواعيد الاختبارات النهائية';
- var TN=termName(x.t);
- var sj=findTxt('p',/^الموضوع:/);if(sj)sj.innerHTML='<b>الموضوع:</b> '+(tt?'الجدول الدراسي ':'مواعيد الاختبارات النهائية ')+e0(TN.replace(/^الفصل/,'للفصل'));
+ var lv=kind==='lv',LV=lv?x.lv:null;var tl=findTxt('span',/^خطاب قبول$/);if(tl)tl.textContent=lv?'إفادة إتمام المستوى '+LVN[LV.L]:tt?'الجدول الدراسي':'إفادة مواعيد الاختبارات النهائية';
+ var TN=x.t?termName(x.t):'';
+ var sj=findTxt('p',/^الموضوع:/);if(sj)sj.innerHTML='<b>الموضوع:</b> '+(lv?'إتمام المستوى '+LVN[LV.L]+' بنجاح':(tt?'الجدول الدراسي ':'مواعيد الاختبارات النهائية ')+e0(TN.replace(/^الفصل/,'للفصل')));
  var dr=findTxt('p',/^(عزيز|المكرم|سعادة)/);if(dr&&!stu)dr.innerHTML='<b>المكرم/ '+e0(x.name)+'</b>';
  var keys=[].slice.call(root.querySelectorAll('b')).filter(function(b){return b.nextElementSibling&&b.nextElementSibling.textContent.trim()===':'});
- var kv=stu?[['الاسم',e0(x.name)],['الرقم الأكاديمي',AD(x.id)],['البرنامج',e0(x.P.name||'')],['المستوى',x.lvl?'المستوى '+(['','الأول','الثاني','الثالث','الرابع'][+x.lvl]||AD(x.lvl)):'—'],['الفصل الدراسي',e0(TN.replace(/^الفصل الدراسي /,''))],[tt?'نمط الدراسة':'فترة الاختبارات',tt?'انتظام — مسائي بتوقيت مكة المكرمة':(fx?'من '+AD(dmy(fx.start))+'م إلى '+AD(dmy(fx.end))+'م':'—')]]
+ var kv=stu?[['الاسم',e0(x.name)],['الرقم الأكاديمي',AD(x.id)],['البرنامج',e0(x.P.name||'')],['المستوى',lv?'المستوى '+LVN[LV.L]:x.lvl?'المستوى '+(['','الأول','الثاني','الثالث','الرابع'][+x.lvl]||AD(x.lvl)):'—'],[lv?'الساعات المعتمدة':'الفصل الدراسي',lv?AD(LV.C.reduce(function(a,c){return a+(+c.hrs||0)},0))+' ساعة':e0(TN.replace(/^الفصل الدراسي /,''))],[lv?'نمط الدراسة':tt?'نمط الدراسة':'فترة الاختبارات',(lv||tt)?'انتظام — مسائي بتوقيت مكة المكرمة':(fx?'من '+AD(dmy(fx.start))+'م إلى '+AD(dmy(fx.end))+'م':'—')]]
   :[['الاسم',e0(x.name)],['الرقم الوظيفي',AD(x.id)],['البرنامج',e0(x.P.name||'')],['الصفة',e0(x.role||'عضو هيئة التدريس')],['الفصل الدراسي',e0(TN.replace(/^الفصل الدراسي /,''))],[tt?'نمط الدراسة':'فترة الاختبارات',tt?'انتظام — مسائي بتوقيت مكة المكرمة':(fx?'من '+AD(dmy(fx.start))+'م إلى '+AD(dmy(fx.end))+'م':'—')]];
  if(keys[0]){var cell='padding:2px 6px;font-size:13.5px;line-height:1.55;border:0;border-bottom:1px solid #e3e8ef;text-align:start;height:auto;white-space:normal;overflow:visible;background:#fff';keys[0].parentNode.parentNode.outerHTML='<table style="width:100%;border-collapse:collapse;margin:2px 0 4px;background:#fff;table-layout:auto">'+[0,2,4].map(function(i){return '<tr>'+[kv[i],kv[i+1]].map(function(y){return '<td style="'+cell+';width:16%"><b>'+y[0]+'</b></td><td style="'+cell+'">: '+y[1]+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
  var intro=findTxt('p',/^يسرّ معهد التمهيد/)||findTxt('p',/^تفيد/);var body=intro&&intro.parentNode;var n=intro;while(n){var nx=n.nextElementSibling;n.remove();n=nx}
@@ -24681,7 +24686,9 @@ function fill(h,x,kind,num){var box=document.createElement('div');box.innerHTML=
  var th='padding:2px 5px;border:1px solid #9fb6d4;background:#eef3fb;color:#14284B;font-size:12.5px;line-height:1.5;text-align:start;height:auto;white-space:normal;overflow:visible',td='padding:2px 5px;border:1px solid #9fb6d4;font-size:12.5px;line-height:1.5;text-align:start;height:auto;white-space:normal;overflow:visible;background:#fff';
  var cn=function(c){return AD(c.name||'')},link=function(r){var u=r.s.room||r.c.room||'';return /^https?:\/\//i.test(u)?'في البوابة':'يُضاف لاحقاً'};
  var out;
- if(tt){out='<p style="font-size:14px;margin:4px 0">تفيد إدارة معهد التمهيد بأن '+(stu?'جدولك الدراسي':'جدول محاضراتك')+' للفصل المذكور أعلاه على النحو الآتي:</p><table style="width:100%;border-collapse:collapse;margin:6px 0 10px;background:#fff;table-layout:auto"><tr><th style="'+th+'">اليوم</th><th style="'+th+'">الوقت</th><th style="'+th+'">رمز المقرر</th><th style="'+th+'">المقرر</th>'+(stu?'<th style="'+th+'">عضو هيئة التدريس</th>':'<th style="'+th+'">المستوى</th>')+'<th style="'+th+'">رابط المحاضرة</th></tr>'+
+ if(lv){var gr=x.s.gr||{};out='<p style="font-size:14px;margin:4px 0">تفيد إدارة معهد التمهيد بأن '+(/أنث|female|^f$/i.test(String(x.sex||''))?'الطالبة':'الطالب')+' المذكور'+(/أنث|female|^f$/i.test(String(x.sex||''))?'ة':'')+' أعلاه قد أتمّ'+(/أنث|female|^f$/i.test(String(x.sex||''))?'ت':'')+' بنجاح جميع مقررات المستوى '+LVN[LV.L]+' في '+e0(x.P.name||'')+'، على النحو الآتي:</p><table style="width:100%;border-collapse:collapse;margin:6px 0 10px;background:#fff;table-layout:auto"><tr><th style="'+th+'">م</th><th style="'+th+'">رمز المقرر</th><th style="'+th+'">المقرر</th><th style="'+th+'">الساعات</th><th style="'+th+'">الدرجة</th><th style="'+th+'">التقدير</th></tr>'+
+   LV.C.map(function(c,i){var g=gr[c.id]||{};return '<tr><td style="'+td+';text-align:center">'+AD(i+1)+'</td><td style="'+td+'">'+AD(c.code||'')+'</td><td style="'+td+'">'+e0(cn(c))+'</td><td style="'+td+';text-align:center">'+AD(c.hrs||'')+'</td><td style="'+td+';text-align:center">'+AD(g.score!=null?g.score:'—')+'</td><td style="'+td+'">'+e0(g.gl||'')+'</td></tr>'}).join('')+'</table><p style="font-size:13px;margin:2px 0">وقد أُعطيت هذه الإفادة بناءً على طلب'+(/أنث|female|^f$/i.test(String(x.sex||''))?'ها':'ه')+'، دون أدنى مسؤولية على المعهد تجاه الغير.</p>'}
+ else if(tt){out='<p style="font-size:14px;margin:4px 0">تفيد إدارة معهد التمهيد بأن '+(stu?'جدولك الدراسي':'جدول محاضراتك')+' للفصل المذكور أعلاه على النحو الآتي:</p><table style="width:100%;border-collapse:collapse;margin:6px 0 10px;background:#fff;table-layout:auto"><tr><th style="'+th+'">اليوم</th><th style="'+th+'">الوقت</th><th style="'+th+'">رمز المقرر</th><th style="'+th+'">المقرر</th>'+(stu?'<th style="'+th+'">عضو هيئة التدريس</th>':'<th style="'+th+'">المستوى</th>')+'<th style="'+th+'">رابط المحاضرة</th></tr>'+
    R.map(function(r){return '<tr><td style="'+td+'">'+DAYA[r.s.day]+'</td><td style="'+td+';white-space:nowrap">'+AD(r.s.from)+' – '+AD(r.s.to)+'</td><td style="'+td+'">'+AD(r.c.code||'')+'</td><td style="'+td+'">'+e0(cn(r.c))+'</td><td style="'+td+'">'+(stu?e0(facOf(r.c)||'يُحدَّد لاحقاً'):'المستوى '+(['','الأول','الثاني','الثالث','الرابع'][+r.c.term]||AD(r.c.term)))+'</td><td style="'+td+'">'+link(r)+'</td></tr>'}).join('')+'</table>'+
    '<p style="font-size:13px;margin:2px 0"><b>ملاحظات:</b></p><ol style="font-size:12.5px;margin:0 0 4px;padding-inline-start:20px;line-height:1.6;list-style-type:arabic-indic;max-width:62%"><li>المواعيد بتوقيت مكة المكرمة.</li><li>الروابط'+(stu?' وأسماء الأساتذة':'')+' في بوابتك، ويتحدّث الجدول فيها تلقائياً.</li>'+(stu?'<li>الحضور إلزامي؛ ويُحرم من الاختبار النهائي من تجاوز غيابه بلا عذر ٢٥٪، أو مع الأعذار ٥٠٪.</li>':'<li>يُرجى تحضير الطلاب في كل محاضرة من صفحة الحضور والغياب.</li>')+'</ol>'}
  else{out='<p style="font-size:14px;margin:4px 0">تفيد إدارة معهد التمهيد بأن مواعيد '+(stu?'اختباراتك النهائية':'الاختبارات النهائية لمقرراتك')+' للفصل المذكور أعلاه على النحو الآتي:</p><table style="width:100%;border-collapse:collapse;margin:6px 0 10px;background:#fff;table-layout:auto"><tr><th style="'+th+'">م</th><th style="'+th+'">رمز المقرر</th><th style="'+th+'">المقرر</th><th style="'+th+'">اليوم</th><th style="'+th+'">التاريخ</th><th style="'+th+'">الوقت</th></tr>'+
@@ -24693,16 +24700,16 @@ function fill(h,x,kind,num){var box=document.createElement('div');box.innerHTML=
  var vb=findTxt('b',/^للتحقق يرجى مسح الرمز/);if(vb){var q=vb;while(q.parentNode&&q.parentNode!==root)q=q.parentNode;var url=stu?'https://attamhid.com/student-services/':'https://attamhid.com/faculty-services/',qi='';try{qi=qr(url)}catch(e){}
   q.innerHTML=(qi?'<img src="'+qi+'" alt="" style="width:58px;height:58px;flex:none">':'')+'<div><b>للدخول إلى «'+(stu?'الخدمات الذاتية للطلاب والطالبات':'الخدمات الذاتية لأعضاء هيئة التدريس')+'» امسح الرمز</b><br>أو ادخل إلى: <b dir="ltr">attamhid.com/'+(stu?'student-services':'faculty-services')+'</b></div>';q.style.display='flex';q.style.alignItems='center';q.style.gap='12px'}
  return box.innerHTML}
-async function build(kind){var x=ctxStudent()||ctxFaculty();if(!x||x.err)throw new Error('nodata');var num=(kind==='tt'?'TT':'EX')+'-'+x.id+'-'+String(x.term).replace(/\D/g,'');
+async function build(kind,lvn){var x=ctxStudent()||ctxFaculty();if(!x||(x.err&&kind!=='lv'))throw new Error('nodata');if(kind==='lv'){x.lv=levelsDone(x).find(function(l){return l.L===+lvn});if(!x.lv)throw new Error('nolevel')}var num=(kind==='tt'?'TT':kind==='lv'?'LV'+lvn:'EX')+'-'+x.id+(kind==='lv'?'':'-'+String(x.term||'').replace(/\D/g,''));
  return fill(await shell(x,num),x,kind,num)}
-async function download(kind,btn){var o=btn&&btn.textContent;try{if(btn){btn.disabled=true;btn.textContent=L('جارٍ الإعداد…','Preparing…')}
-  var x=ctxStudent()||ctxFaculty(),h=await build(kind),b=await mkBlob(h,'pdf');var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(kind==='tt'?'الجدول-الدراسي-':'إفادة-مواعيد-الاختبارات-')+x.id+'.pdf';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function download(kind,btn,lvn){var o=btn&&btn.textContent;try{if(btn){btn.disabled=true;btn.textContent=L('جارٍ الإعداد…','Preparing…')}
+  var x=ctxStudent()||ctxFaculty(),h=await build(kind,lvn),b=await mkBlob(h,'pdf');var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(kind==='tt'?'الجدول-الدراسي-':kind==='lv'?'إفادة-إتمام-المستوى-'+lvn+'-':'إفادة-مواعيد-الاختبارات-')+x.id+'.pdf';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
  catch(e){alert(L('تعذّر إعداد الملف، حاول مرة أخرى.','Could not prepare the file; please try again.'))}finally{if(btn){btn.disabled=false;btn.textContent=o}}}
 W.DOC337={build:build,download:download,ctx:function(){return ctxStudent()||ctxFaculty()}};
-(V5.h=V5.h||{}).dl337=function(k,b){download(k,b)};
+(V5.h=V5.h||{}).dl337=function(k,b,l){download(k,b,l)};
 
 /* ----- صندوق التنزيل في بوابتي الطالب والأستاذ ----- */
-W.box337=function(){try{var x=ctxStudent()||ctxFaculty();if(!x)return '';var ok=!x.err&&x.pub&&x.C.length&&rowsOf(x).length;return '<div class="box p337" style="border-inline-start:4px solid #1f5fa8"><b>'+L('الجدول الدراسي ومواعيد الاختبارات','Timetable and exam dates')+'</b> — '+(ok?L('يُنشأ من بياناتك الحالية ويتحدّث تلقائياً.','Generated from your current data and updated automatically.')+'<p><button class="btn" onclick="V51.h.dl337(\'tt\',this)">'+L('تنزيل الجدول الدراسي (PDF)','Download timetable (PDF)')+'</button> <button class="btn" onclick="V51.h.dl337(\'ex\',this)">'+L('تنزيل إفادة مواعيد الاختبارات (PDF)','Download exam dates (PDF)')+'</button></p>':'<span class="mu">'+(x.kind==='stu'&&!x.C.length?L('يتاح بعد تسجيل مقرراتك.','Available after your courses are registered.'):L('سيُعلن الجدول قريباً.','The timetable will be announced soon.'))+'</span>')+'</div>'}catch(e){return ''}};
+W.box337=function(){try{var x=ctxStudent()||ctxFaculty();if(!x)return '';var ok=!x.err&&x.pub&&x.C.length&&rowsOf(x).length,LD=x.P?levelsDone(x):[],lvb=LD.length?'<p>'+LD.map(function(l){return '<button class="btn s" onclick="V51.h.dl337(\'lv\',this,'+l.L+')">'+L('إفادة إتمام المستوى ','Level completion statement ')+AD(l.L)+' (PDF)</button>'}).join(' ')+'</p>':'';if(x.err&&!LD.length)return '';return '<div class="box p337" style="border-inline-start:4px solid #1f5fa8"><b>'+L('الجدول الدراسي ومواعيد الاختبارات','Timetable and exam dates')+'</b> — '+(ok?L('يُنشأ من بياناتك الحالية ويتحدّث تلقائياً.','Generated from your current data and updated automatically.')+'<p><button class="btn" onclick="V51.h.dl337(\'tt\',this)">'+L('تنزيل الجدول الدراسي (PDF)','Download timetable (PDF)')+'</button> <button class="btn" onclick="V51.h.dl337(\'ex\',this)">'+L('تنزيل إفادة مواعيد الاختبارات (PDF)','Download exam dates (PDF)')+'</button></p>':'<span class="mu">'+(x.kind==='stu'&&!x.C.length?L('يتاح بعد تسجيل مقرراتك.','Available after your courses are registered.'):L('سيُعلن الجدول قريباً.','The timetable will be announced soon.'))+'</span>')+lvb+'</div>'}catch(e){return ''}};
 }catch(e){try{console.warn('p337',e)}catch(_){}}})();
 </script>
 <script id="p339">
@@ -24778,10 +24785,29 @@ function installBox(){/* التثبيت موجود في الموقع؛ هنا ت
 H.ins339=async function(){if(!DP)return;try{DP.prompt();var c=await DP.userChoice;DP=null;if(c&&c.outcome==='accepted'){toastX(L('ثُبّت التطبيق.','App installed.'));if(V5.h.push293)setTimeout(function(){try{V5.h.push293(true)}catch(e){}},1500)}}catch(e){}force()};
 H.inx339=function(){try{localStorage.setItem('inst339','x')}catch(e){}force()};
 
+
+/* ---------- v342: «رسائلي» داخل البوابة، ومحاضرات اليوم مع الدخول والحضور التلقائي ---------- */
+var IB={};
+function inboxBox(){var m=who();if(!m||(m.r!=='student'&&m.r!=='faculty'))return '';
+ if(IB.d===undefined){if(!IB.ld&&typeof sb!=='undefined'&&sb){IB.ld=1;rpc('inbox342_my',{p_sid:V5.imp64&&V5.imp64.id?String(V5.imp64.id):null}).then(function(x){IB.d=x||{items:[]};IB.ld=0;if((IB.d.items||[]).length)force()},function(){IB.d={items:[]};IB.ld=0})}return ''}
+ var it=IB.d.items||[];if(!it.length)return '';var un=IB.d.unread||0;
+ var h='<div class="box p342m" style="border-inline-start:4px solid #6b4fa8"><b>'+L('رسائلي','My messages')+'</b>'+(un?' <span class="tag" style="background:#b42318;color:#fff">'+un+' '+L('جديدة','new')+'</span>':'')+(IB.open?' <button class="btn s" onclick="V51.h.ibt342()">'+L('إخفاء','Hide')+'</button>':' <button class="btn s" onclick="V51.h.ibt342()">'+L('عرض','Show')+'</button>');
+ if(!IB.open)return h+'</div>';
+ return h+it.slice(0,20).map(function(x){var op=IB.sel===x.id;return '<div style="border-top:1px solid #e3e8ef;padding:8px 0"><a href="javascript:void 0" onclick="V51.h.ibo342('+x.id+')" style="'+(x.read?'':'font-weight:700')+'">'+e0(x.title||x.subject)+'</a> <small class="mu" dir="ltr">'+e0(String(x.at).slice(0,10))+'</small>'+(op?'<div style="white-space:pre-line;margin-top:6px">'+e0(x.body||'')+'</div>'+(x.extra?'<div>'+String(x.extra).replace(/<(?!\/?(ul|li|b|br|p|small)\b)[^>]*>/gi,'')+'</div>':'')+(x.btn&&x.btn.url&&/^https:\/\/attamhid\.com\//.test(x.btn.url)?'<p><a class="btn s" href="'+e0(x.btn.url.replace(/^https:\/\/attamhid\.com\//,'/'))+'">'+e0(L(x.btn.ar||'',x.btn.en||x.btn.ar||''))+'</a></p>':''):'')+'</div>'}).join('')+'</div>'}
+H.ibt342=function(){IB.open=!IB.open;force()};
+H.ibo342=function(id){IB.sel=IB.sel===id?null:id;var x=(IB.d.items||[]).find(function(y){return y.id===id});if(x&&!x.read&&!V5.imp64){x.read=true;IB.d.unread=Math.max(0,(IB.d.unread||0)-1);rpc('inbox342_read',{p_id:id}).catch(function(){})}force()};
+var TD={};
+function todayBox(){var m=who();if(!m||m.r!=='student'||V5.imp64)return '';
+ if(TD.d===undefined||Date.now()-(TD.at||0)>300000){if(!TD.ld&&typeof sb!=='undefined'&&sb){TD.ld=1;rpc('att342_today').then(function(x){var had=JSON.stringify(TD.d||null);TD.d=x||[];TD.at=Date.now();TD.ld=0;if(JSON.stringify(TD.d)!==had&&TD.d.length)force()},function(){TD.d=[];TD.at=Date.now();TD.ld=0})}if(TD.d===undefined)return ''}
+ if(!TD.d.length)return '';
+ return '<div class="box p342t" style="border-inline-start:4px solid #1a7f37"><b>'+L('محاضرات اليوم','Today\'s lectures')+'</b> <small class="mu">'+L('بتوقيت مكة المكرمة','Makkah time')+'</small>'+TD.d.map(function(x){return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #e3e8ef"><span dir="ltr">'+e0(x.from)+'–'+e0(x.to)+'</span><span>'+e0(x.code)+' '+e0(x.name)+'</span>'+(x.me==='present'?'<span style="color:#1a7f37">✓ '+L('سُجّل حضورك','Attendance recorded')+'</span>':'')+'<button class="btn s" onclick="V51.h.jn342(\''+e0(x.cid)+'\',this)">'+L('دخول المحاضرة','Join lecture')+'</button></div>'}).join('')+'<p class="mu" style="margin:4px 0 0">'+L('الدخول من هذا الزر يسجّل حضورك تلقائياً من قبل المحاضرة بربع ساعة حتى نهايتها، ويراجعه الأستاذ.','Joining from this button records your attendance automatically from 15 minutes before the lecture until its end; the teacher reviews it.')+'</p></div>'}
+H.jn342=function(cid,b){var w=null;try{w=W.open('about:blank','_blank')}catch(e){}if(b)b.disabled=true;
+ rpc('att342_join',{p_cid:cid}).then(function(r){if(b)b.disabled=false;if(r&&r.link&&/^https:\/\//i.test(r.link)){if(w)w.location.href=r.link;else location.href=r.link}else{if(w)w.close();toastX(L('لم يُضف رابط هذه المحاضرة بعد.','This lecture link has not been added yet.'))}
+  if(r&&r.marked){toastX(L('سُجّل حضورك.','Your attendance was recorded.'));TD.d=undefined}else if(r&&!r.inWindow)toastX(L('يُسجَّل الحضور تلقائياً في وقت المحاضرة فقط.','Attendance is recorded automatically only during the lecture time.'));force()}).catch(function(){if(b)b.disabled=false;if(w)w.close();toastX(L('تعذّر الدخول، حاول مرة أخرى.','Could not join; please try again.'))})};
 /* ---------- تركيب الصناديق داخل الصفحة نفسها (لا إدراج متأخر يحرّك الصفحة) ---------- */
 function decorate(name,h){try{if(typeof h!=='string')return h;var m=who();if(!m)return h;var pre='';
- if(name==='student'&&m.r==='student'){pre=(W.box330?box330():'')+(W.box337?box337():'')+(W.box334?box334():'')+evalBox()+installBox();h=alSum(h)}
- else if(name==='fp'&&m.r==='faculty'){pre=(W.box337?box337():'')+(W.box334?box334():'')+installBox()}
+ if(name==='student'&&m.r==='student'){pre=todayBox()+inboxBox()+(W.box330?box330():'')+(W.box337?box337():'')+(W.box334?box334():'')+evalBox()+installBox();h=alSum(h)}
+ else if(name==='fp'&&m.r==='faculty'){pre=inboxBox()+(W.box337?box337():'')+(W.box334?box334():'')+installBox()}
  return pre+h}catch(e){return h}}
 function wrapV(name){if(typeof V==='undefined'||!V)return;var f=V[name];if(typeof f!=='function'||f._w339)return;var g=function(){return decorate(name,f.apply(this,arguments))};g._w339=1;V[name]=g}
 wrapV('student');wrapV('fp');setInterval(function(){wrapV('student');wrapV('fp')},2000);
@@ -24869,7 +24895,7 @@ function visView(){if(!central())return '<p class="msg er">'+L('هذه الخد�
  return h+'</div>'}
 H.vd339=function(d){P.d=d;P.v=undefined;force()};
 try{if(V5.core&&V5.core.V51TABS&&!V5.core.V51TABS.some(function(x){return x[0]==='v339v'}))V5.core.V51TABS.push(['v339v','الزوار وبدء الفصل','Visitors & start board',visView])}catch(e){}
-W.P339F={visView:visView,batchView:batchView,evalView:evalView,bkView:bkView,alSum:alSum,evalBox:evalBox,parseBk:parseBk};
+W.P339F={inboxBox:inboxBox,todayBox:todayBox,visView:visView,batchView:batchView,evalView:evalView,bkView:bkView,alSum:alSum,evalBox:evalBox,parseBk:parseBk};
 }catch(e){try{console.warn('p339',e)}catch(_){}}})();
 </script>
 <script id="p296">

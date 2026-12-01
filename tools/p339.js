@@ -70,10 +70,29 @@ function installBox(){/* التثبيت موجود في الموقع؛ هنا ت
 H.ins339=async function(){if(!DP)return;try{DP.prompt();var c=await DP.userChoice;DP=null;if(c&&c.outcome==='accepted'){toastX(L('ثُبّت التطبيق.','App installed.'));if(V5.h.push293)setTimeout(function(){try{V5.h.push293(true)}catch(e){}},1500)}}catch(e){}force()};
 H.inx339=function(){try{localStorage.setItem('inst339','x')}catch(e){}force()};
 
+
+/* ---------- v342: «رسائلي» داخل البوابة، ومحاضرات اليوم مع الدخول والحضور التلقائي ---------- */
+var IB={};
+function inboxBox(){var m=who();if(!m||(m.r!=='student'&&m.r!=='faculty'))return '';
+ if(IB.d===undefined){if(!IB.ld&&typeof sb!=='undefined'&&sb){IB.ld=1;rpc('inbox342_my',{p_sid:V5.imp64&&V5.imp64.id?String(V5.imp64.id):null}).then(function(x){IB.d=x||{items:[]};IB.ld=0;if((IB.d.items||[]).length)force()},function(){IB.d={items:[]};IB.ld=0})}return ''}
+ var it=IB.d.items||[];if(!it.length)return '';var un=IB.d.unread||0;
+ var h='<div class="box p342m" style="border-inline-start:4px solid #6b4fa8"><b>'+L('رسائلي','My messages')+'</b>'+(un?' <span class="tag" style="background:#b42318;color:#fff">'+un+' '+L('جديدة','new')+'</span>':'')+(IB.open?' <button class="btn s" onclick="V51.h.ibt342()">'+L('إخفاء','Hide')+'</button>':' <button class="btn s" onclick="V51.h.ibt342()">'+L('عرض','Show')+'</button>');
+ if(!IB.open)return h+'</div>';
+ return h+it.slice(0,20).map(function(x){var op=IB.sel===x.id;return '<div style="border-top:1px solid #e3e8ef;padding:8px 0"><a href="javascript:void 0" onclick="V51.h.ibo342('+x.id+')" style="'+(x.read?'':'font-weight:700')+'">'+e0(x.title||x.subject)+'</a> <small class="mu" dir="ltr">'+e0(String(x.at).slice(0,10))+'</small>'+(op?'<div style="white-space:pre-line;margin-top:6px">'+e0(x.body||'')+'</div>'+(x.extra?'<div>'+String(x.extra).replace(/<(?!\/?(ul|li|b|br|p|small)\b)[^>]*>/gi,'')+'</div>':'')+(x.btn&&x.btn.url&&/^https:\/\/attamhid\.com\//.test(x.btn.url)?'<p><a class="btn s" href="'+e0(x.btn.url.replace(/^https:\/\/attamhid\.com\//,'/'))+'">'+e0(L(x.btn.ar||'',x.btn.en||x.btn.ar||''))+'</a></p>':''):'')+'</div>'}).join('')+'</div>'}
+H.ibt342=function(){IB.open=!IB.open;force()};
+H.ibo342=function(id){IB.sel=IB.sel===id?null:id;var x=(IB.d.items||[]).find(function(y){return y.id===id});if(x&&!x.read&&!V5.imp64){x.read=true;IB.d.unread=Math.max(0,(IB.d.unread||0)-1);rpc('inbox342_read',{p_id:id}).catch(function(){})}force()};
+var TD={};
+function todayBox(){var m=who();if(!m||m.r!=='student'||V5.imp64)return '';
+ if(TD.d===undefined||Date.now()-(TD.at||0)>300000){if(!TD.ld&&typeof sb!=='undefined'&&sb){TD.ld=1;rpc('att342_today').then(function(x){var had=JSON.stringify(TD.d||null);TD.d=x||[];TD.at=Date.now();TD.ld=0;if(JSON.stringify(TD.d)!==had&&TD.d.length)force()},function(){TD.d=[];TD.at=Date.now();TD.ld=0})}if(TD.d===undefined)return ''}
+ if(!TD.d.length)return '';
+ return '<div class="box p342t" style="border-inline-start:4px solid #1a7f37"><b>'+L('محاضرات اليوم','Today\'s lectures')+'</b> <small class="mu">'+L('بتوقيت مكة المكرمة','Makkah time')+'</small>'+TD.d.map(function(x){return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #e3e8ef"><span dir="ltr">'+e0(x.from)+'–'+e0(x.to)+'</span><span>'+e0(x.code)+' '+e0(x.name)+'</span>'+(x.me==='present'?'<span style="color:#1a7f37">✓ '+L('سُجّل حضورك','Attendance recorded')+'</span>':'')+'<button class="btn s" onclick="V51.h.jn342(\''+e0(x.cid)+'\',this)">'+L('دخول المحاضرة','Join lecture')+'</button></div>'}).join('')+'<p class="mu" style="margin:4px 0 0">'+L('الدخول من هذا الزر يسجّل حضورك تلقائياً من قبل المحاضرة بربع ساعة حتى نهايتها، ويراجعه الأستاذ.','Joining from this button records your attendance automatically from 15 minutes before the lecture until its end; the teacher reviews it.')+'</p></div>'}
+H.jn342=function(cid,b){var w=null;try{w=W.open('about:blank','_blank')}catch(e){}if(b)b.disabled=true;
+ rpc('att342_join',{p_cid:cid}).then(function(r){if(b)b.disabled=false;if(r&&r.link&&/^https:\/\//i.test(r.link)){if(w)w.location.href=r.link;else location.href=r.link}else{if(w)w.close();toastX(L('لم يُضف رابط هذه المحاضرة بعد.','This lecture link has not been added yet.'))}
+  if(r&&r.marked){toastX(L('سُجّل حضورك.','Your attendance was recorded.'));TD.d=undefined}else if(r&&!r.inWindow)toastX(L('يُسجَّل الحضور تلقائياً في وقت المحاضرة فقط.','Attendance is recorded automatically only during the lecture time.'));force()}).catch(function(){if(b)b.disabled=false;if(w)w.close();toastX(L('تعذّر الدخول، حاول مرة أخرى.','Could not join; please try again.'))})};
 /* ---------- تركيب الصناديق داخل الصفحة نفسها (لا إدراج متأخر يحرّك الصفحة) ---------- */
 function decorate(name,h){try{if(typeof h!=='string')return h;var m=who();if(!m)return h;var pre='';
- if(name==='student'&&m.r==='student'){pre=(W.box330?box330():'')+(W.box337?box337():'')+(W.box334?box334():'')+evalBox()+installBox();h=alSum(h)}
- else if(name==='fp'&&m.r==='faculty'){pre=(W.box337?box337():'')+(W.box334?box334():'')+installBox()}
+ if(name==='student'&&m.r==='student'){pre=todayBox()+inboxBox()+(W.box330?box330():'')+(W.box337?box337():'')+(W.box334?box334():'')+evalBox()+installBox();h=alSum(h)}
+ else if(name==='fp'&&m.r==='faculty'){pre=inboxBox()+(W.box337?box337():'')+(W.box334?box334():'')+installBox()}
  return pre+h}catch(e){return h}}
 function wrapV(name){if(typeof V==='undefined'||!V)return;var f=V[name];if(typeof f!=='function'||f._w339)return;var g=function(){return decorate(name,f.apply(this,arguments))};g._w339=1;V[name]=g}
 wrapV('student');wrapV('fp');setInterval(function(){wrapV('student');wrapV('fp')},2000);
@@ -161,5 +180,5 @@ function visView(){if(!central())return '<p class="msg er">'+L('هذه الخد�
  return h+'</div>'}
 H.vd339=function(d){P.d=d;P.v=undefined;force()};
 try{if(V5.core&&V5.core.V51TABS&&!V5.core.V51TABS.some(function(x){return x[0]==='v339v'}))V5.core.V51TABS.push(['v339v','الزوار وبدء الفصل','Visitors & start board',visView])}catch(e){}
-W.P339F={visView:visView,batchView:batchView,evalView:evalView,bkView:bkView,alSum:alSum,evalBox:evalBox,parseBk:parseBk};
+W.P339F={inboxBox:inboxBox,todayBox:todayBox,visView:visView,batchView:batchView,evalView:evalView,bkView:bkView,alSum:alSum,evalBox:evalBox,parseBk:parseBk};
 }catch(e){try{console.warn('p339',e)}catch(_){}}})();
