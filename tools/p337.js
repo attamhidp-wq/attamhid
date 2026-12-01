@@ -48,7 +48,7 @@ function fill(h,x,kind,num){var box=document.createElement('div');box.innerHTML=
  var dt=findTxt('div',/^التاريخ/);if(dt){var bs=dt.querySelectorAll('bdi');if(bs[0])bs[0].innerHTML=AD(hj(today()));if(bs[1])bs[1].innerHTML=AD(dmy(today()))}
  var tl=findTxt('span',/^خطاب قبول$/);if(tl)tl.textContent=tt?'الجدول الدراسي':'إفادة مواعيد الاختبارات النهائية';
  var TN=termName(x.t);
- var sj=findTxt('p',/^الموضوع:/);if(sj)sj.innerHTML='<b>الموضوع:</b> '+(tt?'الجدول الدراسي لـ':'مواعيد الاختبارات النهائية لـ')+e0(TN);
+ var sj=findTxt('p',/^الموضوع:/);if(sj)sj.innerHTML='<b>الموضوع:</b> '+(tt?'الجدول الدراسي ':'مواعيد الاختبارات النهائية ')+e0(TN.replace(/^الفصل/,'للفصل'));
  var dr=findTxt('p',/^(عزيز|المكرم|سعادة)/);if(dr&&!stu)dr.innerHTML='<b>المكرم/ '+e0(x.name)+'</b>';
  var keys=[].slice.call(root.querySelectorAll('b')).filter(function(b){return b.nextElementSibling&&b.nextElementSibling.textContent.trim()===':'});
  var kv=stu?[['الاسم',e0(x.name)],['الرقم الأكاديمي',AD(x.id)],['البرنامج',e0(x.P.name||'')],['المستوى',x.lvl?'المستوى '+(['','الأول','الثاني','الثالث','الرابع'][+x.lvl]||AD(x.lvl)):'—'],['الفصل الدراسي',e0(TN.replace(/^الفصل الدراسي /,''))],[tt?'نمط الدراسة':'فترة الاختبارات',tt?'انتظام — مسائي بتوقيت مكة المكرمة':(fx?'من '+AD(dmy(fx.start))+'م إلى '+AD(dmy(fx.end))+'م':'—')]]
