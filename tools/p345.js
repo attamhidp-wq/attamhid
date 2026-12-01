@@ -26,6 +26,10 @@ function fitPage(p){var kids=[].filter.call(p.children,function(e){return e.styl
  if(need-shift>0)scale(sTop+shift-gap-bTop)}
 function fitAll(root){root=root||document;var els=[];try{els=[].slice.call((root.querySelectorAll?root:document).querySelectorAll('div'))}catch(e){}if(root.tagName==='DIV')els.unshift(root);
  els.forEach(function(d){if(d.offsetHeight>=1000&&d.offsetHeight<=1260&&d.offsetWidth>=700&&d.offsetWidth<=900){try{fitPage(d)}catch(e){}}})}
+function fitCols(root){[].slice.call((root.querySelectorAll?root:document).querySelectorAll('.g8-ra,.g8-re')).forEach(function(a){
+  if(a.dataset.fs345==null)a.dataset.fs345=a.style.fontSize||'';else a.style.fontSize=a.dataset.fs345;
+  for(var k=0;k<30&&a.scrollWidth>a.clientWidth+1;k++){var f=parseFloat(getComputedStyle(a).fontSize);if(f<=9.5)break;a.style.fontSize=(f-.5)+'px'}})}
+var _fa=fitAll;fitAll=function(root){_fa(root);try{fitCols(root||document)}catch(e){}};
 W.fit345=fitAll;
 /* قبل كل تصوير للوثيقة */
 function wrap(f){if(!f||f.__w345)return f;var g=function(el){try{fitAll(el||document)}catch(e){}return f.apply(this,arguments)};g.__w345=1;return g}
@@ -34,9 +38,31 @@ try{var cur=W.html2canvas?wrap(W.html2canvas):undefined;Object.defineProperty(W,
 var tq=0;function later(){clearTimeout(tq);tq=setTimeout(function(){fitAll(document);try{document.fonts&&document.fonts.ready.then(function(){fitAll(document)})}catch(e){}},60)}
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes&&ms[i].addedNodes.length){later();return}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 W.addEventListener('beforeprint',function(){fitAll(document)});
-/* وثيقة التخرج: تصميم واحد معتمد */
-try{if(typeof GEN!=='undefined'&&GEN.ggrad){var gg=GEN.ggrad;GEN.dgrad=function(c,ctx){return gg(Object.assign({},c,{type:'ggrad',type0:'dgrad'}),ctx)};GEN.grad=function(c,ctx){return gg(Object.assign({},c,{type:'ggrad',type0:'grad'}),ctx)}}}catch(e){console.warn('v345 grad',e)}
-try{var _ch=W.certHTML;if(typeof _ch==='function'&&!_ch.__g345){var ch=function(c){if(c&&(c.type==='dgrad'||c.type==='grad')){return _ch.call(this,Object.assign({},c,{type:'ggrad',type0:c.type}))}return _ch.apply(this,arguments)};ch.__g345=1;W.certHTML=ch;try{certHTML=ch}catch(e){}}}catch(e){console.warn('v345 certHTML',e)}
+/* وثيقة التخرج: تصميم واحد معتمد (تصميم «وثيقة تخرج — الدبلوم العام») لكل الأنواع.
+   البيان: على نموذج الخطاب الرسمي الحديث بدل النموذج القديم.
+   ومسارات الصور نسبية → مطلقة حتى يظهر التوقيع من أي صفحة. */
+var e5=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function stmt345(c){var V=W.V51||{},F=V.f289;if(!F)return null;
+ var sg=[];try{sg=(V.resolveSigners('stmt')||[]).slice(0,1)}catch(e){}
+ var subj=c.name&&c.name!=='—'?'بيان بشأن «'+e5(c.name)+'»':'بيان';
+ var txt=e5(c.text||'').replace(/\n+/g,'<br>');
+ var h=F.head({unit:'الإدارة العامة',unitEn:'General Administration'})+F.meta({rec:c.rec,date:c.date,att:c.att})+
+  '<div style="position:absolute;top:262px;right:64px;left:64px;color:#111">'+
+   '<p style="margin:0 0 12px;font-size:16px"><b>الموضوع:</b> '+subj+'</p>'+F.TITLE('بيان')+
+   '<p style="margin:0 0 6px;font-size:16px;font-weight:700">إلى من يهمه الأمر</p>'+
+   '<p style="margin:0 0 8px;font-size:16px">السلام عليكم ورحمة الله وبركاته، وبعد:</p>'+
+   '<p style="margin:0 0 8px;font-size:16px;line-height:2;text-align:justify;text-indent:28px">'+txt+'</p>'+
+   '<p style="margin:12px 0 0;font-size:16px;text-align:center">وتقبلوا خالص التحية والتقدير،،،</p></div>'+
+  '<div style="position:absolute;top:836px;right:64px;left:64px;display:flex;justify-content:space-between;align-items:flex-start">'+
+   '<div style="padding-top:6px">'+F.cc(['ملف الإدارة المركزية','ملف الإدارة العامة','الملف العام'])+'</div><div style="display:flex;gap:18px">'+sg.map(function(s){return F.sign(s,250)}).join('')+'</div></div>'+
+  F.verify({rec:c.rec,qr:V.qrV64?V.qrV64(c.rec):''})+F.foot();
+ return F.page(h,'stmt')}
+try{var _ch=W.certHTML;if(typeof _ch==='function'&&!_ch.__g345){var ch=function(c){var h;
+  if(c&&(c.type==='ggrad'||c.type==='grad'))h=_ch.call(this,Object.assign({},c,{type:'dgrad',type0:c.type}));
+  else if(c&&c.type==='stmt'&&!c.old345){try{h=stmt345(c)}catch(e){console.warn('v345 stmt',e)}if(!h)h=_ch.apply(this,arguments)}
+  else h=_ch.apply(this,arguments);
+  if(typeof h==='string')h=h.replace(/(src=["'])(img\/)/g,'$1/img/');return h};
+ ch.__g345=1;W.certHTML=ch;try{certHTML=ch}catch(e){}}}catch(e){console.warn('v345 certHTML',e)}
 /* النماذج الملغاة */
 var GONE=['dec','blank','free','exam'];
 try{if(typeof CT!=='undefined')GONE.forEach(function(k){delete CT[k]})}catch(e){}
