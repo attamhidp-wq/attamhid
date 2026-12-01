@@ -1,6 +1,6 @@
 /* =====================================================================
    v334 — الحضور والغياب:
-   - محاضرات الفصل تُولَّد من مواعيد المقرر (حضورية / مسجلة / عن بعد)، بلا الإجازات والاختبارات.
+   - محاضرات الفصل تُولَّد من مواعيد المقرر (حضورية / مسجلة / مباشرة)، بلا الإجازات والاختبارات.
    - حالة الطالب: بدون تحضير (افتراضي)، حاضر، غائب، غائب بعذر، إجازة، مريض.
    - حالة المحاضرة: مجدولة، منعقدة، ملغاة (لا تُحتسب)، مؤجلة إلى موعد بديل (تُحتسب البديلة).
    - الحرمان: الغياب بلا عذر فوق ٢٥٪، أو مجموع الغياب مع الأعذار فوق ٥٠٪ (حد أقصى لا يُتجاوز).
@@ -18,7 +18,7 @@ var A=W.A334={v:'list'},H=V5.h=V5.h||{};
 var re=function(){try{go()}catch(e){}};
 var MK=[['','بدون تحضير','Not taken'],['present','حاضر','Present'],['absent','غائب','Absent'],['excused','غائب بعذر','Excused'],['leave','إجازة','Leave'],['sick','مريض','Sick']];
 var SS={sched:['مجدولة','Scheduled'],held:['منعقدة','Held'],cancel:['ملغاة','Cancelled'],post:['مؤجلة','Postponed']};
-var MD={'in':['حضورية','In person'],rec:['مسجلة','Recorded'],online:['عن بعد مباشرة','Live online']};
+var MD={'in':['حضورية','In person'],rec:['مسجلة','Recorded'],online:['مباشرة','Live']};
 var DW=[['السبت','Sat'],['الأحد','Sun'],['الاثنين','Mon'],['الثلاثاء','Tue'],['الأربعاء','Wed'],['الخميس','Thu'],['الجمعة','Fri']];
 var mk=function(k){var x=MK.find(function(m){return m[0]===(k||'')})||MK[0];return L(x[1],x[2])};
 var day=function(d){var t=new Date(d+'T12:00:00');return L(DW[(t.getDay()+1)%7][0],DW[(t.getDay()+1)%7][1])+' <span dir="ltr">'+e0(d)+'</span>'};
@@ -58,7 +58,7 @@ function courseView(){var t=curT(),cid=A.cid;load('course',function(){return rpc
  h+='<div class="box"><h3>'+L('الطلاب','Students')+'</h3><div class="t323"><table class="tb"><tr><th>'+L('الطالب','Student')+'</th><th>'+L('حاضر','Present')+'</th><th>'+L('غائب','Absent')+'</th><th>'+L('بعذر','Excused')+'</th><th>'+L('الغياب بلا عذر','Unexcused')+'</th><th>'+L('مع الأعذار','With excuses')+'</th><th>'+L('الوضع','Status')+'</th>'+(central()?'<th></th>':'')+'</tr>'+
   d.stu.map(function(x){var s=x.s||{};return '<tr><td data-l="'+e0(L('الطالب','Student'))+'">'+e0(L(x.name,x.nameEn||x.name))+' <small dir="ltr" class="mu">'+e0(x.sid)+'</small></td><td data-l="'+e0(L('حاضر','Present'))+'">'+s.present+'</td><td data-l="'+e0(L('غائب','Absent'))+'">'+s.absent+'</td><td data-l="'+e0(L('بعذر','Excused'))+'">'+s.excused+'</td><td data-l="'+e0(L('بلا عذر','Unexcused'))+'">'+pct(s.pctAbs)+'</td><td data-l="'+e0(L('مع الأعذار','With excuses'))+'">'+pct(s.pctAll)+'</td><td data-l="'+e0(L('الوضع','Status'))+'">'+badge(s)+(s.exc?'<br><small class="mu">'+L('استثناء حتى ','Exception up to ')+pct(s.cap)+'</small>':'')+'</td>'+(central()?'<td><button class="btn" onclick="V51.h.exc334(\''+e0(x.sid)+'\',\''+e0(A.cid)+'\')">'+L('استثناء بعذر','Excuse exception')+'</button></td>':'')+'</tr>'}).join('')+'</table></div></div>';
  return h}
-H.add334=async function(){var d=prompt(L('تاريخ المحاضرة الإضافية (YYYY-MM-DD):','Extra lecture date (YYYY-MM-DD):'));if(!d)return;var f=prompt(L('من الساعة (مثل 08:00):','From (e.g. 08:00):'),'08:00')||'';var t=prompt(L('إلى الساعة:','To:'),'09:00')||'';var m=prompt(L('النمط: in حضورية، rec مسجلة، online عن بعد','Mode: in, rec, online'),'in')||'in';
+H.add334=async function(){var d=prompt(L('تاريخ المحاضرة الإضافية (YYYY-MM-DD):','Extra lecture date (YYYY-MM-DD):'));if(!d)return;var f=prompt(L('من الساعة (مثل 08:00):','From (e.g. 08:00):'),'08:00')||'';var t=prompt(L('إلى الساعة:','To:'),'09:00')||'';var m=prompt(L('النمط: in حضورية، rec مسجلة، online مباشرة','Mode: in, rec, online'),'in')||'in';
  try{var r=await rpc('att334_add',{p_cid:A.cid,p_term:curT(),p:{d:d,from:f,to:t,mode:m}});if(r&&r.error)alert(r.error)}catch(e){alert(String(e.message||e))}reset();re()};
 H.exc334=async function(sid,cid){var why=prompt(L('سبب الاستثناء (عذر مقبول موثّق):','Reason (documented accepted excuse):'));if(!why)return;var cap=prompt(L('حد الغياب المسموح لهذا الطالب ٪ (الحد الأقصى ٥٠):','Allowed absence % for this student (max 50):'),'50');
  try{var r=await rpc('att334_admin',{p_act:'exc',p:{sid:sid,cid:cid,term:curT(),reason:why,cap:+cap||50}});if(r&&r.error)alert(r.error)}catch(e){alert(String(e.message||e))}reset();re()};
