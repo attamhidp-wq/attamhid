@@ -18596,7 +18596,7 @@ function norm54(s,p,levels,kFinal){var T=tr54(),C=p&&p.id==DIP?(typeof crs==='fu
  if(+T.dedupe){var cnt={},seen={};sems.forEach(function(sm){sm.rows.forEach(function(r){var k=r.ar+'|'+r.en;cnt[k]=(cnt[k]||0)+1})});
   sems.forEach(function(sm){sm.rows.forEach(function(r){var k=r.ar+'|'+r.en;if(cnt[k]>1&&!/[\d٠-٩]\s*$/.test(r.ar)){seen[k]=(seen[k]||0)+1;r.ar+=' '+IND(seen[k]);if(r.en)r.en+=' '+seen[k]}})})}
  return sems}
-var HS54=52,HT54=28,HSM54=84,GAP54=10,FIN54=208,END54=178;
+var HS54=52,HT54=28,HSM54=72,GAP54=10,FIN54=208,END54=178;
 function pc67(x){return (Math.round(x*100)/100).toFixed(2)}
 V5.pc67=pc67;
 function blockH(n,withSum,hr){return HS54+HT54+n*hr+(withSum?HSM54:0)+GAP54}
@@ -18699,7 +18699,7 @@ function gen54tr(o){var T=tr54(),K=T.colors,s=o.s||{},p=o.p||prog(s.prog)||prog(
   return cols};
  /* أكبر ارتفاع صفّ (28–38) لا يزيد عدد الصفحات ولا الأعمدة: يملأ الصفحة بدل ترك فراغ أسفلها */
  /* اختيار ارتفاع الصف: أقل عدد صفحات، ثم بلا تقسيم لجدول فصل، ثم أكبر ارتفاع مقروء */
- var nCont=function(c){return (c.join('').match(/\(تابع\)|\(cont\.\)/g)||[]).length},cols=null,bk=null;for(var hr=38;hr>=24;hr--){var t=pag(hr),k=[Math.ceil(t.length/ncol),nCont(t),-hr];if(!bk||k[0]<bk[0]||(k[0]===bk[0]&&k[1]<bk[1])){cols=t;bk=k}}
+ var nCont=function(c){return (c.join('').match(/\(تابع\)|\(cont\.\)/g)||[]).length},cols=null,bk=null;for(var hr=28;hr>=22;hr--){var t=pag(hr),k=[nCont(t),Math.ceil(t.length/ncol),-hr];if(!bk||k[0]<bk[0]||(k[0]===bk[0]&&k[1]<bk[1])){cols=t;bk=k}}
  var NP=Math.max(1,Math.ceil(cols.length/ncol)),vu='';try{vu=vlink(rec)}catch(x){}
  /* التذييل: مفتاح سلّم التقديرات باللغتين + رموز الحالة + الإصدار + رقم الصفحة، ورمز QR في موضع ثابت */
  var SC=scale55(),qw=T.accImg?50:0,fw=cw-(qw?qw+14:0);
@@ -19549,7 +19549,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v347';
+window.__BUILD__='v348';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -25810,6 +25810,8 @@ try{var _ch=W.certHTML;if(typeof _ch==='function'&&!_ch.__g345){var ch=function(
   else h=_ch.apply(this,arguments);
   if(typeof h==='string')h=h.replace(/(src=["'])(img\/)/g,'$1/img/');return h};
  ch.__g345=1;W.certHTML=ch;try{certHTML=ch}catch(e){}}}catch(e){console.warn('v345 certHTML',e)}
+/* السجل الأكاديمي: سطرا اسم المقرر (عربي/إنجليزي) داخل الخلية دون تداخل */
+try{var st=document.createElement('style');st.id='css345';st.textContent='.g9p .g9-tr .nm{justify-content:center;gap:1px;padding:1px 6px!important}.g9p .g9-tr .nm b{font-size:11px!important;line-height:1.12!important;display:block}.g9p .g9-tr .nm i{font-size:9px!important;line-height:1.08!important;display:block}';document.head.appendChild(st)}catch(e){}
 /* النماذج الملغاة */
 var GONE=['dec','blank','free','exam'];
 try{if(typeof CT!=='undefined')GONE.forEach(function(k){delete CT[k]})}catch(e){}

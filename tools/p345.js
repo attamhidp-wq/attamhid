@@ -63,6 +63,8 @@ try{var _ch=W.certHTML;if(typeof _ch==='function'&&!_ch.__g345){var ch=function(
   else h=_ch.apply(this,arguments);
   if(typeof h==='string')h=h.replace(/(src=["'])(img\/)/g,'$1/img/');return h};
  ch.__g345=1;W.certHTML=ch;try{certHTML=ch}catch(e){}}}catch(e){console.warn('v345 certHTML',e)}
+/* السجل الأكاديمي: سطرا اسم المقرر (عربي/إنجليزي) داخل الخلية دون تداخل */
+try{var st=document.createElement('style');st.id='css345';st.textContent='.g9p .g9-tr .nm{justify-content:center;gap:1px;padding:1px 6px!important}.g9p .g9-tr .nm b{font-size:11px!important;line-height:1.12!important;display:block}.g9p .g9-tr .nm i{font-size:9px!important;line-height:1.08!important;display:block}';document.head.appendChild(st)}catch(e){}
 /* النماذج الملغاة */
 var GONE=['dec','blank','free','exam'];
 try{if(typeof CT!=='undefined')GONE.forEach(function(k){delete CT[k]})}catch(e){}
