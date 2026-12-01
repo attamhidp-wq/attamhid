@@ -19549,7 +19549,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v330';
+window.__BUILD__='v331';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24413,6 +24413,14 @@ H.rt324=function(v,force){P.rt=v;if(force&&P.rd)delete P.rd[v];re()};
  setInterval(function(){try{var k=location.hash.replace(/^#\/?/,'').split('/')[0];if(k!=='student'||typeof me==='undefined'||!me||me.r!=='student'||document.querySelector('.p330'))return;
   if(C.d===undefined){if(C.ld||typeof sb==='undefined'||!sb)return;C.ld=1;sb.rpc('v330_my_prestart').then(function(x){C.d=(x&&x.data)||null;C.ld=0},function(){C.d=null;C.ld=0});return}
   if(!C.d||C.d.started)return;var a=document.querySelector('#app');if(a)a.insertAdjacentHTML('afterbegin',box(C.d))}catch(e){}},1200)})();
+
+/* ---------- v330: فحص بيانات طلب الالتحاق قبل إرساله، وتعليمات أوضح لإرسال المستندات ---------- */
+(function(){document.addEventListener('submit',function(ev){try{var f=ev.target;if(!f||!f.querySelector||!f.querySelector('#q64o')||!f.birth)return;var bad=[];
+  var b=String(f.birth.value||'');if(b){var age=(Date.now()-Date.parse(b))/31557600000;if(!(age>=14&&age<=80))bad.push(L('تاريخ الميلاد غير منطقي ('+b+'). اكتبه كما في جواز السفر بالضبط (اليوم/الشهر/السنة).','The date of birth looks wrong ('+b+'). Enter it exactly as in your passport.'))}
+  if(f.nameEn&&f.nameEn.value&&!/^[A-Za-z][A-Za-z .'\-]{3,}$/.test(String(f.nameEn.value).trim()))bad.push(L('اكتب اسمك بالإنجليزية بالحروف اللاتينية كما في جواز السفر.','Write your name in Latin letters exactly as in your passport.'));
+  if(f.pid&&String(f.pid.value||'').replace(/\s/g,'').length<6)bad.push(L('رقم الجواز أو الهوية قصير؛ اكتبه كاملاً بالحروف والأرقام كما في الوثيقة.','The passport/ID number is too short; enter it fully as on the document.'));
+  if(bad.length){ev.preventDefault();ev.stopImmediatePropagation();var o=document.getElementById('q64o');if(o)o.innerHTML='<div class="msg er">'+bad.map(e0).join('<br>')+'</div>';else T(bad[0]);try{o.scrollIntoView({block:'center'})}catch(x){}}}catch(e){}},true);
+ var n=0;function wrap(){var f=V5.docsMdl70;if(typeof f!=='function'){if(++n<60)setTimeout(wrap,500);return}if(f.__d330)return;var g=function(id){var r=f.apply(this,arguments);setTimeout(function(){try{var x=document.querySelector('.v51inl');if(x&&!document.getElementById('d330'))x.insertAdjacentHTML('beforebegin','<div id="d330" class="msg" style="background:#FFF7E6;border:1px solid #F0C36D;padding:8px 12px;border-radius:8px">'+L('مهم: أرفق الوثائق الثلاث في الرسالة نفسها بصيغة JPG أو PDF (لا HEIC)، وتأكد قبل الإرسال أن المرفقات ظاهرة في الرسالة، وأن تاريخ ميلادك ورقم جوازك في الطلب مطابقان لجوازك.','Important: attach all three documents to the same email as JPG or PDF (not HEIC), make sure the attachments are visible before sending, and that your date of birth and passport number in the application match your passport.')+'</div>')}catch(e){}},300);return r};g.__d330=1;V5.docsMdl70=g}wrap()})();
 /* ---------- تسجيل التبويبات (للإدارة المركزية فقط) ---------- */
 var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView],['v324g','جاهزية الفصل','Semester readiness',readyView]];
 function reg(){try{var C=V5.core;if(!C||!C.V51TABS)return false;TABS.forEach(function(t){if(C.V51TABS.some(function(x){return x[0]===t[0]}))return;C.V51TABS.push([t[0],t[1],t[2],function(){return t[3]()}]);C.TABLBL[t[1]]=t[0];C.TABLBL[t[2]]=t[0];C.SVC_ADMIN.push([t[0],t[1],t[2]])});
