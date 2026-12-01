@@ -19549,7 +19549,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v327';
+window.__BUILD__='v328';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24363,7 +24363,7 @@ function readyView(){
   ok(st.length>0,st.length+' طالباً منتظماً يدرسون في هذا الفصل',st.length+' active student(s) in this semester')+
   ok(!noMail,noMail?noMail+' طالباً بلا بريد صالح':'لكل الطلاب بريد صالح',noMail?noMail+' without a valid email':'All students have a valid email')+
   ok(!noCard,noCard?noCard+' بطاقة تنتهي قبل نهاية الفصل':'البطاقات سارية حتى نهاية الفصل',noCard?noCard+' card(s) expire before the semester ends':'Cards valid through the semester')+
-  ok(!noInv,noInv?noInv+' طالباً بلا مطالبة رسوم لهذا الفصل (الرسوم: '+(d.fee||'—')+')':'مطالبات الرسوم صادرة',noInv?noInv+' student(s) without a fee claim for this semester':'Fee claims issued')+
+  ok(true,'رسوم الفصل تصدر آلياً بعد الاختبار النهائي للفصل، وآخر موعد للدفع نهاية الفصل (الرسوم: '+(d.fee||'—')+')','Semester fees are issued automatically after the final exams; payment is due by the end of the semester')+
   ok(!noT,noT?noT+' من '+cr.length+' مقررات المستوى الأول بلا أستاذ مُسنَد':'لكل المقررات أستاذ مُسنَد',noT?noT+' of '+cr.length+' level-one courses have no assigned teacher':'Every course has a teacher')+
   ok(!noS,noS?noS+' مقرراً بلا يوم ووقت':'جداول المقررات مكتملة',noS?noS+' course(s) without day and time':'Course timetable complete')+
   ok(!noR,noR?noR+' مقرراً بلا قاعة أو رابط':'لكل مقرر قاعة أو رابط',noR?noR+' course(s) without a room or link':'Every course has a room or link')+
