@@ -28,6 +28,7 @@ let TOKEN = "";
 // v105: مزوّد الإرسال — Resend بنطاق المعهد إن ضُبط مفتاحه وعنوانه، وإلا Gmail. الإعدادات تُقرأ من الخزنة كل دقيقة.
 let RESEND = "", MFROM = "", CRED_AT = 0;
 let LAST_RESEND_ERR = "";
+let RESEND_SKIP_UNTIL = 0;
 async function loadCred(force = false) {
   if (!force && Date.now() - CRED_AT < 15_000 && TOKEN) return;
   try {
@@ -160,9 +161,14 @@ async function deliver(b: MailIn & { cur?: boolean }): Promise<Sent> {
   if (await bouncedTwice(String(b.to || ""))) throw new Error("suppressed: موقوف تلقائياً — ارتدّ البريد إلى هذا العنوان مرتين؛ صحّح العنوان في ملف صاحبه");
   const { html, text } = compose(b);
   const name = String(b.from_name || "معهد التمهيد").replace(/["<>\r\n]/g, "").slice(0, 120);
-  if (RESEND && MFROM) {
+  // v342: عند نفاد رصيد Resend (اليومي أو الشهري) يُرسل كل شيء من بريد المعهد حتى منتصف ليل مكة، دون محاولات ضائعة
+  if (RESEND && MFROM && Date.now() >= RESEND_SKIP_UNTIL) {
     try { const id = await viaResend(b, html, text, name); LAST_RESEND_ERR = ""; return { via: "resend", id }; }
-    catch (e) { LAST_RESEND_ERR = String((e as Error)?.message || e).slice(0, 300); if (!(GUSER && GPASS)) throw e; console.warn("resend failed → gmail", LAST_RESEND_ERR); }
+    catch (e) {
+      LAST_RESEND_ERR = String((e as Error)?.message || e).slice(0, 300);
+      if (/\b429\b|quota|limit/i.test(LAST_RESEND_ERR)) { const mk = new Date(Date.now() + 3 * 3600e3); mk.setUTCHours(24, 0, 0, 0); RESEND_SKIP_UNTIL = mk.getTime() - 3 * 3600e3; }
+      if (!(GUSER && GPASS)) throw e; console.warn("resend failed → gmail", LAST_RESEND_ERR);
+    }
   }
   await transport().sendMail({
     from: { name, address: GUSER },
