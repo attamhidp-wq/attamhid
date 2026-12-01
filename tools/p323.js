@@ -163,6 +163,26 @@ function readyView(){
  h+='<p class="mu">'+L('إسناد الأساتذة والجداول والقاعات من «إدارة البرامج الأكاديمية»، والرسوم من «السجل المالي».','Assign teachers, timetable and rooms in “Academic Programs Management”, and fees in “Finance Ledger”.')+'</p></div>';
  return h}
 H.rt324=function(v,force){P.rt=v;if(force&&P.rd)delete P.rd[v];re()};
+
+/* ---------- v326: خطاب القبول للطالب الدولي المؤجَّل يتضمن جواز التسريع (مطابق للخادم) ---------- */
+(function(){var n=0;function wrap(){var f=V5.issueAcc64;if(typeof f!=='function'){if(++n<60)setTimeout(wrap,500);return}if(f.__f326)return;
+ var g=function(s){var r=f.apply(this,arguments);try{var bd=/(بنغلاد|bangla)/i.test([s.nat,s.natEn,s.country].join(' '));var t=V5.termById61&&V5.termById61(s.admTerm||s.regTerm64);
+  if(!bd&&t&&t.start&&(Date.parse(t.start)-Date.now())>90*864e5){(S.certs||[]).forEach(function(c){if(c.type==='acc'&&String(c.sid)===String(s.id)&&!c.revoked)c.fast314=1});if(!s.defer314)s.defer314={at:new Date().toISOString().slice(0,10),start:t.start,toTerm:t.id,fromTerm:t.id,rule326:true}}}catch(e){}return r};
+ g.__f326=1;V5.issueAcc64=g}wrap()})();
+
+/* ---------- v326: رصد نزاهة اختبار تحديد المستوى (مغادرة الصفحة، النسخ واللصق، تعدد الأجهزة) ---------- */
+(function(){var C=function(){return W.V51&&W.V51.__plt210c},last={},on=0,tk=null,hid=0;
+ var dev=function(){try{var d=localStorage.getItem('dev326');if(!d){d=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('dev326',d)}return d}catch(e){return ''}};
+ var act=function(){var c=C();return !!(c&&c.paper&&c.tok)};
+ var send=function(ev){var c=C();if(!c||!c.tok||typeof sb==='undefined'||!sb)return;var t=Date.now();if(ev!=='resume'&&last[ev]&&t-last[ev]<2000)return;last[ev]=t;try{sb.rpc('plt_flag',{tok:c.tok,ev:ev,dev:dev()}).then(function(){},function(){})}catch(e){}};
+ var note=function(){if(document.getElementById('n326'))return;var q=document.querySelector('[id^="q210_"]');if(!q||!q.parentNode)return;var d=document.createElement('div');d.id='n326';d.className='msg';d.style.cssText='margin:8px 0;padding:8px 12px;border-radius:8px;background:#FFF7E6;border:1px solid #F0C36D;font-size:14px';d.textContent=L('تنبيه: يُرصد آلياً أثناء الاختبار الخروج من صفحته والنسخ واللصق والدخول من أكثر من جهاز، وقد يؤدي ذلك إلى مراجعة النتيجة قبل اعتمادها.','Notice: leaving the test page, copying/pasting and signing in from more than one device are recorded automatically during the test, and may lead to the result being reviewed before approval.');q.parentNode.insertBefore(d,q)};
+ setInterval(function(){var a=act(),c=C();if(a&&(!on||tk!==c.tok)){on=1;tk=c.tok;send('resume')}if(!a)on=0;if(a)note()},1500);
+ document.addEventListener('visibilitychange',function(){if(act()&&document.visibilityState==='hidden'){hid=Date.now();send('hide')}});
+ W.addEventListener('blur',function(){if(!act())return;setTimeout(function(){if(Date.now()-hid>800&&document.visibilityState!=='hidden')send('blur')},500)});
+ ['copy','cut','paste'].forEach(function(k){document.addEventListener(k,function(e){if(!act())return;send(k);if(k!=='paste')try{e.preventDefault()}catch(x){}},true)});
+ document.addEventListener('contextmenu',function(e){if(act()){send('ctx');try{e.preventDefault()}catch(x){}}},true);
+ W.flag326=function(f){if(!f)return '';var h=(+f.hide||0)+(+f.blur||0),cp=(+f.copy||0)+(+f.cut||0),ps=+f.paste||0,dv=(f.devs||[]).length;var hi=h>=6||ps>=2||dv>1,mid=!hi&&(h+cp+ps)>=2;if(!h&&!cp&&!ps&&dv<2)return '<span class="tag ok" title="'+e0(L('لا مؤشرات','No flags'))+'">✓</span> ';
+  var t=L('مغادرة: ','Left page: ')+h+' · '+L('نسخ: ','Copy: ')+cp+' · '+L('لصق: ','Paste: ')+ps+' · '+L('أجهزة: ','Devices: ')+(dv||1);return '<span class="tag '+(hi?'er':mid?'wn':'')+'" title="'+e0(t)+'">'+(hi?L('⚠ مراجعة','⚠ Review'):L('مؤشرات','Flags'))+' '+(h+cp+ps)+'</span> '}})();
 /* ---------- تسجيل التبويبات (للإدارة المركزية فقط) ---------- */
 var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView],['v324g','جاهزية الفصل','Semester readiness',readyView]];
 function reg(){try{var C=V5.core;if(!C||!C.V51TABS)return false;TABS.forEach(function(t){if(C.V51TABS.some(function(x){return x[0]===t[0]}))return;C.V51TABS.push([t[0],t[1],t[2],function(){return t[3]()}]);C.TABLBL[t[1]]=t[0];C.TABLBL[t[2]]=t[0];C.SVC_ADMIN.push([t[0],t[1],t[2]])});
