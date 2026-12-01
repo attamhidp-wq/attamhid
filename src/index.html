@@ -19549,7 +19549,7 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v331';
+window.__BUILD__='v332';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
@@ -24421,10 +24421,23 @@ H.rt324=function(v,force){P.rt=v;if(force&&P.rd)delete P.rd[v];re()};
   if(f.pid&&String(f.pid.value||'').replace(/\s/g,'').length<6)bad.push(L('رقم الجواز أو الهوية قصير؛ اكتبه كاملاً بالحروف والأرقام كما في الوثيقة.','The passport/ID number is too short; enter it fully as on the document.'));
   if(bad.length){ev.preventDefault();ev.stopImmediatePropagation();var o=document.getElementById('q64o');if(o)o.innerHTML='<div class="msg er">'+bad.map(e0).join('<br>')+'</div>';else T(bad[0]);try{o.scrollIntoView({block:'center'})}catch(x){}}}catch(e){}},true);
  var n=0;function wrap(){var f=V5.docsMdl70;if(typeof f!=='function'){if(++n<60)setTimeout(wrap,500);return}if(f.__d330)return;var g=function(id){var r=f.apply(this,arguments);setTimeout(function(){try{var x=document.querySelector('.v51inl');if(x&&!document.getElementById('d330'))x.insertAdjacentHTML('beforebegin','<div id="d330" class="msg" style="background:#FFF7E6;border:1px solid #F0C36D;padding:8px 12px;border-radius:8px">'+L('مهم: أرفق الوثائق الثلاث في الرسالة نفسها بصيغة JPG أو PDF (لا HEIC)، وتأكد قبل الإرسال أن المرفقات ظاهرة في الرسالة، وأن تاريخ ميلادك ورقم جوازك في الطلب مطابقان لجوازك.','Important: attach all three documents to the same email as JPG or PDF (not HEIC), make sure the attachments are visible before sending, and that your date of birth and passport number in the application match your passport.')+'</div>')}catch(e){}},300);return r};g.__d330=1;V5.docsMdl70=g}wrap()})();
+
+/* ---------- v331: سجل التعديلات بلغة مفهومة ---------- */
+var KL={admTerm:['فصل القبول','Intake'],regTerm64:['فصل التسجيل','Registration term'],reg:['المقررات المسجلة','Registered courses'],status:['الحالة','Status'],card64:['البطاقة','ID card'],defer314:['التأجيل','Deferral'],accel323:['التسريع','Acceleration'],email:['البريد','Email'],phone:['الجوال','Phone'],birth:['تاريخ الميلاد','Date of birth'],dob:['تاريخ الميلاد','Date of birth'],name:['الاسم','Name'],nameEn:['الاسم بالإنجليزية','English name'],pid:['رقم الهوية/الجواز','ID/Passport'],gr:['الدرجات','Grades'],years:['أعوام التقويم','Calendar years'],revoked:['الإلغاء','Revoked'],appt64:['التكليف/العقد','Appointment'],app77:['مرحلة الطلب','Application stage'],q64_term:['الفصل المطلوب','Requested term'],lvl:['المستوى','Level'],test:['سجل تجريبي','Test record']};
+var TB={students:['طالب','Student'],certs:['وثيقة','Document'],requests:['طلب التحاق','Application'],faculty:['عضو هيئة تدريس','Faculty'],v51_members:['موظف','Staff'],v51_settings:['إعدادات','Settings'],programs:['برنامج','Programme']};
+function logView(){if(!central())return '<p class="msg er">'+L('هذه الخدمة للإدارة المركزية فقط.','This service is for the central administration only.')+'</p>';
+ var q=P.lq||'',d=P.ld331;
+ if(d===undefined&&!P._ll){P._ll=1;rpc('v331_changes',{p_row:q||null,p_limit:80}).then(function(x){P.ld331=x||[];P._ll=0;re()}).catch(function(e){P._ll=0;P.ld331=[];P.err=String(e.message||e);re()})}
+ var h='<div class="box"><h3>'+L('سجل التعديلات','Change log')+'</h3><p class="mu">'+L('من غيّر ماذا ومتى. اكتب رقم الطالب أو الوثيقة أو الطلب (أو cal61 للتقويم)، أو اتركه فارغاً لآخر التعديلات.','Who changed what and when. Enter a student, document or application number (or cal61 for the calendar), or leave empty for the latest changes.')+'</p><form onsubmit="return V51.h.lq331(this)"><input name="q" dir="ltr" value="'+e0(q)+'" placeholder="202620004"> <button class="btn">'+L('عرض','Show')+'</button></form>';
+ if(d===undefined)return h+'<p>'+L('جارٍ التحميل…','Loading…')+'</p></div>';
+ var who=function(w){return w==='server'?L('الخادم (آلي أو إداري)','Server (automatic or admin)'):/robot@/.test(w)?L('المنفّذ الآلي','Automation robot'):w};
+ return h+'<div class="t323"><table class="tb"><tr><th>'+L('الوقت (مكة)','Time (Makkah)')+'</th><th>'+L('السجل','Record')+'</th><th>'+L('بواسطة','By')+'</th><th>'+L('ما تغيّر','What changed')+'</th></tr>'+
+  d.map(function(x){var t=TB[x.tbl]||[x.tbl,x.tbl];return '<tr><td dir="ltr">'+e0(new Date(x.at).toLocaleString('en-GB'))+'</td><td>'+e0(L(t[0],t[1]))+' <span dir="ltr">'+e0(x.row)+'</span></td><td>'+e0(who(x.who))+'</td><td>'+(x.ch||[]).map(function(c){var k=KL[c.k]?L(KL[c.k][0],KL[c.k][1]):c.k;return '<div><b>'+e0(k)+'</b>: <small class="mu">'+e0(String(c.o||'—').slice(0,60))+'</small> ← <small>'+e0(String(c.n||'—').slice(0,60))+'</small></div>'}).join('')+'</td></tr>'}).join('')+'</table></div></div>'}
+H.lq331=function(f){P.lq=String(f.q.value||'').trim();P.ld331=undefined;re();return false};
 /* ---------- تسجيل التبويبات (للإدارة المركزية فقط) ---------- */
-var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView],['v324g','جاهزية الفصل','Semester readiness',readyView]];
+var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView],['v324g','جاهزية الفصل','Semester readiness',readyView],['v331l','سجل التعديلات','Change log',logView]];
 function reg(){try{var C=V5.core;if(!C||!C.V51TABS)return false;TABS.forEach(function(t){if(C.V51TABS.some(function(x){return x[0]===t[0]}))return;C.V51TABS.push([t[0],t[1],t[2],function(){return t[3]()}]);C.TABLBL[t[1]]=t[0];C.TABLBL[t[2]]=t[0];C.SVC_ADMIN.push([t[0],t[1],t[2]])});
- var _can=V5.can;if(_can&&!_can.__p323){V5.can=function(s){if(/^v32[34]/.test(s))return central();return _can.apply(this,arguments)};V5.can.__p323=1;V5.can.__f263=_can.__f263;V5.can.__p270=_can.__p270;try{C.can=V5.can}catch(e){}}return true}catch(e){return false}}
+ var _can=V5.can;if(_can&&!_can.__p323){V5.can=function(s){if(/^v3[23]\d/.test(s))return central();return _can.apply(this,arguments)};V5.can.__p323=1;V5.can.__f263=_can.__f263;V5.can.__p270=_can.__p270;try{C.can=V5.can}catch(e){}}return true}catch(e){return false}}
 if(!reg()){var n=0,iv=setInterval(function(){if(reg()||++n>60)clearInterval(iv)},500)}
 W.P323F={kpiView:kpiView,rankView:rankView,unitView:unitView,readyView:readyView,mapNames:mapNames};
 }catch(e){console.error('v323',e)}})();
