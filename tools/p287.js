@@ -22,7 +22,7 @@ function doc287(c){
  var EN=(X.apptEnt64&&X.apptEnt64(c))||{},o=EN.o||(S.faculty||[]).find(function(f){return String(f.id)===String(c.uid)})||{},STF=EN.k==='staff',a=Object.assign({},o.appt64||{},c.ap64||{});if(STF){a.rank=a.rank||a.title||o.title||'';a.rankEn=a.rankEn||a.titleEn||'';try{if(!a.dept&&o.unitId&&X.unitName){a.dept=X.unitName(o.unitId);a.deptEn=a.deptEn||X.unitName(o.unitId,true)}}catch(e){}}var I=(S.v51&&S.v51.inst)||{},H=S.home||{};
  var fem=/^(أنثى|انثى|female|f)$/i.test(String(o.sex||o.gender||'')),w=function(m,f){return fem?f:m};
  var nm=c.name||o.name||'',ne=c.nameEn||o.nameEn||a.nameEn||'',id=String(o.id||c.uid||'');
- var dt=c.date||new Date().toISOString().slice(0,10),hd=hij(dt),tp=TYPE[a.type]||[a.type||'—',a.type||'—'],mo=months(a.start,a.end);
+ var dt=c.date||(window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10)),hd=hij(dt),tp=TYPE[a.type]||[a.type||'—',a.type||'—'],mo=months(a.start,a.end);
  var by=a.decBy||(STF?'الإدارة المركزية':'مجلس الشؤون التعليمية'),byE=a.decByEn||(STF?'Central Administration':'Board of Educational Affairs');
  var portal=X.qrP64?X.qrP64(id):site()+'?p='+encodeURIComponent(id),ver=X.qrV64?X.qrV64(c.rec):site()+'?v='+encodeURIComponent(c.rec);
  var QP='',QV='';try{QP=qr(portal);QV=qr(ver)}catch(e){}

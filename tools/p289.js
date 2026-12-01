@@ -100,7 +100,7 @@ function letter289(h,c){
  }
  var KCC=K.cc.map(function(x){return x==='@'?w('الطالب المعني','الطالبة المعنية','الطالب/ـة المعني/ـة'):x==='الملف'?(isStu?'الملف الأكاديمي':'الملف الوظيفي'):x});
  var sigH=sgs.slice(0,3).map(function(s){return sign(s,sgs.length>2?200:250)}).join('');
- var h2=head({unit:unit,unitEn:unitEn0})+meta({rec:c.rec,date:c.date||new Date().toISOString().slice(0,10),att:c.att})+
+ var h2=head({unit:unit,unitEn:unitEn0})+meta({rec:c.rec,date:c.date||(window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10)),att:c.att})+
   '<div style="position:absolute;top:262px;right:64px;left:64px;'+A+';color:#111">'+
    '<p style="margin:0 0 12px;font-size:16px"><b>الموضوع:</b> '+subj+'</p>'+TITLE(tt||'خطاب')+salute+
    '<p style="margin:0 0 8px;font-size:16px">السلام علي'+(c.type==='acc'?'ك':'كم')+' ورحمة الله وبركاته، وبعد:</p>'+DATA+body+
@@ -125,7 +125,7 @@ function cert289(o){
   get('d').map(function(t){return line(t)}).join('')+
   '<p style="margin:14px 0 0;font-size:17px;text-align:center">والله ولي التوفيق،،،</p>';
  var sg=(o.sg||[]).slice(0,3),sgH=sg.map(function(s){return sign(s,sg.length>2?200:250)}).join('');
- var h=head({unit:'إدارة التدريب والبرامج القصيرة',unitEn:'Training & Short Programs'})+meta({rec:o.rec,date:o.date||new Date().toISOString().slice(0,10),att:false,noLbl:'رقم الشهادة'})+
+ var h=head({unit:'إدارة التدريب والبرامج القصيرة',unitEn:'Training & Short Programs'})+meta({rec:o.rec,date:o.date||(window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10)),att:false,noLbl:'رقم الشهادة'})+
   '<div style="position:absolute;top:250px;right:70px;left:70px;'+A+';color:#111">'+
    '<div style="text-align:center;margin:0 0 22px"><span style="display:inline-block;font-size:34px;font-weight:700;color:'+NV+';border-bottom:2px solid '+NV+';padding:0 26px 4px">'+esc(TI[0])+'</span></div>'+body+'</div>'+
   '<div style="position:absolute;top:740px;right:64px;left:64px;display:flex;justify-content:'+(sg.length>1?'space-between':'flex-end')+'">'+sgH+'</div>'+

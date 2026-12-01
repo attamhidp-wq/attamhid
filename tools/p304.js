@@ -122,7 +122,7 @@ function exp311(c){try{
  var F=(X.sex303?X.sex303(c):'')==='f',w=function(m,f){return F?f:m};
  var nm=c.name||o.name||'',ne=c.nameEn||o.nameEn||'';
  var rank=a.rank||a.title||o.title||c.pTitle||o.role||'',dept=a.dept||a.unitAr||o.unitAr||'الإدارة المركزية';
- var st=c.from||a.start||o.start||'',to=c.to||new Date().toISOString().slice(0,10);
+ var st=c.from||a.start||o.start||'',to=c.to||(window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10));
  var dmy=function(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||''));return m?m[3]+'/'+m[2]+'/'+m[1]:''};
  var hij=function(d){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(d)).replace(/\s*AH/,'').replace(/(\d+)\/(\d+)\/(\d+)/,function(_,mm,dd,yy){return dd+'/'+mm+'/'+yy})}catch(e){return ''}};
  var mons=0;try{var A=new Date(st),B=new Date(to);mons=(B.getFullYear()-A.getFullYear())*12+(B.getMonth()-A.getMonth());if(B.getDate()<A.getDate())mons--}catch(e){}

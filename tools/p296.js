@@ -50,7 +50,7 @@ var annualHTML=function(d,from,to){var F=X.f289;if(!F)return '';var n=function(x
   S('ثالثاً: الجودة والمتابعة')+R('تقييمات المشرفين',n(d.evals))+R('متوسط الرضا العام عن الإشراف (من 5)',n(d.eval_avg))+R('استبيانات الخريجين المرسلة',n(A.sent))+R('استبيانات الخريجين المجاب عنها',n(A.answered))+R('متوسط رضا الخريجين (من 5)',n(A.sat))+
   S('رابعاً: الوثائق والتواصل')+R('وثائق وشهادات صادرة',n(d.certs))+R('رسائل بريد أُرسلت',n(d.mail))+'</div>';
  var sg=[];try{sg=(X.resolveSigners&&X.resolveSigners('appt'))||[]}catch(e){}var s0=sg[0]||{};
- return F.page(F.head({unit:'الإدارة المركزية',unitEn:'Central Administration'})+F.meta({rec:'AR-'+String(to).slice(0,4),date:new Date().toISOString().slice(0,10),att:false})+body+
+ return F.page(F.head({unit:'الإدارة المركزية',unitEn:'Central Administration'})+F.meta({rec:'AR-'+String(to).slice(0,4),date:(window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10)),att:false})+body+
   '<div style="position:absolute;top:868px;left:66px;background:#fff">'+F.sign({t:s0.t||'رئيس المعهد',n:s0.n||'',img:s0.img,sm:1})+'</div>'+F.verify({rec:'AR-'+String(to).slice(0,4),qr:'https://attamhid.com/',vl:'التقرير'})+F.foot(),'annual')};
 var annualView=function(){var y=new Date().getFullYear();G.af=G.af||(y+'-01-01');G.at=G.at||(y+'-12-31');
  return '<p class="mu">'+Lx('تقرير رسمي بأعداد المعهد للمدة المختارة، مستخرج آلياً من السجلات دون بيانات شخصية، جاهز لمجلس الشؤون التعليمية.','An official report of the Institute’s figures for the selected period, generated from records without personal data, ready for the Board.')+'</p>'+

@@ -44,7 +44,7 @@ H.slc294=function(id){if(!confirm(Lx('إلغاء الحجز؟','Cancel this book
 
 /* ---------- 3) ملف الخريج الموحّد ---------- */
 var pdfLib=async function(){if(W.jspdf)return;try{if(typeof loadJsPDF==='function'){await loadJsPDF();return}}catch(e){}await new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})};
-var cover=function(st,certs){var F=X.f289;if(!F)return '';var d=new Date().toISOString().slice(0,10),P=null;try{P=(typeof prog==='function'?prog(st.prog):null)||(S.programs||[]).find(function(p){return String(p.id)===String(st.prog)})}catch(e){}
+var cover=function(st,certs){var F=X.f289;if(!F)return '';var d=(window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10)),P=null;try{P=(typeof prog==='function'?prog(st.prog):null)||(S.programs||[]).find(function(p){return String(p.id)===String(st.prog)})}catch(e){}
  var recs=(FT.recs||[]).filter(function(r){return r.sid===st.id&&(r.kind==='tr'||r.kind==='gp')}),tr=recs.find(function(r){return r.kind==='tr'}),gp=recs.find(function(r){return r.kind==='gp'});
  var row=function(k,v){return v?'<div style="display:flex;font-size:15px;line-height:1.85"><b style="width:150px;flex:none">'+k+'</b><span style="width:14px;flex:none">:</span><span>'+v+'</span></div>':''};
  var gr=function(id){var g=(st.gr||{})[id]||{};return g.rel==1||g.rel===true||g.rel==='1'?(g.gl||g.score||''):''};

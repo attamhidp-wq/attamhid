@@ -167,7 +167,7 @@ H.rt324=function(v,force){P.rt=v;if(force&&P.rd)delete P.rd[v];re()};
 /* ---------- v326: خطاب القبول للطالب الدولي المؤجَّل يتضمن جواز التسريع (مطابق للخادم) ---------- */
 (function(){var n=0;function wrap(){var f=V5.issueAcc64;if(typeof f!=='function'){if(++n<60)setTimeout(wrap,500);return}if(f.__f326)return;
  var g=function(s){var r=f.apply(this,arguments);try{var bd=/(بنغلاد|bangla)/i.test([s.nat,s.natEn,s.country].join(' '));var t=V5.termById61&&V5.termById61(s.admTerm||s.regTerm64);
-  if(!bd&&t&&t.start&&(Date.parse(t.start)-Date.now())>90*864e5){(S.certs||[]).forEach(function(c){if(c.type==='acc'&&String(c.sid)===String(s.id)&&!c.revoked)c.fast314=1});if(!s.defer314)s.defer314={at:new Date().toISOString().slice(0,10),start:t.start,toTerm:t.id,fromTerm:t.id,rule326:true}}}catch(e){}return r};
+  if(!bd&&t&&t.start&&(Date.parse(t.start)-Date.now())>90*864e5){(S.certs||[]).forEach(function(c){if(c.type==='acc'&&String(c.sid)===String(s.id)&&!c.revoked)c.fast314=1});if(!s.defer314)s.defer314={at:(window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10)),start:t.start,toTerm:t.id,fromTerm:t.id,rule326:true}}}catch(e){}return r};
  g.__f326=1;V5.issueAcc64=g}wrap()})();
 
 /* ---------- v326: رصد نزاهة اختبار تحديد المستوى (مغادرة الصفحة، النسخ واللصق، تعدد الأجهزة) ---------- */
@@ -183,6 +183,12 @@ H.rt324=function(v,force){P.rt=v;if(force&&P.rd)delete P.rd[v];re()};
  document.addEventListener('contextmenu',function(e){if(act()){send('ctx');try{e.preventDefault()}catch(x){}}},true);
  W.flag326=function(f){if(!f)return '';var h=(+f.hide||0)+(+f.blur||0),cp=(+f.copy||0)+(+f.cut||0),ps=+f.paste||0,dv=(f.devs||[]).length;var hi=h>=6||ps>=2||dv>1,mid=!hi&&(h+cp+ps)>=2;if(!h&&!cp&&!ps&&dv<2)return '<span class="tag ok" title="'+e0(L('لا مؤشرات','No flags'))+'">✓</span> ';
   var t=L('مغادرة: ','Left page: ')+h+' · '+L('نسخ: ','Copy: ')+cp+' · '+L('لصق: ','Paste: ')+ps+' · '+L('أجهزة: ','Devices: ')+(dv||1);return '<span class="tag '+(hi?'er':mid?'wn':'')+'" title="'+e0(t)+'">'+(hi?L('⚠ مراجعة','⚠ Review'):L('مؤشرات','Flags'))+' '+(h+cp+ps)+'</span> '}})();
+
+/* ---------- v328: بطاقة من لم تبدأ دراسته بعد: الفصل الحالي = فصل قبوله، ولا «آخر فصل حضره»، والصلاحية حتى نهاية عام قبوله ---------- */
+(function(){var n=0;function wrap(){var f=V5.stuCard64;if(typeof f!=='function'){if(++n<60)setTimeout(wrap,500);return}if(f.__f328)return;
+ var tdy=function(){try{return makkahToday()}catch(e){return new Date().toISOString().slice(0,10)}};
+ var g=function(s){var D=f.apply(this,arguments);try{if(D&&!D.grad&&D.adm&&D.adm.start&&D.adm.start>tdy()){D.cur=D.adm;D.last=null;D.k=Math.max(1,+(s&&s.lvl)||1);D.yt=D.adm;D.notStarted=1;try{var e=V5.yearEndOf64&&V5.yearEndOf64(D.adm);if(e)D.yEnd=e}catch(x){}}}catch(e){}return D};
+ g.__f328=1;V5.stuCard64=g}wrap()})();
 /* ---------- تسجيل التبويبات (للإدارة المركزية فقط) ---------- */
 var TABS=[['v323k','مؤشرات الأداء','Performance indicators',kpiView],['v323r','المفاضلة والتأجيل','Ranking & deferral',rankView],['v323u','أسماء الجهات والتواقيع','Unit names & signatures',unitView],['v324g','جاهزية الفصل','Semester readiness',readyView]];
 function reg(){try{var C=V5.core;if(!C||!C.V51TABS)return false;TABS.forEach(function(t){if(C.V51TABS.some(function(x){return x[0]===t[0]}))return;C.V51TABS.push([t[0],t[1],t[2],function(){return t[3]()}]);C.TABLBL[t[1]]=t[0];C.TABLBL[t[2]]=t[0];C.SVC_ADMIN.push([t[0],t[1],t[2]])});

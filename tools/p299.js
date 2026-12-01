@@ -10,7 +10,7 @@ var W=window,V5=W.V51||{};
 var L=function(a,e){try{return (V5.L||W.L)(a,e)}catch(x){return a}};
 var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var DIPID=function(){try{return DIP}catch(e){return 1000}};
-var TD=function(){return new Date().toISOString().slice(0,10)};
+var TD=function(){return (window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10))};
 var hasGrad=function(s){return (S.certs||[]).some(function(c){return c.type==='dgrad'&&c.sid==s.id&&!c.revoked})};
 var mkDoc=function(s,v){var d=(W.gradData?W.gradData(s):{})||{};
  return {type:'dgrad',lang:'ar',sid:s.id,uid:s.id,name:s.name,nameEn:s.nameEn||'',sex:s.sex||s.gender||'',nat:s.nat||'',natEn:s.natEn||'',pid:s.pid||'',prog:DIPID(),

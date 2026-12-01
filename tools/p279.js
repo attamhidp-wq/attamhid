@@ -13,7 +13,7 @@ var Lx=function(a,b){try{return L(a,b)}catch(e){return a}};
 var T=function(m){try{toast(m)}catch(e){alert(m)}};
 var MD=function(t,h){try{modal(t,h)}catch(e){try{mdl(t,h)}catch(x){alert(t)}}};
 var msgOf=function(e){var m=String((e&&(e.message||e.details||e.hint))||e||'');return m.replace(/^.*?:\s*/,'').replace(/\s*\(P0001\)$/,'')||Lx('تعذّرت العملية.','The operation failed.')};
-var today=function(){return new Date().toISOString().slice(0,10)};
+var today=function(){return (window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10))};
 var who=function(){return FT.who||{}};
 var isAdm=function(){return typeof me!=='undefined'&&me&&me.r==='admin'};
 var central=function(){return !!(isAdm()&&!me.unit&&!X.imp64)};

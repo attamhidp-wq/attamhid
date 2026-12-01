@@ -26,7 +26,7 @@ W.gradPub302Go=function(){try{
  if(!confirm(L('نشر نتائج ','Publish the results of ')+ids.length+L(' خريج؟ ستظهر الدرجات في حساب الطالب، ولا يُرسَل بريد.',' graduate(s)? Grades will be visible to the student; no email is sent.')))return;
  sb.rpc('grad_pub_old',{p_sids:ids}).then(function(r){
   if(r&&r.error){toast(L('تعذَّر النشر: ','Publishing failed: ')+(r.error.message||''));return}
-  var today=new Date().toISOString().slice(0,10);
+  var today=(window.makkahToday?makkahToday():(new Date(Date.now())).toISOString().slice(0,10));
   ids.forEach(function(id){var s=(S.students||[]).find(function(x){return x.id==id});if(!s)return;
    Object.keys(s.gr||{}).forEach(function(k){var g=s.gr[k];if(g&&g.fin&&!g.rel){g.rel=1;g.relDate=today;g.pub270=1}})});
   toast(L('نُشرت النتائج: ','Results published: ')+((r.data&&r.data.n)||0)+L(' مقرراً',' course(s)'));
