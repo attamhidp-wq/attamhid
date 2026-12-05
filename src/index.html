@@ -18639,11 +18639,11 @@ function gen54tr(o){var T=tr54(),K=T.colors,s=o.s||{},p=o.p||prog(s.prog)||prog(
  var hw2=(iw-30)/2,sdLH=Math.round(11.5*PT*(land?1.32:1.26)),cg=14,c1=(hw2-cg)*0.57,c2=hw2-cg-c1,sdA='',sdE='';
  var WS=function(r){return r.length>1?[c1,c2]:[hw2]},zA=11.5*PT,zE=11*PT;
   R.forEach(function(r){var ws=WS(r);if(r.length<2)return;r.forEach(function(c,k){zA=Math.min(zA,fitPx(c[0]+': '+TX53(c[1]),AF,ws[k]-4,11.5*PT,8.5*PT));zE=Math.min(zE,fitPx(c[2]+': '+TX53(c[3]),EF,ws[k]-4,11*PT,7.5*PT))})});
- R.forEach(function(r){var ws=WS(r),gc='grid-template-columns:'+ws.map(function(w){return w.toFixed(1)+'px'}).join(' ')+';column-gap:'+cg+'px';
+ R.forEach(function(r){var ws=WS(r),gc='grid-template-columns:'+ws.map(function(w){return w.toFixed(1)+'px'}).join(' ')+';column-gap:'+cg+'px;height:'+sdLH+'px;overflow:visible';
   var one=r.length<2,fa1=one?Math.min(zA,fitPx(r[0][0]+': '+TX53(r[0][1]),AF,hw2-4,zA,7.5*PT)):0,fe1=one?Math.min(zE,fitPx(r[0][2]+': '+TX53(r[0][3]),EF,hw2-4,zE,6.5*PT)):0;
   sdA+='<div class="r" style="'+gc+(one?';font-size:'+fa1.toFixed(2)+'px':'')+'">'+r.map(function(c){return '<span><b>'+E(c[0])+':</b> '+c[1]+'</span>'}).join('')+'</div>';
   sdE+='<div class="r" style="'+gc+(one?';font-size:'+fe1.toFixed(2)+'px':'')+'">'+r.map(function(c){return '<span><b>'+E(c[2])+':</b> '+c[3]+'</span>'}).join('')+'</div>'});
- var HF=sdTop+R.length*sdLH+13,yF=M+12;
+ var HF=sdTop+R.length*sdLH+17,yF=M+12;
  var bsH=30,bs=(S.v51.inst&&S.v51.inst.basmala==='custom'&&S.v51.inst.basmalaImg)?'<img src="'+imgOf(S.v51.inst.basmalaImg)+'" alt="" style="height:'+bsH+'px">':'<svg role="img" aria-label="بسم الله الرحمن الرحيم" height="'+bsH+'" width="'+(bsH*BSM53.ruqaa.w/BSM53.ruqaa.h).toFixed(1)+'" viewBox="0 0 '+BSM53.ruqaa.w+' '+BSM53.ruqaa.h+'" xmlns="http://www.w3.org/2000/svg"><path fill="'+K.navy+'" d="'+BSM53.ruqaa.d+'"/></svg>';
  var head='<div class="g9-hf" style="top:'+yF.toFixed(1)+'px;left:'+M.toFixed(1)+'px;width:'+cw.toFixed(1)+'px;height:'+HF.toFixed(1)+'px"><div class="g9-bs">'+bs+'</div>'+
   '<img class="g9-lg" src="'+(window.LOGOS||LGT)+'" alt="" style="top:'+(pad+(row1-logoH)/2).toFixed(1)+'px;right:'+pad+'px;width:'+slotW+'px;height:'+logoH+'px">'+

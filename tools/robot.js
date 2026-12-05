@@ -163,6 +163,14 @@ const SB = 'https://ttuelhswxyjbjdnydmns.supabase.co', SITE = process.env.SITE |
       document.querySelectorAll('[id=gp302]').forEach((e, i) => { if (i) e.remove(); }); const host = document.getElementById('gp302'); if (host) { gradPub302Load(); await new Promise((z) => setTimeout(z, 2500)); o.drawn = o.n ? !!host.querySelector('input[name=gp302]') : true; host.remove(); }
     } catch (e) { o.err = e.message } return o; });
     console.log('CHECK pubold302', !g302.err && g302.fn && g302.wrap && g302.rpc && g302.drawn !== false ? 'OK' : 'FAIL', JSON.stringify(g302));
+    // v303: السجل الأكاديمي — نص بيانات الطالب داخل إطار الرأس دون تداخل (أعلام وأرقام فقط)
+    const t303 = await p.evaluate(async () => { const o = { n: 0, bad: 0 }; try {
+      const cs = (S.certs || []).filter((c) => /tr|سجل/i.test(String(c.type || '')) && (c.prog == DIP || !c.prog)).slice(0, 3);
+      for (const c of cs) { const w = document.createElement('div'); w.style.cssText = 'position:fixed;left:-6000px;top:0'; w.innerHTML = String(GEN.gtr(c) || ''); document.body.appendChild(w); await document.fonts.ready;
+        w.querySelectorAll('.g9-hf').forEach((hf) => { const sd = hf.querySelector('.g9-sd'); if (!sd) return; o.n++; const hb = hf.getBoundingClientRect().bottom, rows = [...sd.querySelectorAll('.r')]; const lb = Math.max(...rows.map((r) => r.getBoundingClientRect().bottom)); if (lb + 6 > hb) o.bad++; });
+        w.remove(); }
+    } catch (e) { o.err = e.message } return o; });
+    console.log('CHECK tr303', !t303.err && t303.bad === 0 ? 'OK' : 'FAIL', JSON.stringify(t303));
     // v234: بوابة التدريب الميداني الخارجي — الصفحة العامة وصفحة الإدارة
     await p.evaluate(() => { location.hash = '#/ext-training'; }); await p.waitForTimeout(5000);
     const ex1 = await p.evaluate(() => ({ form: !!document.querySelector('#exform'), conds: (document.querySelector('#app') || {}).innerText.indexOf('الشروط والمتطلبات') >= 0 }));
