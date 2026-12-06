@@ -92,8 +92,8 @@ H.jn342=function(cid,b){var w=null;try{w=W.open('about:blank','_blank')}catch(e)
 /* ---------- تركيب الصناديق داخل الصفحة نفسها (لا إدراج متأخر يحرّك الصفحة) ---------- */
 function decorate(name,h){try{if(typeof h!=='string')return h;var m=who();if(!m)return h;var pre='';
  if(name==='student'&&m.r==='student'){pre=todayBox()+inboxBox()+(W.box330?box330():'')+(W.box337?box337():'')+(W.box334?box334():'')+evalBox()+installBox();h=alSum(h)}
- else if(name==='fp'&&m.r==='faculty'){pre=inboxBox()+(W.box337?box337():'')+(W.box334?box334():'')+installBox()}
- return pre+h}catch(e){return h}}
+ else if(name==='fp'&&m.r==='faculty'){var fx=inboxBox()+(W.box337?box337():'')+(W.box334?box334():'')+installBox();try{if(typeof ftab!=='undefined'&&ftab==='gr')h=h.replace('لا توجد بيانات',L('لا يوجد طلاب مسجّلون في هذا المقرر في الفصل الحالي. يظهر هنا الطلاب المنتظمون المسجّلون فقط، ولا يظهر الخريجون.','No students are registered in this course this semester. Only registered current students appear here; graduates do not.'))}catch(e){}return h+(fx?'<div class="pre339">'+fx+'</div>':'')}
+ var k=h.indexOf('class="td241');if(pre&&k>-1){var e=h.indexOf('</section>',k);if(e>-1){e+=10;return h.slice(0,e)+'<div class="pre339">'+pre+'</div>'+h.slice(e)}}return pre+h}catch(e){return h}}
 function wrapV(name){if(typeof V==='undefined'||!V)return;var f=V[name];if(typeof f!=='function'||f._w339)return;var g=function(){return decorate(name,f.apply(this,arguments))};g._w339=1;V[name]=g}
 wrapV('student');wrapV('fp');setInterval(function(){wrapV('student');wrapV('fp')},2000);
 
