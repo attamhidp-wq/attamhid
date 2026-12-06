@@ -36,7 +36,7 @@ function wrap(f){if(!f||f.__w345)return f;var g=function(el){try{fitAll(el||docu
 try{var cur=W.html2canvas?wrap(W.html2canvas):undefined;Object.defineProperty(W,'html2canvas',{configurable:true,get:function(){return cur},set:function(v){cur=wrap(v)}})}catch(e){}
 /* في المعاينة والطباعة */
 function tag350(){try{[].forEach.call(document.querySelectorAll('#app table:not([data-t350])'),function(tb){var hd=tb.querySelector('tr');if(!hd)return;var tx=hd.textContent;if(/بيانات الدخول|Sign-in details/.test(tx)&&/الاسم|Name/.test(tx)){tb.classList.add('st350')}tb.setAttribute('data-t350','1')})}catch(e){}}
-var tq=0;function later(){clearTimeout(tq);tq=setTimeout(function(){tag350();fitAll(document);try{document.fonts&&document.fonts.ready.then(function(){fitAll(document)})}catch(e){}},60)}
+var tq=0;function later(){clearTimeout(tq);tq=setTimeout(function(){tag350();try{fixDates()}catch(e){}fitAll(document);try{document.fonts&&document.fonts.ready.then(function(){fitAll(document)})}catch(e){}},60)}
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes&&ms[i].addedNodes.length){later();return}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 W.addEventListener('beforeprint',function(){fitAll(document)});
 /* وثيقة التخرج: تصميم واحد معتمد (تصميم «وثيقة تخرج — الدبلوم العام») لكل الأنواع.
@@ -76,6 +76,15 @@ function cntBox350(){var o=stuCounts350(),AD=function(n){return String(n).replac
  return '<div class="box cnt350" style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch">'+it(o.current,'منتظمون في الفصل الحالي','#1a7f37')+it(o.upcoming,'مقبولون لم تبدأ دراستهم','#2f5fb3')+it(o.grad,'خريجون','#6b4fa8')+(o.out?it(o.out,'منسحبون أو موقوفون','#b42318'):'')+it(o.records,'جميع الملفات','#9aa4b1')+'<p class="mu" style="flex-basis:100%;margin:2px 0 0;font-size:12px">تصنيف واحد يُستعمل في كل الإحصاءات والتقرير اليومي. الطلاب التجريبيون لا يُحتسبون'+(o.test?' ('+AD(o.test)+')':'')+'.</p></div>'}
 W.cntBox350=cntBox350;
 try{(function hook(){if(typeof V==='undefined'||!V||typeof V.admin!=='function'){setTimeout(hook,400);return}if(V.admin._c350)return;var f=V.admin,g=function(){var h=f.apply(this,arguments);try{if(typeof tab!=='undefined'&&tab==='st'&&typeof h==='string'&&typeof me!=='undefined'&&me&&me.r==='admin'){var k=h.indexOf('<table');if(k>-1)h=h.slice(0,k)+cntBox350()+h.slice(k)}}catch(e){}return h};g._c350=1;V.admin=g})()}catch(e){}
+/* v356: التواريخ في واجهة عربية تُعرض بأرقام عربية وصيغة يوم/شهر/سنة (عرض فقط، لا تتغيّر البيانات) */
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var RX1=/(\d{4})-(\d{2})-(\d{2})\s*(?:→|–|-|إلى)\s*(\d{2})-(\d{2})(?![\d-])/g,RX2=/\b(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?(?![\d:])/g;
+function dmy(y,m,d){return AR(d+'/'+m+'/'+y)}
+function fixDates(root){if(document.documentElement.lang==='en'||document.documentElement.lang==='bn')return;var a=root||document.getElementById('app');if(!a)return;
+ var w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||!/\d{4}-\d{2}-\d{2}/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;if(p.closest('script,style,textarea,input,select,option,[contenteditable],.tmw,.g9,.g8,.g9-doc,code,pre,[data-raw69],[data-nodate]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}}),L=[],n;
+ while(n=w.nextNode())L.push(n);
+ L.forEach(function(n){var v=n.nodeValue,o=v.replace(RX1,function(_,y,m,d,m2,d2){var y2=(m2+d2<m+d)?String(+y+1):y;return '⁧'+dmy(y,m,d)+' – '+dmy(y2,m2,d2)+'⁩'}).replace(RX2,function(_,y,m,d,hh,mm){return dmy(y,m,d)+(hh?' '+AR(hh+':'+mm):'')});if(o!==v)n.nodeValue=o})}
+W.fixDates356=fixDates;
 /* النماذج الملغاة */
 var GONE=['dec','blank','free','exam'];
 try{if(typeof CT!=='undefined')GONE.forEach(function(k){delete CT[k]})}catch(e){}
