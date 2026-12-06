@@ -24,7 +24,7 @@ document.addEventListener('submit',function(ev){markSent(ev.target)},true);
 document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('button,[type=submit],.btn');if(b&&!/^(معاينة|Preview)$/.test(txt(b.textContent)))markSent(b)},true);
 document.addEventListener('input',function(ev){var e=ev.target;if(e&&e.isContentEditable)e.dataset.d354='1'},true);
 var USER=/^(click|submit|keydown|keyup|change|hashchange|popstate|pointerup|mouseup|touchend)$/;
-function wrap(){var g0=W.go;if(typeof g0!=='function'||g0.__p354)return;var g=function(){var ev=W.event,user=!!(ev&&USER.test(ev.type)),o=null;
+function wrap(){var g0=W.go;if(typeof g0!=='function'||g0.__p354)return;var g=function(){try{W.dedup357&&W.dedup357()}catch(x){}var ev=W.event,user=!!(ev&&USER.test(ev.type)),o=null;
   if(!user){try{o=snap()}catch(x){o=null}}
   var r=g0.apply(this,arguments);
   if(o&&(Object.keys(o.v).length||o.f||o.y)){try{restore(o)}catch(x){}setTimeout(function(){try{restore(o)}catch(x){}},0)}
