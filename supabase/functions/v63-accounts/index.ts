@@ -8,7 +8,7 @@ import webpush from "npm:web-push@3.6.7";
 import { nameEn274 } from "./tr274.ts";
 
 const CORS = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://attamhid.com",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
@@ -211,7 +211,9 @@ async function retryDue() {
       await admin.from("v63_mail_log").update({ status: "sent", msg_id: mid || null, sent_at: new Date().toISOString(), attempts: r.attempts + 1, error: null, payload: null }).eq("id", r.id);
       sent++;
     } catch (e) {
-      await admin.from("v63_mail_log").update({ attempts: r.attempts + 1, error: String((e as Error)?.message || e).slice(0, 500) }).eq("id", r.id);
+      const msg = String((e as Error)?.message || e);
+      // عنوان محظور/مرتد: لا إعادة محاولة أبداً (كانت الحلقة تضخّم الرسائل المتعثرة)
+      await admin.from("v63_mail_log").update(msg.startsWith("suppressed") ? { attempts: 5, error: msg.slice(0, 500), payload: null } : { attempts: r.attempts + 1, error: msg.slice(0, 500) }).eq("id", r.id);
       failed++;
     }
   }
@@ -259,7 +261,7 @@ Deno.serve(async (req) => {
       const { data: a } = await admin.from("v83_acc").select("user_id").eq("ref_id", ref).single();
       st.change = await accChange(a!.user_id, "NewPassw0rd99");
       const rv2 = await accAdmin("reveal", { ref_id: ref }, fake) as { password?: string; current?: boolean };
-      st.reveal2 = { same: rv2.password === "NewPassw0rd99", current: rv2.current };
+      st.reveal2 = { hidden: !rv2.password }; // كلمة اختارها صاحبها لا تُعرض
       const lg2 = await accLogin(ref, "NewPassw0rd99") as { ok?: boolean; must_change?: boolean };
       st.login2 = { ok: lg2.ok, must_change: lg2.must_change };
       const c = compose({ cred_with: "كلمة المرور الأولى: {{PW}} يجب تغيير كلمة المرور إلزامياً عند أول دخول.", html: "[[CRED]]", pw: "NewPassw0rd99", cur: true });
@@ -397,9 +399,9 @@ Deno.serve(async (req) => {
       const ref = String(b.ref_id);
       const { data: ex } = await admin.from("v83_acc").select("user_id,init_enc,must_change").eq("ref_id", ref).maybeSingle();
       if (!ex) { await accAdmin("ensure", { items: [{ ref_id: ref }] }, me); pw = await initPw(ref); }
-      else if (ex.init_enc && !ex.must_change && !staff) { try { pw = await dec(ex.init_enc); cur = true; } catch { pw = ""; } }
       if (!pw && ex && !staff) { const r = await accAdmin("reset", { ref_id: ref }, me) as { password?: string }; pw = r.password || ""; }
     }
+    if (await bouncedTwice(String(b.to))) return json({ error: "suppressed", detail: "العنوان موقوف بعد ارتداد الرسائل مرتين؛ صحّح العنوان في ملف صاحبه" });
     const { data: row } = await admin.from("v63_mail_log").insert({ type: b.type || null, ref_id: b.ref_id || null, to_addr: String(b.to), subject: String(b.subject || "").slice(0, 300), by_user: me.id, payload, attempts: 1 }).select("id").single();
     try {
       const { via, id: mid } = await deliver({ ...payload, pw, cur });
@@ -474,7 +476,7 @@ function view(a: Acc, status = "active") {
   const now = Date.now();
   const locked = !!(a.locked_until && Date.parse(a.locked_until) > now);
   const expired = !!(a.must_change && a.init_enc && a.init_exp && Date.parse(a.init_exp) < now);
-  return { ref_id: a.ref_id, role: a.role, status, locked, locked_until: a.locked_until, must_change: a.must_change, has_init: !!a.init_enc && !expired, expired, last_login: a.last_login, created_at: a.created_at };
+  return { ref_id: a.ref_id, role: a.role, status, locked, locked_until: a.locked_until, must_change: a.must_change, has_init: !!a.init_enc && !expired && !!a.must_change, expired, last_login: a.last_login, created_at: a.created_at };
 }
 async function holder(ref: string, role: string) {
   const t = TBL[role]; if (!t) return null;
@@ -572,6 +574,7 @@ async function accAdmin(action: string, body: Record<string, unknown>, me: { id:
   }
   if (!a) return { error: "not_found" };
   if (action === "reveal") {
+    if (!a.must_change) return { error: "gone" }; // كلمة اختارها صاحبها لا تُعرض أبداً
     if (!a.init_enc) return { error: "gone" };
     if (a.must_change && a.init_exp && Date.parse(a.init_exp) < Date.now()) return { error: "expired" };
     await alog("reveal", ref, by);
@@ -640,8 +643,8 @@ async function accChange(uid: string, password: string) {
   const up = await admin.auth.admin.updateUserById(uid, { password });
   if (up.error) return { error: "weak", detail: up.error.message };
   if (a) {
-    // v83.1: بطلب الإدارة تبقى نسخة مشفّرة من كلمة المرور الحالية لتعرضها الإدارة المركزية وحدها (كل عرض يُسجَّل)
-    await admin.from("v83_acc").update({ init_enc: await enc(password), init_exp: null, must_change: false, changed_at: new Date().toISOString() }).eq("user_id", uid);
+    // أمن: لا تُحفظ كلمة المرور التي اختارها صاحب الحساب؛ تُمحى النسخة المشفّرة فور تغييرها
+    await admin.from("v83_acc").update({ init_enc: null, init_exp: null, must_change: false, changed_at: new Date().toISOString() }).eq("user_id", uid);
     await alog("pw_changed", a.ref_id, a.ref_id);
   }
   return { ok: true };

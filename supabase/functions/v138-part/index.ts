@@ -4,7 +4,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
 const SITE = "https://attamhid.com/";
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+const CORS = { "Access-Control-Allow-Origin": "https://attamhid.com", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 const EM = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
 const clean = (v: unknown, n: number) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, n);
@@ -60,11 +60,10 @@ Deno.serve(async (req) => {
       if (P) {
         if (P.confirmed_at) return json({ error: "exists" });
         if (await recent(email)) return json({ ok: true, sent: true });
+        // أمن: إعادة التسجيل لحساب غير مفعّل لا تغيّر كلمة المرور ولا البيانات؛ يُعاد إرسال رابط التفعيل فقط إلى البريد نفسه
         const g = await admin.auth.admin.generateLink({ type: "magiclink", email });
         if (g.error) throw g.error;
-        await admin.auth.admin.updateUserById(P.uid, { password: pw });
-        await admin.from("v138_participants").update({ data: d }).eq("uid", P.uid);
-        await mail(email, "signup", "magiclink", g.data.properties.hashed_token, d.nameAr, d.nameEn);
+        await mail(email, "signup", "magiclink", g.data.properties.hashed_token, P.data?.nameAr, P.data?.nameEn);
         return json({ ok: true, sent: true });
       }
       const { count } = await admin.from("v138_participants").select("uid", { count: "exact", head: true }).gte("created_at", new Date(Date.now() - 10 * 60e3).toISOString());
