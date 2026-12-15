@@ -117,12 +117,12 @@ window.hydrate108=function(){if(P)return P;var fs={};window.__IH108.forEach(func
  P=Promise.all(Object.keys(fs).map(function(f){return fetch(B+f,{cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=function(){ok(null)};fr.readAsDataURL(b)})}).then(function(d){if(!d||!/^data:image\//.test(d))return;window.__IHD108[f]=d;window.__IH108.forEach(function(x){if(x[0]===f)try{x[1](d)}catch(e){}})}).catch(function(){})})).then(function(){window.__IH108ok=1});return P};
 })();
 </script>
-<script charset="utf-8" src="js/s04-d95c7647c6.js"></script>
+<script charset="utf-8" src="js/s04-198b861a52.js"></script>
 <script charset="utf-8" src="js/s05-8846362e1b.js"></script>
 <link rel="stylesheet" href="js/c73-a3c33a7382.css">
 <script charset="utf-8" src="js/s06-ab0844d068.js"></script>
 <link rel="stylesheet" id="lux" href="js/lux-a7ba5fd04e.css">
-<script charset="utf-8" src="js/s07-bc2a79d87a.js"></script>
+<script charset="utf-8" src="js/s07-f4161c1d6e.js"></script>
 <script charset="utf-8" src="js/s08-779e8ff0c0.js"></script>
 <script charset="utf-8" src="js/s09-dda4c1daa1.js"></script>
 <script charset="utf-8" src="js/s10-02699d3b76.js"></script>
@@ -292,7 +292,7 @@ sweep();setInterval(sweep,3000);
 }catch(e){console.error('auto2',e)}})();
 </script>
 <script id="adm" charset="utf-8" src="js/adm-436c5bd905.js"></script>
-<script id="doc14" charset="utf-8" src="js/doc14-93439f6c90.js"></script>
+<script id="doc14" charset="utf-8" src="js/doc14-155a28fcdb.js"></script>
 <script id="v36" charset="utf-8" src="js/v36-3690669fa8.js"></script>
 
 <link rel="stylesheet" id="v37css" href="js/v37css-6e7442e547.css">
@@ -398,7 +398,7 @@ window.exSub=w;try{exSub=w}catch(e){}
   while(tn=w2.nextNode()){var v=tn.nodeValue;if(/Record No/.test(v)){tn.nodeValue=v.replace(/Record No\.?:?/,'رقم السجل:');continue}if(AR.test(v)&&LT.test(v)){tn.nodeValue=v.replace(/\s*[·\/|—-]?\s*(?:Record No\.?|Page \d+ of \d+|[A-Za-z][A-Za-z .,'&]{3,})(?::|\.)?/g,function(m){return /[A-Z]{2,6}-\d/.test(m)?m:''})}}
   return t.innerHTML}
  certHTML=function(c){
-  if(c&&(c.type==='acc'||c.type==='wdl')){
+  if(c&&(c.type==='acc'||c.type==='wdl'||c.type==='xpl')){
    var c2=Object.assign({},c,{lang:'ar',nameEn:'',progEn:'',textEn:'',titleEn:''});
    return arOnly(prev.call(this,c2))}
   return prev.apply(this,arguments)};
@@ -439,11 +439,11 @@ window.exSub=w;try{exSub=w}catch(e){}
 
 <script>window.__JSQR="js/jsqr-fbca081d05.js"</script>
 <link rel="stylesheet" id="v51css" href="js/v51css-8c955ea967.css">
-<script id="v51" charset="utf-8" src="js/v51-f3d0847543.js"></script>
-<script id="v51x1" charset="utf-8" src="js/v51x1-2f3424ce8f.js"></script>
+<script id="v51" charset="utf-8" src="js/v51-fa8ce2062b.js"></script>
+<script id="v51x1" charset="utf-8" src="js/v51x1-3c00c1c3f3.js"></script>
 <script id="v51x2" charset="utf-8" src="js/v51x2-783df09dd2.js"></script>
 <script id="v51x3" charset="utf-8" src="js/v51x3-822dec1edb.js"></script>
-<script id="v51x4" charset="utf-8" src="js/v51x4-4db606c80e.js"></script>
+<script id="v51x4" charset="utf-8" src="js/v51x4-9a45ea270f.js"></script>
 <script id="v51x5" charset="utf-8" src="js/v51x5-b67ce5c1db.js"></script>
 <script id="v51x6" charset="utf-8" src="js/v51x6-d385f49b4e.js"></script>
 <script id="v51x7" charset="utf-8" src="js/v51x7-a210aa0d36.js"></script>
@@ -628,7 +628,7 @@ try{GOH.post.push(function(){setTimeout(fix,0);setTimeout(fix,400)})}catch(e){}w
 <script id="p274" charset="utf-8" src="js/p274-62c4e54b62.js"></script>
 <script id="p279" charset="utf-8" src="js/p279-f3c00fb934.js"></script>
 <script id="p287" charset="utf-8" src="js/p287-f6281a8966.js"></script>
-<script id="p289" charset="utf-8" src="js/p289-03ab98ca13.js"></script>
+<script id="p289" charset="utf-8" src="js/p289-52027fffef.js"></script>
 <script id="p293" charset="utf-8" src="js/p293-8636011750.js"></script>
 <script id="p294" charset="utf-8" src="js/p294-93b15e69d0.js"></script>
 <script id="p323" charset="utf-8" src="js/p323-2cd26acc82.js"></script>
@@ -644,6 +644,6 @@ try{GOH.post.push(function(){setTimeout(fix,0);setTimeout(fix,400)})}catch(e){}w
 <script id="p304" charset="utf-8" src="js/p304-dc5b4224f2.js"></script>
 <script id="p345" charset="utf-8" src="js/p345-04644adddb.js"></script>
 <script id="p354" charset="utf-8" src="js/p354-a4ca4ec281.js"></script>
-<script id="v361" charset="utf-8" src="js/v361-14e7c88473.js"></script>
+<script id="v361" charset="utf-8" src="js/v361-8c5cbd5e25.js"></script>
 </body>
 </html>
