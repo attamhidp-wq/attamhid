@@ -23955,7 +23955,7 @@ function verify(o){var Q='';try{Q=o.qr?qr(o.qr):''}catch(e){}var P=o.login&&PORT
 function foot(){var I=inst(),H={};try{H=S.home||{}}catch(e){}
  return '<div style="position:absolute;bottom:50px;right:54px;left:54px;border-top:2px solid '+NV+';padding-top:6px;text-align:center;'+A+';font-size:12.5px;color:'+NV+'">'+
   (I.addrAr?esc(I.addrAr)+' &nbsp;|&nbsp; ':'')+(H.p1?'الهاتف: <bdi dir="ltr">'+esc(H.p1)+'</bdi> &nbsp;|&nbsp; ':'')+(H.em?'البريد: <bdi dir="ltr">'+esc(H.em)+'</bdi> &nbsp;|&nbsp; ':'')+'<b dir="ltr" style="'+E+'">'+SITE+'</b></div>'}
-function page(inner,tag){return '<div class="tmw" data-d14="1" data-l289="'+(tag||1)+'"><div class="tmp d14 l287" style="background:#fff;position:relative;overflow:hidden">'+inner+'</div></div>'}
+function page(inner,tag){return '<div class="tmw" data-d14="1" data-l289="'+(tag||1)+'" style="font-family:Amiri,\'Traditional Arabic\',serif"><div class="tmp d14 l287" style="background:#fff;position:relative;overflow:hidden;font-family:Amiri,\'Traditional Arabic\',serif">'+inner+'</div></div>'}
 var P=function(t,st){return '<p style="margin:0 0 8px;font-size:16px;line-height:1.95;text-align:justify;'+(st||'')+'">'+t+'</p>'};
 var TITLE=function(t){return '<div style="text-align:center;margin:0 0 12px"><span style="display:inline-block;font-size:24px;font-weight:700;color:'+NV+';border-bottom:2px solid '+NV+';padding:0 18px 2px">'+esc(t)+'</span></div>'};
 var F={head:head,meta:meta,metaLine:metaLine,sign:sign,cc:cc,verify:verify,foot:foot,page:page,P:P,TITLE:TITLE,PORT:PORT};
@@ -24006,7 +24006,7 @@ function letter289(h,c){
   var it=['رُوجع ملف'+w('ك','كِ','ك')+' وطلب انسحاب'+w('ك','كِ','ك')+' والسبب المبيّن أعلاه مراجعةً رسميةً من قسم القبول والتسجيل.',
    'وافق قسم القبول والتسجيل رسمياً على انسحاب'+w('ك','كِ','ك')+' النهائي من البرنامج اعتباراً من تاريخ الموافقة الرسمية المبيّن أعلاه.',
    'يُطوى قيد'+w('ك','كِ','ك')+' في البرنامج من ذلك التاريخ، فلا تُعدّ منتظماً فيه، ويُحفظ هذا الخطاب في ملف'+w('ك','كِ','ك')+' الأكاديمي إثباتاً رسمياً للانسحاب.',
-   'إن رغبتَ في العودة إلى الدراسة مستقبلاً، فتتقدّم بطلب جديد وفق شروط القبول المعتمدة حينها.'];
+   'إن رغبت'+w('َ','ِ','َ')+' في العودة إلى الدراسة مستقبلاً، فتكون العودة بطلب فتح القيد في مواعيده المحددة، لا بطلب جديد، وبالرقم الأكاديمي نفسه.'];
   body='<p style="margin:0 0 8px;font-size:16px;line-height:1.95">يُعلم'+w('ك','كِ','ك')+' '+esc(inst().nameAr||'معهد التمهيد')+' بما يلي بشأن طلب انسحاب'+w('ك','كِ','ك')+' من البرنامج المذكور أعلاه:</p>'+it.map(ITEM).join('')+
    '<p style="margin:6px 0 0;font-size:16px;line-height:1.95">متمنين ل'+w('ك','كِ','ك')+' التوفيق والسداد.</p>';
  }else if(c.type==='rpl'){
