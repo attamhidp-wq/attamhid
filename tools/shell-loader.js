@@ -38,7 +38,7 @@
   function boot() {
     if (booted) return; booted = 1;
     try { W.removeEventListener('hashchange', boot); } catch (e) { }
-    D.documentElement.classList.add('ati-booting');
+    D.documentElement.classList.add('ati-booting');D.documentElement.classList.add('ati-hide'); /* v359: hide shell immediately so page is not shown twice */
     fetchApp().then(function (t) {
       return preload(t).then(function () {
         try { if (sessionStorage.getItem('ati_rp')) t = t.replace(/<\/body>(?![\s\S]*<\/body>)/, REPLAY + '</body>'); } catch (e) { }
@@ -105,7 +105,7 @@
       .catch(function () { clearTimeout(t252); if (!booted) full252(); });
   }
   if (!V252 && (routeNeedsApp() || stateNeedsApp())) { D.documentElement.classList.add('ati-hide'); boot(); return; }
-  W.addEventListener('hashchange', boot);
+  W.addEventListener('hashchange', function(){ if(routeNeedsApp()) boot(); }); /* v359: stay on shell for #/home */
   var warm = function () { fetchApp().catch(function () { appP = null; }); };
   D.addEventListener('pointerover', function f(e) { if (e.target && e.target.closest && e.target.closest('a,button,[onclick],[role=button],input')) { D.removeEventListener('pointerover', f, true); warm(); } }, true);
   D.addEventListener('touchstart', warm, { capture: true, passive: true, once: true });
