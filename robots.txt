@@ -5,5 +5,3 @@ Disallow: /supabase/
 Disallow: /src/
 
 Sitemap: https://attamhid.com/sitemap.xml
-Disallow: /tr_*.html
-Disallow: /d_lv.html
