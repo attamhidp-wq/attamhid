@@ -383,9 +383,21 @@ Deno.serve(async (req) => {
 
   if (action === "mail") {
     if (!ON) return json({ error: "mail_off" });
-    const b = body as MailIn & { type?: string; ref_id?: string };
+    const b = body as MailIn & { type?: string; ref_id?: string; tpl?: Record<string, unknown> };
     if (!b.to || !EMAIL.test(String(b.to))) return json({ error: "no_email" });
-    const payload = { to: b.to, subject: b.subject, html: b.html, text: b.text, cred_with: b.cred_with, cred_with_text: b.cred_with_text, cred_without: b.cred_without, cred_without_text: b.cred_without_text, from_name: b.from_name, reply_to: b.reply_to, attachments: b.attachments };
+    // v381: قالب الخادم المصمم ثنائي اللغة من الواجهة — حقول نصية فقط (تُهرب في render)، بلا HTML خام، وزر على نطاق المعهد فقط
+    const rawTpl = b.tpl && typeof b.tpl === "object" ? b.tpl : null;
+    const cut = (v: unknown, n: number) => String(v ?? "").slice(0, n);
+    const tpl = rawTpl ? {
+      subject: cut(rawTpl.subject || b.subject, 300), titleAr: cut(rawTpl.titleAr, 200), titleEn: cut(rawTpl.titleEn, 200),
+      dearAr: cut(rawTpl.dearAr, 300), dearEn: cut(rawTpl.dearEn, 300),
+      ar: cut(rawTpl.ar, 8000), en: cut(rawTpl.en, 8000),
+      noteAr: cut(rawTpl.noteAr, 500), noteEn: cut(rawTpl.noteEn, 500),
+      btn: (() => { const bt = rawTpl.btn as Record<string, unknown> | undefined; const u = String(bt?.url || "");
+        return /^https:\/\/(www\.)?attamhid\.com(\/|$)/.test(u) ? { url: u.slice(0, 300), ar: cut(bt?.ar, 100), en: cut(bt?.en, 100) } : undefined; })(),
+      from: Array.isArray(rawTpl.from) ? [cut(rawTpl.from[0], 120), cut(rawTpl.from[1], 120)] as [string, string] : undefined,
+    } : undefined;
+    const payload = { to: b.to, subject: b.subject, html: b.html, text: b.text, tpl, cred_with: b.cred_with, cred_with_text: b.cred_with_text, cred_without: b.cred_without, cred_without_text: b.cred_without_text, from_name: b.from_name, reply_to: b.reply_to, attachments: b.attachments };
     // خطاب القبول/التعيين/إعادة التعيين يحمل دائماً كلمة مرور صالحة:
     // الأولى إن وُجدت، وإلا الحالية المحفوظة مشفّرة، وإلا يُعاد التعيين آلياً فتصدر كلمة أولى جديدة
     // الموظف: كلمة المرور تُدرج فقط في خطاب قبول طالب، ولا يُعاد تعيين حساب قائم من بريده
