@@ -246,9 +246,12 @@ async function retryDue() {
 // 2026-12-17: الاستماع أُسند للمدير العام فأُغلق، والنحو أُلغي إسناده وأُعيد فتحه للتقديم
 const VAC386: Record<string,string> = {"1102":"مهارة الكتابة ١","1104":"المفردات والتعبيرات","1201":"النحو ١","1202":"الأصوات والنطق","1203":"التراكيب اللغوية"};
 async function vac386(action:string, body:Record<string,unknown>, req:Request){
-  const claims = async()=>{ const {data}=await admin.from("v51_settings").select("key,data").like("key","vac386claim-%"); return data||[]; };
-  if(action==="vac386_list"){ const cl=await claims(); const taken=new Set(cl.map((r:any)=>String(r.key).slice(12)));
-    return {ok:true,courses:Object.entries(VAC386).map(([code,name])=>({code,name,available:!taken.has(code)}))}; }
+  const claims = async()=>{ const {data}=await admin.from("v51_settings").select("key").like("key","vac386claim-%"); return data||[]; };
+  if(action==="vac386_list"){ // v449: pool relief — 60s in-memory cache, key-only query
+    const g=globalThis as any; if(g.__vac449&&Date.now()-g.__vac449.at<60000)return g.__vac449.res;
+    const cl=await claims(); const taken=new Set(cl.map((r:any)=>String(r.key).slice(12)));
+    const res={ok:true,courses:Object.entries(VAC386).map(([code,name])=>({code,name,available:!taken.has(code)}))};
+    g.__vac449={at:Date.now(),res}; return res; }
   if(action==="vac386_submit"){
     const a=(body.app||{}) as Record<string,unknown>; const t=(k:string)=>String(a[k]??"").trim().slice(0,300);
     const reqF=["name","nameEn","nat","pid","country","city","email","phone","whatsapp","qual","university","college","course","time"];
