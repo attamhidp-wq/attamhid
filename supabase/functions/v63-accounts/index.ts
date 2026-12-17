@@ -342,6 +342,12 @@ Deno.serve(async (req) => {
   }
 
   const me = await caller(req);
+  // v421: حالة إجبار تغيير كلمة المرور الأولى للجلسة الحالية (تشمل الجلسات المحفوظة/المستعادة)
+  if (action === "mc_status") {
+    if (!me) return json({ error: "auth" });
+    const { data: a } = await admin.from("v83_acc").select("ref_id,role,must_change").eq("user_id", me.id).maybeSingle();
+    return json({ ok: true, must_change: !!a?.must_change, role: a?.role || me.role, ref_id: a?.ref_id || me.ref || null });
+  }
   // تغيير كلمة المرور: لأي صاحب حساب داخل جلسته
   if (action === "change") {
     if (!me) return json({ error: "auth" });
