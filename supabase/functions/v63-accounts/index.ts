@@ -537,8 +537,8 @@ Deno.serve(async (req) => {
     }
     if (await bouncedTwice(String(b.to))) return json({ error: "suppressed", detail: "العنوان موقوف بعد ارتداد الرسائل مرتين؛ صحّح العنوان في ملف صاحبه" });
     // v436: منع التكرار — نفس المستلم والنوع والموضوع أُرسل خلال 10 دقائق لا يُعاد (يحمي الحصة)
-    try { const { data: dup } = await admin.from("v63_mail_log").select("id").eq("status","sent").ilike("to_addr", String(b.to)).eq("type", String(b.type||"")).eq("subject", String(b.subject||"").slice(0,300)).gte("at", new Date(Date.now()-10*60e3).toISOString()).limit(1);
-      if (dup && dup.length) return json({ ok: true, duplicate: true, id: dup[0].id }); } catch { /* */ }
+    try { if(!b.force){ const { data: dup } = await admin.from("v63_mail_log").select("id").eq("status","sent").ilike("to_addr", String(b.to)).eq("type", String(b.type||"")).eq("subject", String(b.subject||"").slice(0,300)).gte("at", new Date(Date.now()-10*60e3).toISOString()).limit(1);
+      if (dup && dup.length) return json({ ok: true, duplicate: true, id: dup[0].id }); } } catch { /* */ }
     const { data: row } = await admin.from("v63_mail_log").insert({ type: b.type || null, ref_id: b.ref_id || null, to_addr: String(b.to), subject: String(b.subject || "").slice(0, 300), by_user: me.id, payload, attempts: 1 }).select("id").single();
     try {
       const { via, id: mid } = await deliver({ ...payload, pw, cur });
