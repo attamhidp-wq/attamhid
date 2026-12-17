@@ -27,11 +27,22 @@ const SB = 'https://ttuelhswxyjbjdnydmns.supabase.co', SITE = process.env.SITE |
   p.on('dialog', (d) => d.accept().catch(() => {}));
   // صفحة التجربة تحمل إصداراً أحدث من version.json المنشور؛ نمرر _b حتى لا يعيد الموقع تحميلها أثناء الفحص
   let liveV = ''; try { liveV = (await (await fetch(new URL('/version.json?t=' + Date.now(), SITE))).json()).v || ''; } catch (e) {}
-  await p.goto(SITE + '?robot=1' + (liveV ? '&_b=' + liveV : ''), { waitUntil: 'load', timeout: 90000 });
-  try { await p.waitForFunction(() => typeof sbAdminLogin === 'function' && window.V51 && V51.robot134, null, { timeout: 90000 }); }
-  catch (e) { const st = await p.evaluate(() => ({ url: location.href, sbAdminLogin: typeof sbAdminLogin, V51: !!window.V51, core: !!(window.V51 && V51.core), robot134: !!(window.V51 && V51.robot134), scripts: document.scripts.length, ready: window.__ready173, build: window.__BUILD__ })).catch((x) => String(x)); console.log('BOOT-FAIL', JSON.stringify(st), 'errors:', errs.slice(0, 8).join(' | ')); throw e; }
-  await p.evaluate((c) => sbAdminLogin({ u: c.email, p: c.password }), cred);
-  await p.waitForFunction(() => typeof me !== 'undefined' && me && me.r === 'admin' && /^#\/admin/.test(location.hash), null, { timeout: 120000 });
+  // v447: إعادة محاولة الإقلاع/الدخول عند ازدحام الخادم بدل فشل التشغيل كله
+  let booted = false;
+  for (let attempt = 1; attempt <= 3 && !booted; attempt++) {
+    try {
+      await p.goto(SITE + '?robot=1' + (liveV ? '&_b=' + liveV : ''), { waitUntil: 'load', timeout: 60000 });
+      await p.waitForFunction(() => typeof sbAdminLogin === 'function' && window.V51 && V51.robot134, null, { timeout: 60000 });
+      await p.evaluate((c) => sbAdminLogin({ u: c.email, p: c.password }), cred);
+      await p.waitForFunction(() => typeof me !== 'undefined' && me && me.r === 'admin' && /^#\/admin/.test(location.hash), null, { timeout: 60000 });
+      booted = true;
+    } catch (e) {
+      const st = await p.evaluate(() => ({ url: location.href, sbAdminLogin: typeof sbAdminLogin, V51: !!window.V51, robot134: !!(window.V51 && V51.robot134), build: window.__BUILD__ })).catch((x) => String(x));
+      console.log('BOOT-RETRY', attempt, JSON.stringify(st), 'errors:', errs.slice(-4).join(' | '));
+      if (attempt === 3) throw e;
+      await p.waitForTimeout(15000 * attempt);
+    }
+  }
   await p.waitForTimeout(12000);
   // v284: نماذج وثائق بوابة الخريجين (النماذج الـ28 PDF بملف تجريبي) إلى بريد المعهد وحده — مرة واحدة تلقائياً، أو بالمهمة ft-samples
   try { const fc = await p.evaluate(async () => { const r = await sb.rpc('ft_cfg_get'); return (r && r.data) || {}; });
