@@ -228,7 +228,7 @@ async function vac386(action:string, body:Record<string,unknown>, req:Request){
     return {ok:true,courses:Object.entries(VAC386).map(([code,name])=>({code,name,available:!taken.has(code)}))}; }
   if(action==="vac386_submit"){
     const a=(body.app||{}) as Record<string,unknown>; const t=(k:string)=>String(a[k]??"").trim().slice(0,300);
-    const reqF=["name","nameEn","nat","pid","country","city","email","phone","whatsapp","qual","university","college","spec","course","time"];
+    const reqF=["name","nameEn","nat","pid","country","city","email","phone","whatsapp","qual","university","college","course","time"];
     const days=Array.isArray(a.days)?a.days.map(String).filter(d=>/^[0-6]$/.test(d)):[];
     const miss=reqF.filter(k=>!t(k)); if(!days.length)miss.push("days");
     if(miss.length)return{error:"incomplete",missing:miss};
@@ -244,7 +244,7 @@ async function vac386(action:string, body:Record<string,unknown>, req:Request){
     const app={id,status:"pending",at:new Date().toISOString(),course,courseName:VAC386[course],days,
       name:t("name"),nameEn:t("nameEn"),nat:t("nat"),pid:t("pid"),country:t("country"),city:t("city"),
       email:t("email").toLowerCase(),phone:t("phone"),whatsapp:t("whatsapp"),qual:t("qual"),
-      university:t("university"),college:t("college"),spec:t("spec"),time:t("time")};
+      university:t("university"),college:t("college"),time:t("time")};
     const {error:ae}=await admin.from("v51_settings").insert({key:"vac386app-"+id,data:app});
     if(ae){await admin.from("v51_settings").delete().eq("key","vac386claim-"+course);return{error:"db",detail:ae.message};}
     return{ok:true,id,course:app.courseName};
