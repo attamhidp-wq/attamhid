@@ -188,6 +188,21 @@ async function check(browser) {
   res.forEach(([k, ok]) => console.log((ok ? 'PASS ' : 'FAIL ') + k));
   console.log('shell bytes', Buffer.byteLength(html), 'css bytes', Buffer.byteLength(css), 'app bytes', Buffer.byteLength(app));
   if (res.some(([, ok]) => !ok)) { fs.unlinkSync(tmp); throw new Error('shell checks failed; index.html unchanged'); }
+  // سباق النشر (فشل run 294 في 2026-12-17): عند دفعات متتالية تُثبَّت الجولة
+  // على commit الدفع، بينما يكون بوت الجولة السابقة قد نشر index.html أحدث
+  // على main، فيتعارض git pull --rebase في خطوة Publish ويفشل رغم نجاح التصيير.
+  // قبل الكتابة: نجلّب أحدث main؛ إن تغيّر التطبيق نفسه فتصييرنا قديم
+  // والجولة الأحدث ستنشر (نخرج بنجاح دون كتابة)، وإلا نعيد قاعدة الشجرة
+  // على أحدث main فيصبح commit النشر فوقه مباشرة بلا تعارض.
+  try {
+    const { execSync } = require('child_process');
+    const git = (a) => execSync('git ' + a, { cwd: R, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
+    git('fetch -q origin main');
+    const newer = git('diff --name-only HEAD origin/main -- app.html tools/prerender.js tools/shell-loader.js').trim();
+    if (newer) { fs.unlinkSync(tmp); console.log('newer app on main (' + newer + '); newer queued run will publish'); return; }
+    git('reset -q --hard origin/main');
+    console.log('rebased shell onto latest main before publish');
+  } catch (e) { console.log('publish-race guard skipped:', e.message); }
   fs.renameSync(tmp, path.join(R, 'index.html'));
   console.log('index.html written');
 })().catch((e) => { console.error(e); process.exit(1); });
