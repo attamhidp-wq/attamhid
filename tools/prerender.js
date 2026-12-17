@@ -106,7 +106,8 @@ async function check(browser) {
   res.push(['no admin/portal code requested', !reqs.some((u) => /\/js\/(v51|adm|s35|s04|doc14)-/.test(u) || /supabase/.test(u))]);
   await p.evaluate(() => { location.hash = '#/login'; });
   await p.waitForFunction(() => typeof go === 'function' && /#\/login/.test(location.hash), null, { timeout: 90000 }).catch(() => {});
-  res.push(['app boots on in-app route, URL kept', await p.evaluate(() => typeof go === 'function' && location.pathname === '/' && /#\/login/.test(location.hash))]);
+  // v420: رابط الدخول يحوّل عمداً إلى /app.html (إقلاع القشرة كان يكسر صفحة الدخول على الجوال)، فالمسار الصحيح هنا app.html لا /
+  res.push(['login route redirects to app and boots, hash kept', await p.evaluate(() => typeof go === 'function' && location.pathname === '/app.html' && /#\/login/.test(location.hash))]);
   await ctx.close();
   const c0 = await browser.newContext({ viewport: { width: 412, height: 860 }, locale: 'ar', serviceWorkers: 'block' }); const p0 = await c0.newPage();
   await p0.goto(BASE + '/app.html', { waitUntil: 'load' }); await p0.waitForFunction(() => typeof go === 'function' && document.querySelector('#app') && document.querySelector('#app').innerText.length > 200, null, { timeout: 90000 }).catch(() => {});
@@ -119,7 +120,7 @@ async function check(browser) {
   await p3.goto(BASE + '/', { waitUntil: 'load' });
   const NOT = ':not([href="#/"]):not([href="#/home"]):not([href="/#/"]):visible';
   const link = await p3.$(['#nav a[href^="#/"]', '#app a[href^="#/"]', '#nav a[href^="/#/"]', '#app a[href^="/#/"]'].map((x) => x + NOT).join(', '));
-  if (link) { const href = await link.getAttribute('href'); await link.click(); const ok = await until(p3, () => typeof go === 'function' && location.pathname === '/', 90000); console.log('clicked', href, '→', await p3.evaluate(() => location.hash).catch(() => '?')); res.push(['click on in-app link boots app', ok]); }
+  if (link) { const href = await link.getAttribute('href'); await link.click(); const ok = await until(p3, () => typeof go === 'function' && (location.pathname === '/' || location.pathname === '/app.html'), 90000); console.log('clicked', href, '→', await p3.evaluate(() => location.hash).catch(() => '?')); res.push(['click on in-app link boots app', ok]); }
   else res.push(['in-app link present in shell', false]);
   await c3.close();
   const c4 = await browser.newContext({ locale: 'ar', serviceWorkers: 'block' }); const p4 = await c4.newPage();
