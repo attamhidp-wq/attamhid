@@ -1,5 +1,5 @@
 {
- "build": "v394",
+ "build": "v395",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,7 +7,7 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 85699
+   "bytes": 85816
   },
   {
    "path": "index.html",
@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 33126
+   "bytes": 33176
   },
   {
    "path": "manifest.webmanifest",
@@ -32,6 +32,10 @@
   {
    "path": "i18n-bn.js",
    "bytes": 1194530
+  },
+  {
+   "path": "faculty-apply.html",
+   "bytes": 7933
   },
   {
    "path": "js/font170-385072754f.js",
@@ -198,7 +202,7 @@
    "bytes": 14033
   },
   {
-   "path": "js/s42-0ece018757.js",
+   "path": "js/s42-595a7fc935.js",
    "bytes": 14553
   },
   {

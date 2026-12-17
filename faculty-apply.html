@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التقديم على شواغر هيئة التدريس — معهد التمهيد</title>
+<link rel="preconnect" href="https://ttuelhswxyjbjdnydmns.supabase.co" crossorigin>
+<style>body{font-family:system-ui,Tahoma,Arial,sans-serif;background:#eef2f8;margin:0;padding:14px;color:#16233a}.w{max-width:860px;margin:auto}.h{background:linear-gradient(135deg,#0b2a5b,#123f82);color:#fff;border-radius:16px;padding:24px;text-align:center}.h img{height:72px;background:#fff;border-radius:12px;padding:6px}.box{background:#fff;border-radius:14px;padding:20px;margin-top:14px;box-shadow:0 2px 10px #0001}label{display:block;margin:14px 0;font-weight:600}input,select{width:100%;box-sizing:border-box;padding:11px;margin-top:5px;border:1px solid #b9c4d6;border-radius:9px;font:inherit}small{color:#5b6b82;font-weight:400}.r{color:#b00020}.bad{border:2px solid #b00020;background:#fff5f5}.msg{background:#e8f6ec;border:1px solid #8fce9f;padding:13px;border-radius:10px;margin-top:14px;line-height:1.9}button{background:#0b2a5b;color:#fff;border:0;padding:13px 34px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.55}fieldset{border:1px solid #b9c4d6;border-radius:10px}.d{display:inline-block;margin:5px 10px}.d input{width:auto}</style></head>
+<body><div class="w"><div class="h"><img src="img/logo-a8d46018.webp" alt="معهد التمهيد"><h2>التقديم على شواغر هيئة التدريس</h2><p>معهد التمهيد — دبلوم اللغة العربية لغير الناطقين بها، المستوى الأول</p></div>
+<div id="msg"></div><div class="box"><p><small>تُستخدم بياناتك في سجل التعيين وحسابك في موقع المعهد وإسناد المقرر وجدول المحاضرات وخطاب التعيين والتواصل الرسمي، ولا تُنشر. المقرر الذي يُختار يُغلق مباشرة أمام غيرك. كل الحقول إلزامية.</small></p>
+<form id="f" novalidate></form></div></div>
+<script>
+var F=[['name','الاسم الكامل','كما سيظهر في الموقع وخطاب التعيين'],['nameEn','الاسم بالإنجليزية','كما في الجواز'],['nat','الجنسية',''],['pid','رقم الهوية / الجواز',''],['country','دولة الإقامة',''],['city','المدينة',''],['email','البريد الإلكتروني','تصلك عليه بيانات الدخول وخطاب التعيين'],['phone','رقم الجوال','مع رمز الدولة'],['whatsapp','رقم واتساب','مع رمز الدولة'],['qual','المؤهل الحالي',''],['university','الجامعة',''],['college','الكلية','']];
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],courses=null;
+var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0dWVsaHN3eHlqYmpkbnlkbW5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5NDk3MDYsImV4cCI6MjEwNzUyNTcwNn0.tkO2kZLHpKbgPx_II4cepqCVftjjG46oseR6aGGCbPA';
+function fn(b){return fetch('https://ttuelhswxyjbjdnydmns.supabase.co/functions/v1/v63-accounts',{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON,Authorization:'Bearer '+ANON},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){var h=F.map(function(x){return '<label>'+x[1]+' <span class="r">*</span>'+(x[2]?' <small>('+x[2]+')</small>':'')+'<input name="'+x[0]+'" required '+(x[0]==='email'?'type="email" dir="ltr"':'')+'></label>'}).join('');
+h+='<label>المقرر المسند (اختر واحداً من الشواغر الباقية) <span class="r">*</span><select name="course" required><option value="">— '+(courses?'اختر المقرر':'جارٍ تحميل المقررات…')+' —</option>'+(courses||[]).filter(function(c){return c.available}).map(function(c){return '<option value="'+c.code+'">'+esc(c.name)+'</option>'}).join('')+'</select></label>';
+h+='<label>وقت المحاضرة المناسب (بتوقيت مكة المكرمة) <span class="r">*</span><input required type="time" name="time" dir="ltr"></label>';
+h+='<fieldset><legend>الأيام المناسبة <span class="r">*</span></legend>'+DAYS.map(function(d,i){return '<label class="d"><input type="checkbox" name="days" value="'+i+'"> '+d+'</label>'}).join('')+'</fieldset>';
+h+='<p><button id="btn">إرسال الطلب</button></p>';document.getElementById('f').innerHTML=h}
+function load(force){try{var c=JSON.parse(sessionStorage.getItem('vac395')||'null');if(!force&&c&&Date.now()-c.at<60000){courses=c.courses;render();return}}catch(e){}
+fn({action:'vac386_list'}).then(function(r){courses=r.courses||[];try{sessionStorage.setItem('vac395',JSON.stringify({at:Date.now(),courses:courses}))}catch(e){}var s=document.querySelector('[name=course]');if(s){var v=s.value;s.innerHTML='<option value="">— اختر المقرر —</option>'+courses.filter(function(c){return c.available}).map(function(c){return '<option value="'+c.code+'">'+esc(c.name)+'</option>'}).join('');s.value=v}})}
+render();load();
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var f=e.target,v={},errs={};
+new FormData(f).forEach(function(val,k){if(k==='days'){(v.days=v.days||[]).push(val)}else v[k]=String(val).trim()});
+F.forEach(function(x){if(!v[x[0]])errs[x[0]]=1});if(!v.course)errs.course=1;if(!v.time)errs.time=1;if(!v.days||!v.days.length)errs.days=1;
+if(v.name&&v.name.split(/\s+/).length<2)errs.name=1;if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))errs.email=1;
+if(v.pid&&v.pid.replace(/[^A-Za-z0-9]/g,'').length<5)errs.pid=1;
+if(v.phone&&v.phone.replace(/\D/g,'').length<7)errs.phone=1;if(v.whatsapp&&v.whatsapp.replace(/\D/g,'').length<7)errs.whatsapp=1;
+var L={};F.forEach(function(x){L[x[0]]=x[1]});L.course='المقرر';L.time='وقت المحاضرة';L.days='الأيام المناسبة';
+f.querySelectorAll('input,select').forEach(function(el){el.classList.toggle('bad',!!errs[el.name])});
+var bad=Object.keys(errs),m=document.getElementById('msg');
+if(bad.length){m.innerHTML='<div class="msg">لم يُرسل الطلب. صحّح الحقول المميزة بالأحمر: '+bad.map(function(k){return L[k]}).join('، ')+'</div>';var el=f.querySelector('[name="'+bad[0]+'"]');if(el){el.scrollIntoView({block:'center'});el.focus()}return}
+var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='جارٍ الإرسال…';m.innerHTML='<div class="msg">جارٍ إرسال الطلب…</div>';
+fn({action:'vac386_submit',app:v}).then(function(r){btn.disabled=false;btn.textContent='إرسال الطلب';
+if(r.ok){m.innerHTML='<div class="msg">تم استلام طلبك بنجاح لمقرر «'+esc(r.course)+'». رقم الطلب: '+esc(r.id)+'. ستتواصل معك الإدارة بعد مراجعة البيانات.</div>';f.reset();sessionStorage.removeItem('vac395');load(true)}
+else if(r.error==='course_taken'){m.innerHTML='<div class="msg">عذراً، اختار أستاذ آخر هذا المقرر قبلك فأُغلق. اختر مقرراً آخر من الباقي.</div>';sessionStorage.removeItem('vac395');load(true)}
+else m.innerHTML='<div class="msg">تعذّر إرسال الطلب ('+esc(r.error||'unknown')+'). بياناتك محفوظة في النموذج، حاول مرة أخرى.</div>';
+window.scrollTo({top:0,behavior:'smooth'})}).catch(function(){btn.disabled=false;btn.textContent='إرسال الطلب';m.innerHTML='<div class="msg">تعذّر الاتصال، بياناتك محفوظة، حاول مرة أخرى.</div>'})};
+</script></body></html>
