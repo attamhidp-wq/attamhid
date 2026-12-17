@@ -161,12 +161,14 @@ async function deliver(b: MailIn & { cur?: boolean }): Promise<Sent> {
   if (await bouncedTwice(String(b.to || ""))) throw new Error("suppressed: موقوف تلقائياً — ارتدّ البريد إلى هذا العنوان مرتين؛ صحّح العنوان في ملف صاحبه");
   const { html, text } = compose(b);
   const name = String(b.from_name || "معهد التمهيد").replace(/["<>\r\n]/g, "").slice(0, 120);
-  // v342: عند نفاد رصيد Resend (اليومي أو الشهري) يُرسل كل شيء من بريد المعهد حتى منتصف ليل مكة، دون محاولات ضائعة
-  if (RESEND && MFROM && Date.now() >= RESEND_SKIP_UNTIL) {
+  // v436: البريد الداخلي (معاينات/تنبيهات/تقارير لبريد المعهد) عبر Gmail أولاً — لا يستهلك حصة Resend المخصصة للطلاب والأساتذة
+  const internal = GUSER && GPASS && String(b.to||"").trim().toLowerCase() === GUSER.toLowerCase();
+  if (!internal && RESEND && MFROM && Date.now() >= RESEND_SKIP_UNTIL) {
     try { const id = await viaResend(b, html, text, name); LAST_RESEND_ERR = ""; return { via: "resend", id }; }
     catch (e) {
       LAST_RESEND_ERR = String((e as Error)?.message || e).slice(0, 300);
-      if (/\b429\b|quota|limit/i.test(LAST_RESEND_ERR)) { const mk = new Date(Date.now() + 3 * 3600e3); mk.setUTCHours(24, 0, 0, 0); RESEND_SKIP_UNTIL = mk.getTime() - 3 * 3600e3; }
+      // v436: حصة Resend تتجدد 00:00 UTC (03:00 الرياض) — التخطي حتى 00:05 UTC ثم Gmail فوراً
+      if (/\b429\b|quota|limit/i.test(LAST_RESEND_ERR)) { const mk = new Date(); mk.setUTCHours(24, 5, 0, 0); RESEND_SKIP_UNTIL = mk.getTime(); }
       if (!(GUSER && GPASS)) throw e; console.warn("resend failed → gmail", LAST_RESEND_ERR);
     }
   }
@@ -203,9 +205,14 @@ async function ghAtt(a: Att): Promise<Att> {
 }
 async function retryDue() {
   if (!ON) return { error: "mail_off" };
-  const { data } = await admin.from("v63_mail_log").select("id,payload,attempts").eq("status", "failed").lt("attempts", 5).not("payload", "is", null).order("at").limit(20);
+  const { data } = await admin.from("v63_mail_log").select("id,payload,attempts,to_addr,subject,error").eq("status", "failed").lt("attempts", 5).not("payload", "is", null).order("at", { ascending: false }).limit(100);
   let sent = 0, failed = 0;
-  for (const r of data || []) {
+  // v436: إلغاء المكرر (نفس المستلم والموضوع) — تبقى الأحدث فقط، والباقي يُغلق دون إرسال
+  const seen = new Set<string>(); const queue: typeof data = [];
+  for (const r of data || []) { const k = String(r.to_addr||"").toLowerCase()+"|"+String(r.subject||"");
+    if (seen.has(k)) { await admin.from("v63_mail_log").update({ status: "failed", attempts: 5, payload: null, error: "duplicate suppressed v436" }).eq("id", r.id); }
+    else { seen.add(k); queue.push(r); } }
+  for (const r of queue.slice(0, 20)) {
     try {
       const { id: mid } = await deliver(r.payload as MailIn);
       await admin.from("v63_mail_log").update({ status: "sent", msg_id: mid || null, sent_at: new Date().toISOString(), attempts: r.attempts + 1, error: null, payload: null }).eq("id", r.id);
@@ -213,7 +220,9 @@ async function retryDue() {
     } catch (e) {
       const msg = String((e as Error)?.message || e);
       // عنوان محظور/مرتد: لا إعادة محاولة أبداً (كانت الحلقة تضخّم الرسائل المتعثرة)
-      await admin.from("v63_mail_log").update(msg.startsWith("suppressed") ? { attempts: 5, error: msg.slice(0, 500), payload: null } : { attempts: r.attempts + 1, error: msg.slice(0, 500) }).eq("id", r.id);
+      // v436: فشل الحصة لا يحرق المحاولات — تُعاد بعد تجددها (03:05 الرياض) عبر retry_due
+      const quota = /\b429\b|quota|limit|Daily user sending limit/i.test(msg);
+      await admin.from("v63_mail_log").update(msg.startsWith("suppressed") ? { attempts: 5, error: msg.slice(0, 500), payload: null } : quota ? { error: ("quota_wait: "+msg).slice(0, 500) } : { attempts: r.attempts + 1, error: msg.slice(0, 500) }).eq("id", r.id);
       failed++;
     }
   }
@@ -527,6 +536,9 @@ Deno.serve(async (req) => {
       if (!pw && ex && !staff) { const r = await accAdmin("reset", { ref_id: ref }, me) as { password?: string }; pw = r.password || ""; }
     }
     if (await bouncedTwice(String(b.to))) return json({ error: "suppressed", detail: "العنوان موقوف بعد ارتداد الرسائل مرتين؛ صحّح العنوان في ملف صاحبه" });
+    // v436: منع التكرار — نفس المستلم والنوع والموضوع أُرسل خلال 10 دقائق لا يُعاد (يحمي الحصة)
+    try { const { data: dup } = await admin.from("v63_mail_log").select("id").eq("status","sent").ilike("to_addr", String(b.to)).eq("type", String(b.type||"")).eq("subject", String(b.subject||"").slice(0,300)).gte("at", new Date(Date.now()-10*60e3).toISOString()).limit(1);
+      if (dup && dup.length) return json({ ok: true, duplicate: true, id: dup[0].id }); } catch { /* */ }
     const { data: row } = await admin.from("v63_mail_log").insert({ type: b.type || null, ref_id: b.ref_id || null, to_addr: String(b.to), subject: String(b.subject || "").slice(0, 300), by_user: me.id, payload, attempts: 1 }).select("id").single();
     try {
       const { via, id: mid } = await deliver({ ...payload, pw, cur });
