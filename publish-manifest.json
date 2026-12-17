@@ -1,5 +1,5 @@
 {
- "build": "v451",
+ "build": "v452",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,7 +7,7 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 94280
+   "bytes": 94358
   },
   {
    "path": "index.html",
@@ -15,7 +15,7 @@
   },
   {
    "path": "sw.js",
-   "bytes": 6940
+   "bytes": 6967
   },
   {
    "path": "version.json",
@@ -512,6 +512,10 @@
   {
    "path": "js/v451-025e8d11f9.js",
    "bytes": 8234
+  },
+  {
+   "path": "js/v452-56052a6371.js",
+   "bytes": 2228
   }
  ]
 }
