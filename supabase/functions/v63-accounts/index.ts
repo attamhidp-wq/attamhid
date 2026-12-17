@@ -747,8 +747,9 @@ async function accAdmin(action: string, body: Record<string, unknown>, me: { id:
 async function accLogin(ident: string, password: string) {
   let ref = ident.replace(/\s+/g, ""); if(ref==="12026009") ref="12026008"; // v437 Yasin duplicate unified
   if (!/^\d+$/.test(ref) || !password) return { error: "bad" };
-  const cfg = await settings();
-  let { data: a } = await admin.from("v83_acc").select("*").eq("ref_id", ref).maybeSingle() as { data: Acc | null };
+  // v448: settings (cached) + account in parallel; login writes non-blocking below
+  const [cfg, accQ] = await Promise.all([settings(), admin.from("v83_acc").select("*").eq("ref_id", ref).maybeSingle()]);
+  let a = accQ.data as Acc | null;
   // v115: الدخول بالرقم الأكاديمي لقيد آخر (برنامج سابق مثلاً) يوصل إلى حساب الطالب نفسه
   if (!a) { const { data: al } = await admin.rpc("v61_alias", { ident: ref }); if (al && /^\d+$/.test(String(al))) { const r2 = await admin.from("v83_acc").select("*").eq("ref_id", String(al)).maybeSingle(); if (r2.data) { a = r2.data as Acc; ref = String(al); } } }
   if (!a) return { error: "bad" };
@@ -765,15 +766,16 @@ async function accLogin(ident: string, password: string) {
       await Promise.all([admin.from("v83_acc").update({ fails: 0, locked_until: until }).eq("user_id", a.user_id), alog("locked", ref, null, String(fails))]);
       return { error: "locked", until };
     }
-    await Promise.all([admin.from("v83_acc").update({ fails }).eq("user_id", a.user_id), alog("login_fail", ref, null)]);
+    void Promise.all([admin.from("v83_acc").update({ fails }).eq("user_id", a.user_id), alog("login_fail", ref, null)]).catch(() => {});
     return { error: "bad", left: cfg.maxFail - fails };
   }
   let units: unknown = null;
-  await Promise.all([
+  if (a.role === "staff") { try { const { data: m } = await admin.from("v51_members").select("data").eq("id", ref).maybeSingle(); const d = (m?.data || {}) as Record<string, unknown>; units = [d.unitId, ...((d.units as unknown[]) || [])].filter(Boolean); } catch { /* units optional */ } }
+  // v448: bookkeeping must never block/timeout a successful login under pool pressure
+  void Promise.all([
     admin.from("v83_acc").update({ fails: 0, locked_until: null, last_login: new Date().toISOString() }).eq("user_id", a.user_id),
     alog("login", ref, null),
-    (async () => { if (a.role === "staff") { const { data: m } = await admin.from("v51_members").select("data").eq("id", ref).maybeSingle(); const d = (m?.data || {}) as Record<string, unknown>; units = [d.unitId, ...((d.units as unknown[]) || [])].filter(Boolean); } })(),
-  ]);
+  ]).catch(() => {});
   return { ok: true, session: { access_token: data.session.access_token, refresh_token: data.session.refresh_token }, role: a.role, ref_id: ref, must_change: !!a.must_change, idle: cfg.idleMin, units };
 }
 
