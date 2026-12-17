@@ -1,0 +1,1 @@
+if(self===top){var afc=document.getElementById('afc');if(afc)afc.parentNode.removeChild(afc)}else{try{top.location.replace(self.location.href)}catch(e){}}

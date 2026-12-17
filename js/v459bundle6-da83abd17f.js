@@ -1,0 +1,1 @@
+window.v51Serial=function(p){var y=new Date().getFullYear(),n=S.n.rec;while(S.certs.some(function(c){return c.rec=="TISA-"+y+"-"+pad(n,4)}))n++;if(!p)S.n.rec=n+1;return "TISA-"+y+"-"+pad(n,4)}
