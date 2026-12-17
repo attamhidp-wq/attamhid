@@ -221,7 +221,8 @@ async function retryDue() {
 }
 
 // v386: نظام تقديم شواغر هيئة التدريس — حجز ذري للمقرر بمفتاح فريد، طلبات في v51_settings بلا قراءة عامة
-const VAC386: Record<string,string> = {"1102":"مهارة الكتابة ١","1103":"الاستماع والمحادثة ١","1104":"المفردات والتعبيرات","1202":"الأصوات والنطق","1203":"التراكيب اللغوية"};
+// 2026-12-17: الاستماع أُسند للمدير العام فأُغلق، والنحو أُلغي إسناده وأُعيد فتحه للتقديم
+const VAC386: Record<string,string> = {"1102":"مهارة الكتابة ١","1104":"المفردات والتعبيرات","1201":"النحو ١","1202":"الأصوات والنطق","1203":"التراكيب اللغوية"};
 async function vac386(action:string, body:Record<string,unknown>, req:Request){
   const claims = async()=>{ const {data}=await admin.from("v51_settings").select("key,data").like("key","vac386claim-%"); return data||[]; };
   if(action==="vac386_list"){ const cl=await claims(); const taken=new Set(cl.map((r:any)=>String(r.key).slice(12)));
