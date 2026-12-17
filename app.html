@@ -445,7 +445,7 @@ window.exSub=w;try{exSub=w}catch(e){}
 <script id="v51x2" charset="utf-8" src="js/v51x2-b0d6dcf28a.js"></script>
 <script id="v51x3" charset="utf-8" src="js/v51x3-4199b165ce.js"></script>
 <script id="v51x4" charset="utf-8" src="js/v51x4-d36255353a.js"></script>
-<script id="v51x5" charset="utf-8" src="js/v51x5-6036953ab1.js"></script>
+<script id="v51x5" charset="utf-8" src="js/v51x5-0278e48039.js"></script>
 <script id="v51x6" charset="utf-8" src="js/v51x6-36e88aed13.js"></script>
 <script id="v51x7" charset="utf-8" src="js/v51x7-a210aa0d36.js"></script>
 <script id="v51x8" charset="utf-8" src="js/v51x8-261cf87c89.js"></script>
@@ -533,7 +533,7 @@ function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
 </script>
-<script charset="utf-8" src="js/s42-1567f8bb5e.js"></script>
+<script charset="utf-8" src="js/s42-de73bf17a9.js"></script>
 <script charset="utf-8" src="js/s43-2c8b92a185.js"></script>
 <script>
 /* v100: شريط «جارٍ تحميل أحدث البيانات» أثناء التحميل الخلفي بعد الدخول */
@@ -675,6 +675,24 @@ setInterval(sync,1500);setTimeout(sync,800);
 })();
 </script>
 
-<script id="v415" charset="utf-8" src="js/v415-2cc3b76ef0.js"></script>
+<script id="v415" charset="utf-8" src="js/v415-41db6b71c2.js"></script>
+<script id="v416">/* v416: أرقام سجل التحقق الخارجية تبقى كما أُدخلت حرفياً (لا ترحيل رقمي)، وإزالة وثيقة الاختبار 19202600097، وحذف الوثيقة ينعكس ملغاةً في التحقق العام */
+(function(){var W=window,done416=false;
+function admin416(){return typeof me!=='undefined'&&me&&me.r==='admin'&&!(W.V51&&V51.imp64)}
+function fix416(){if(done416||!admin416()||typeof S==='undefined'||!Array.isArray(S.certs)||!S.certs.length)return;
+ var ch=false,M=(S.v51&&S.v51.recMap67)||{};
+ S.certs.forEach(function(c){if(!c||!c.ext415)return;
+  /* استعادة الرقم كما أُدخل إن رحّله النظام الرقمي قبل v416 */
+  if(c.rec0&&String(c.rec)!==String(c.rec0)){var old=String(c.rec);c.rec=String(c.rec0);delete c.rec0;ch=true;
+   Object.keys(M).forEach(function(k){if(String(M[k])===old)delete M[k]});
+   try{if(typeof sb!=='undefined'&&sb){sb.from('certs').upsert({id:c.rec,data:c,updated_at:new Date().toISOString()}).then(function(){},function(){});
+    sb.from('certs').delete().eq('id',old).then(function(){},function(){})}}catch(x){}}
+  /* إزالة وثيقة الاختبار */
+  if(String(c.rec)==='19202600097'&&!c.deleted415){c.deleted415=1;c.status415='revoked';c.revoked=true;c.reason='ملغاة';c.rdate=new Date().toISOString().slice(0,10);ch=true;
+   try{if(typeof sb!=='undefined'&&sb)sb.from('certs').upsert({id:'19202600097',data:c,updated_at:new Date().toISOString()}).then(function(){},function(){})}catch(x){}}});
+ Object.keys(M).forEach(function(k){if(String(M[k])==='19202600097'||/^TEST-VERIFY-/i.test(k)){delete M[k];ch=true}});
+ done416=true;if(ch){try{save()}catch(x){}try{go()}catch(x){}}}
+setInterval(fix416,1500);setTimeout(fix416,900);})();
+</script>
 </body>
 </html>
