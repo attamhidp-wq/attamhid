@@ -38,7 +38,7 @@ function saveSess(j){
  }catch(e){}
 }
 function token(email,password){
- return afetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:email,password:password})},12000);
+ return afetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:email,password:password})},30000);
 }
 function jwtAal(tok){try{var p=JSON.parse(atob(String(tok).split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));return p.aal||""}catch(e){return""}}
 
@@ -183,7 +183,7 @@ setInterval(function(){
  var o=document.getElementById("out")||document.getElementById("out63a");
  if(o&&/جارٍ التحقق/.test(o.textContent||"")){
   o.__t454=(o.__t454||0)+1;
-  if(o.__t454>=15){o.__t454=0;o.innerHTML=NET}
+  if(o.__t454>=35){o.__t454=0;o.innerHTML=NET}
  }else if(o)o.__t454=0;
 },1000);
 
