@@ -28,10 +28,14 @@ let TOKEN = "";
 // v105: مزوّد الإرسال — Resend بنطاق المعهد إن ضُبط مفتاحه وعنوانه، وإلا Gmail. الإعدادات تُقرأ من الخزنة كل دقيقة.
 let RESEND = "", MFROM = "", CRED_AT = 0;
 let LAST_RESEND_ERR = "";
+let HOOK = false, HOOK_AT = 0;
 let RESEND_SKIP_UNTIL = 0;
+let CRED_P: Promise<void> | null = null;
 async function loadCred(force = false) {
-  if (!force && Date.now() - CRED_AT < 15_000 && TOKEN) return;
-  try {
+  // v446: تخزين ٥ دقائق + دمج الطلبات المتزامنة — لا يُستدعى أصلاً في الدخول/الحسابات
+  if (!force && Date.now() - CRED_AT < 300_000 && TOKEN) return;
+  if (CRED_P) return CRED_P;
+  CRED_P = (async () => { try {
     const { data } = await admin.rpc("v82_mail_cred");
     const c = (data || {}) as { user?: string; pass?: string; token?: string; resend?: string; from?: string };
     TOKEN = String(c.token || "");
@@ -44,23 +48,31 @@ async function loadCred(force = false) {
     }
     ON = !!((GUSER && GPASS) || (RESEND && MFROM));
     CRED_AT = Date.now();
-  } catch { /* يبقى على الإعداد السابق */ }
+  } catch { /* يبقى على الإعداد السابق */ } finally { CRED_P = null; } })();
+  return CRED_P;
 }
 const PROVIDER = () => (RESEND && MFROM) ? "resend" : "gmail";
 
 function jwtClaims(tok: string): Record<string, unknown> {
   try { const p = tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(atob(p + "===".slice((p.length + 3) % 4))); } catch { return {}; }
 }
+const PROF = new Map<string, { role: string | null; ref: string | null; at: number }>();
 async function caller(req: Request) {
   const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!tok) return null;
   const { data } = await admin.auth.getUser(tok);
   const u = data?.user;
   if (!u) return null;
-  const { data: p } = await admin.from("profiles").select("role,ref_id").eq("id", u.id).maybeSingle();
+  let p = PROF.get(u.id);
+  if (!p || Date.now() - p.at > 60_000) {
+    const { data } = await admin.from("profiles").select("role,ref_id").eq("id", u.id).maybeSingle();
+    p = { role: data?.role || null, ref: data?.ref_id || null, at: Date.now() };
+    if (PROF.size > 500) PROF.clear();
+    PROF.set(u.id, p);
+  }
   const aal = String(jwtClaims(tok).aal || "aal1");
   const mfa = (u.factors || []).some((f: { status?: string }) => f.status === "verified");
-  return { id: u.id, role: p?.role || null, ref: p?.ref_id || null, aal, mfa, email: u.email || "" };
+  return { id: u.id, role: p.role, ref: p.ref, aal, mfa, email: u.email || "" };
 }
 
 let tx: ReturnType<typeof nodemailer.createTransport> | null = null;
@@ -288,7 +300,9 @@ Deno.serve(async (req) => {
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch { /* empty */ }
   const action = String(body.action || "");
-  await loadCred(["mail_test", "mail_status", "mail_ready", "probe"].includes(action));
+  // v446: بيانات البريد تُقرأ فقط عند الحاجة — الدخول والحسابات بلا أي استدعاء إضافي
+  if (["mail", "mail_test", "mail_status", "mail_ready", "probe", "selftest", "acc_selftest", "cron", "forgot", "samples", "retry_due"].includes(action))
+    await loadCred(["mail_test", "mail_status", "mail_ready", "probe"].includes(action));
 
   if (action.startsWith("vac386_")) return json(await vac386(action, body, req));
   if (action === "probe") return json({ ok: true, v: "v119-accounts", mail: ON, provider: PROVIDER() });
@@ -439,7 +453,8 @@ Deno.serve(async (req) => {
 
   if (action === "mail_ready") {
     const pr = PROVIDER(), fr = pr === "resend" ? MFROM : GUSER;
-    let hook = false; try { const { data: hs } = await admin.rpc("v108_hook_secret"); hook = /^whsec_/.test(String(hs || "")); } catch { /* */ }
+    if (Date.now() - HOOK_AT > 300_000) { try { const { data: hs } = await admin.rpc("v108_hook_secret"); HOOK = /^whsec_/.test(String(hs || "")); HOOK_AT = Date.now(); } catch { /* */ } }
+    const hook = HOOK;
     return json({ ok: true, key: ON, fromOk: ON, from: fr || "", domain: String(fr || "").split("@")[1] || "", domainStatus: ON ? "verified" : "unknown", cron: true, webhook: hook, provider: pr });
   }
 
@@ -566,13 +581,16 @@ const KIND = (id: string) => /^\d{9}$/.test(id) ? "student" : /^1\d{7}$/.test(id
 const TBL: Record<string, string> = { student: "students", faculty: "faculty", staff: "v51_members" };
 const SETK = "auth63";
 
+let SETC: { v: { initDays: number; maxFail: number; lockMin: number; idleMin: number }; at: number } | null = null;
 async function settings() {
+  if (SETC && Date.now() - SETC.at < 300_000) return SETC.v;
   const d = { initDays: 14, maxFail: 5, lockMin: 15, idleMin: 30 };
   try {
     const { data } = await admin.from("v51_settings").select("data").eq("key", SETK).maybeSingle();
     const s = (data?.data || {}) as Record<string, number>;
     for (const k of Object.keys(d) as (keyof typeof d)[]) if (Number(s[k]) > 0) d[k] = Number(s[k]);
   } catch { /* defaults */ }
+  SETC = { v: d, at: Date.now() };
   return d;
 }
 
@@ -618,7 +636,7 @@ function view(a: Acc, status = "active") {
 }
 async function holder(ref: string, role: string) {
   const t = TBL[role]; if (!t) return null;
-  const { data } = await admin.from(t).select("id,data").eq("id", ref).maybeSingle();
+  const { data } = await admin.from(t).select("data").eq("id", ref).maybeSingle();
   if (!data) return null;
   const d = (data.data || {}) as Record<string, unknown>;
   const off = d.deleted || String(d.active) === "false" || String(d.active) === "0";
@@ -744,18 +762,18 @@ async function accLogin(ident: string, password: string) {
     const fails = (a.fails || 0) + 1;
     if (fails >= cfg.maxFail) {
       const until = new Date(Date.now() + cfg.lockMin * 60e3).toISOString();
-      await admin.from("v83_acc").update({ fails: 0, locked_until: until }).eq("user_id", a.user_id);
-      await alog("locked", ref, null, String(fails));
+      await Promise.all([admin.from("v83_acc").update({ fails: 0, locked_until: until }).eq("user_id", a.user_id), alog("locked", ref, null, String(fails))]);
       return { error: "locked", until };
     }
-    await admin.from("v83_acc").update({ fails }).eq("user_id", a.user_id);
-    await alog("login_fail", ref, null);
+    await Promise.all([admin.from("v83_acc").update({ fails }).eq("user_id", a.user_id), alog("login_fail", ref, null)]);
     return { error: "bad", left: cfg.maxFail - fails };
   }
-  await admin.from("v83_acc").update({ fails: 0, locked_until: null, last_login: new Date().toISOString() }).eq("user_id", a.user_id);
-  await alog("login", ref, null);
   let units: unknown = null;
-  if (a.role === "staff") { const { data: m } = await admin.from("v51_members").select("data").eq("id", ref).maybeSingle(); const d = (m?.data || {}) as Record<string, unknown>; units = [d.unitId, ...((d.units as unknown[]) || [])].filter(Boolean); }
+  await Promise.all([
+    admin.from("v83_acc").update({ fails: 0, locked_until: null, last_login: new Date().toISOString() }).eq("user_id", a.user_id),
+    alog("login", ref, null),
+    (async () => { if (a.role === "staff") { const { data: m } = await admin.from("v51_members").select("data").eq("id", ref).maybeSingle(); const d = (m?.data || {}) as Record<string, unknown>; units = [d.unitId, ...((d.units as unknown[]) || [])].filter(Boolean); } })(),
+  ]);
   return { ok: true, session: { access_token: data.session.access_token, refresh_token: data.session.refresh_token }, role: a.role, ref_id: ref, must_change: !!a.must_change, idle: cfg.idleMin, units };
 }
 
@@ -775,9 +793,8 @@ async function pwned(password: string): Promise<number> {
 async function accChange(uid: string, password: string) {
   if (!strong(password)) return { error: "weak" };
   if (await pwned(password) > 0) return { error: "pwned" };
-  const { data: a } = await admin.from("v83_acc").select("ref_id,init_enc").eq("user_id", uid).maybeSingle();
-  const { data: mc } = await admin.from("v83_acc").select("must_change").eq("user_id", uid).maybeSingle();
-  if (mc?.must_change && a?.init_enc && (await dec(a.init_enc)) === password) return { error: "weak" };
+  const { data: a } = await admin.from("v83_acc").select("ref_id,init_enc,must_change").eq("user_id", uid).maybeSingle();
+  if (a?.must_change && a?.init_enc && (await dec(a.init_enc)) === password) return { error: "weak" };
   const up = await admin.auth.admin.updateUserById(uid, { password });
   if (up.error) return { error: "weak", detail: up.error.message };
   if (a) {
@@ -826,8 +843,10 @@ type Brand = { nameAr: string; nameEn: string; base: string; contact: string; lo
 let BRAND: Brand | null = null, BRAND_AT = 0;
 async function brand(): Promise<Brand> {
   if (BRAND && Date.now() - BRAND_AT < 10 * 60e3) return BRAND;
-  const { data: rows } = await admin.from("v51_settings").select("key,data").in("key", ["inst", "mailLogo108"]);
-  const { data: hm } = await admin.from("settings").select("data").eq("key", "home").maybeSingle();
+  const [{ data: rows }, { data: hm }] = await Promise.all([
+    admin.from("v51_settings").select("key,data").in("key", ["inst", "mailLogo108"]),
+    admin.from("settings").select("data").eq("key", "home").maybeSingle(),
+  ]);
   const g = (k: string) => ((rows || []).find((r) => r.key === k)?.data ?? null) as Record<string, unknown> | string | null;
   const inst = (g("inst") || {}) as Record<string, string>;
   const h = (hm?.data || {}) as Record<string, string>;
