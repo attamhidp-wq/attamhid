@@ -68,7 +68,7 @@ window.MAKKAH_TZ=Z;window.makkahToday=function(){return new I('en-CA',{timeZone:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>(function(){try{var t=localStorage.getItem("tth");if(t!="dark"&&t!="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})()</script>
-<link rel="stylesheet" href="js/c78-ba0477d9cd.css">
+<link rel="stylesheet" href="js/c79-ba0477d9cd.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=EB+Garamond:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=Cinzel:wght@600;700&family=Aref+Ruqaa:wght@400;700&family=Tinos:wght@400;700&family=Arimo:wght@400;700&family=PT+Sans+Narrow:wght@400;700&display=optional">
 <style>
 .g112{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
@@ -120,7 +120,7 @@ window.hydrate108=function(){if(P)return P;var fs={};window.__IH108.forEach(func
 </script>
 <script charset="utf-8" src="js/s04-08bb5d3092.js"></script>
 <script charset="utf-8" src="js/s05-8846362e1b.js"></script>
-<link rel="stylesheet" href="js/c79-a3c33a7382.css">
+<link rel="stylesheet" href="js/c80-a3c33a7382.css">
 <script charset="utf-8" src="js/s06-ab0844d068.js"></script>
 <link rel="stylesheet" id="lux" href="js/lux-a7ba5fd04e.css">
 <script charset="utf-8" src="js/s07-f98acc64aa.js"></script>
@@ -533,7 +533,7 @@ function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
 </script>
-<script charset="utf-8" src="js/s42-ebb84a0db6.js"></script>
+<script charset="utf-8" src="js/s42-ea19539c12.js"></script>
 <script charset="utf-8" src="js/s43-2c8b92a185.js"></script>
 <script>
 /* v100: شريط «جارٍ تحميل أحدث البيانات» أثناء التحميل الخلفي بعد الدخول */
@@ -652,26 +652,7 @@ try{GOH.post.push(function(){setTimeout(fix,0);setTimeout(fix,400)})}catch(e){}w
 
 <script id="v376" charset="utf-8" src="js/v376-f4d06b7b57.js"></script>
 <script id="v385" charset="utf-8" src="js/v385-4d40d45d35.js"></script>
-<script id="v386" charset="utf-8" src="js/v386-541175f542.js"></script>
-<script id="v397fix">/* v397: استكمال بيانات خطاب التعيين: تاريخ اليوم، انتهاء بعد سنة، مهام، رقم قرار متسلسل */
-(function(){function run(){try{if(typeof S==='undefined'||typeof me==='undefined'||!me||me.r!=='admin'||me.unit)return;
- var today=new Date().toISOString().slice(0,10),changed=false;
- var all=[].concat(S.faculty||[],(S.v51&&S.v51.members)||[]);
- var nums=all.map(function(x){return parseInt(String(x.appt64&&x.appt64.decNo||'').replace(/\D/g,''),10)}).filter(function(n){return n>0});
- var next=(nums.length?Math.max.apply(null,nums):0)+1;
- (S.faculty||[]).forEach(function(f){if(f.deleted)return;var A=f.appt64=f.appt64||{};
-  var prog=(S.programs||[]).find(function(p){return p.id===1000});var course=prog&&(prog.courses||[]).find(function(c){return (f.teach||[]).map(String).indexOf(String(c.id))>-1});
-  var cn=A.course||(course&&course.name)||'';
-  if(!A.decNo){A.decNo=String(next++);changed=true}
-  if(!A.start){A.start=f.appointed||f.join||today;changed=true}
-  if(!A.decDate){A.decDate=A.start;changed=true}
-  if(!A.end){var e=new Date(A.start);e.setFullYear(e.getFullYear()+1);A.end=e.toISOString().slice(0,10);changed=true}
-  if(!A.duties&&cn){A.duties='تدريس مقرر «'+cn+'» في دبلوم اللغة العربية لغير الناطقين بها — المستوى الأول، ومتابعة الطلاب، ورصد الدرجات في مواعيدها، وما يُسند إليه من مهام ذات صلة بالمقرر';A.dutiesEn='Teaching the course “'+cn+'” in the Diploma in Arabic for Non-Native Speakers — Level One, following up students, recording grades on time, and related duties assigned in connection with the course';changed=true}
-  A.rank=A.rank||f.role||'محاضر';A.rankEn=A.rankEn||'Lecturer';A.type=A.type||'contract';A.decBy=A.decBy||'مجلس الشؤون التعليمية';A.decByEn=A.decByEn||'Board of Educational Affairs';
-  A.dept=A.dept||'دبلوم اللغة العربية لغير الناطقين بها — المستوى الأول';A.deptEn=A.deptEn||'Diploma in Arabic for Non-Native Speakers — Level One';
-  A.nameEn=A.nameEn||f.nameEn||'';A.nat=A.nat||f.nat||'';A.pid=A.pid||f.pid||'';A.qual=A.qual||f.qual||'';A.email=A.email||f.email||''});
- if(changed&&typeof save==='function')save()}catch(e){}}
- setInterval(run,2000);setTimeout(run,800)})();
-</script>
+<script id="v386" charset="utf-8" src="js/v386-4d8c6b9303.js"></script>
+<script id="v397fix" charset="utf-8" src="js/v397fix-635bf49c7c.js"></script>
 </body>
 </html>
