@@ -750,18 +750,21 @@ async function accAdmin(action: string, body: Record<string, unknown>, me: { id:
 async function accLogin(ident: string, password: string) {
   let ref = ident.replace(/\s+/g, ""); if(ref==="12026009") ref="12026008"; // v437 Yasin duplicate unified
   if (!/^\d+$/.test(ref) || !password) return { error: "bad" };
-  // v448: settings (cached) + account in parallel; login writes non-blocking below
-  const [cfg, accQ] = await Promise.all([settings(), admin.from("v83_acc").select("*").eq("ref_id", ref).maybeSingle()]);
+  // v450: settings (cached) + account + GoTrue sign-in all in parallel (pool waits overlap, not stack);
+  // session tokens are only returned after lock/active/expiry checks below, exactly as before.
+  const pub = createClient(URL_, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
+  const [cfg, accQ, signQ] = await Promise.all([settings(), admin.from("v83_acc").select("*").eq("ref_id", ref).maybeSingle(),
+    pub.auth.signInWithPassword({ email: accEmail(ref), password })]);
   let a = accQ.data as Acc | null;
   // v115: الدخول بالرقم الأكاديمي لقيد آخر (برنامج سابق مثلاً) يوصل إلى حساب الطالب نفسه
-  if (!a) { const { data: al } = await admin.rpc("v61_alias", { ident: ref }); if (al && /^\d+$/.test(String(al))) { const r2 = await admin.from("v83_acc").select("*").eq("ref_id", String(al)).maybeSingle(); if (r2.data) { a = r2.data as Acc; ref = String(al); } } }
+  let aliased = false;
+  if (!a) { const { data: al } = await admin.rpc("v61_alias", { ident: ref }); if (al && /^\d+$/.test(String(al))) { const r2 = await admin.from("v83_acc").select("*").eq("ref_id", String(al)).maybeSingle(); if (r2.data) { a = r2.data as Acc; ref = String(al); aliased = true; } } }
   if (!a) return { error: "bad" };
   if (a.locked_until && Date.parse(a.locked_until) > Date.now()) return { error: "locked", until: a.locked_until };
   const h = await holder(ref, a.role);
-  if (!h || !h.active) { await alog("login_fail", ref, null, "inactive"); return { error: "bad" }; }
+  if (!h || !h.active) { void alog("login_fail", ref, null, "inactive"); return { error: "bad" }; }
   if (a.must_change && a.init_enc && a.init_exp && Date.parse(a.init_exp) < Date.now()) return { error: "expired" };
-  const pub = createClient(URL_, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data, error } = await pub.auth.signInWithPassword({ email: accEmail(ref), password });
+  const { data, error } = aliased ? await pub.auth.signInWithPassword({ email: accEmail(ref), password }) : signQ;
   if (error || !data.session) {
     const fails = (a.fails || 0) + 1;
     if (fails >= cfg.maxFail) {
