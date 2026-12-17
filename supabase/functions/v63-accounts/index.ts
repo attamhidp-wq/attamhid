@@ -65,7 +65,7 @@ async function caller(req: Request) {
 
 let tx: ReturnType<typeof nodemailer.createTransport> | null = null;
 function transport() {
-  if (!tx) tx = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: GUSER, pass: GPASS } });
+  if (!tx) tx = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: GUSER, pass: GPASS }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000 });
   return tx;
 }
 
@@ -100,7 +100,7 @@ async function initPw(ref?: string) {
 
 async function viaResend(b: MailIn, html: string, text: string, name: string) {
   const reply = b.reply_to && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.reply_to) ? b.reply_to : (GUSER || undefined);
-  const r = await fetch("https://api.resend.com/emails", {
+  const r = await fetch("https://api.resend.com/emails", { signal: AbortSignal.timeout(15000),
     method: "POST",
     headers: { "Authorization": `Bearer ${RESEND}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -172,7 +172,7 @@ async function deliver(b: MailIn & { cur?: boolean }): Promise<Sent> {
       if (!(GUSER && GPASS)) throw e; console.warn("resend failed → gmail", LAST_RESEND_ERR);
     }
   }
-  await transport().sendMail({
+  const sendGmail = () => transport().sendMail({
     from: { name, address: GUSER },
     to: String(b.to),
     replyTo: b.reply_to && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.reply_to) ? b.reply_to : undefined,
@@ -187,6 +187,7 @@ async function deliver(b: MailIn & { cur?: boolean }): Promise<Sent> {
       cid: a.content_id || undefined,
     })),
   });
+  try { await sendGmail(); } catch (e) { if (!/timeout|timed out|ECONNRESET|ETIMEDOUT|socket/i.test(String((e as Error)?.message || e))) throw e; tx = null; await sendGmail(); }
   return { via: "gmail", id: "" };
 }
 
