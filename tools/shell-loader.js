@@ -5,6 +5,8 @@
    v252: رابط رمز QR (‎/?v=الرقم) يُجاب في هذه الصفحة الخفيفة لأنواع الوثائق المتحقَّق من تطابق نصها مع التطبيق (tools/lightcheck.js). */
 (function () {
   var W = window, D = document, booted = 0, appP = null;
+  /* v420: رابط الدخول المباشر يذهب إلى التطبيق نفسه؛ إقلاع القشرة بـdocument.write كان يترك صفحة الدخول مكسورة على الجوال */
+  if (/^#\/login(\/|$)/.test(location.hash || '')) { location.replace('/app.html' + location.search + location.hash); return; }
   var APP = '/app.html';
   function routeNeedsApp() {
     var h = (location.hash || '').replace(/^#\/?/, '').split(/[/?]/)[0];
