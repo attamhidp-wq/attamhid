@@ -441,7 +441,7 @@ window.exSub=w;try{exSub=w}catch(e){}
 <script>window.__JSQR="js/jsqr-fbca081d05.js"</script>
 <link rel="stylesheet" id="v51css" href="js/v51css-8c955ea967.css">
 <script id="v51" charset="utf-8" src="js/v51-6059004142.js"></script>
-<script id="v51x1" charset="utf-8" src="js/v51x1-6370e042b2.js"></script>
+<script id="v51x1" charset="utf-8" src="js/v51x1-5f11a8a2fa.js"></script>
 <script id="v51x2" charset="utf-8" src="js/v51x2-b0d6dcf28a.js"></script>
 <script id="v51x3" charset="utf-8" src="js/v51x3-4199b165ce.js"></script>
 <script id="v51x4" charset="utf-8" src="js/v51x4-d36255353a.js"></script>
@@ -533,7 +533,7 @@ function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
 </script>
-<script charset="utf-8" src="js/s42-286d6b520b.js"></script>
+<script charset="utf-8" src="js/s42-b00c8a00f9.js"></script>
 <script charset="utf-8" src="js/s43-2c8b92a185.js"></script>
 <script>
 /* v100: شريط «جارٍ تحميل أحدث البيانات» أثناء التحميل الخلفي بعد الدخول */
@@ -648,12 +648,31 @@ try{GOH.post.push(function(){setTimeout(fix,0);setTimeout(fix,400)})}catch(e){}w
 <script id="v361" charset="utf-8" src="js/v361-e1ef5b28de.js"></script>
 <script id="v373" charset="utf-8" src="js/v373-51dbd82c2f.js"></script>
 <script id="v374" charset="utf-8" src="js/v374-14f7799604.js"></script>
-<script id="v375" charset="utf-8" src="js/v375-f379f7065c.js"></script>
+<script id="v375" charset="utf-8" src="js/v375-f0d50d2e44.js"></script>
 
 <script id="v376" charset="utf-8" src="js/v376-f4d06b7b57.js"></script>
 <script id="v385" charset="utf-8" src="js/v385-4d40d45d35.js"></script>
 <script id="v386" charset="utf-8" src="js/v386-7e1c59ebde.js"></script>
 <script id="v397fix" charset="utf-8" src="js/v397fix-ef46f16c9a.js"></script>
 <script id="v411" charset="utf-8" src="js/v411-ce09a59200.js"></script>
+<script id="v414">
+(function(){var W=window;
+function sync(){try{
+ if(typeof S==='undefined'||!S||typeof me==='undefined'||!me||me.r!=='admin')return;
+ var ch=false;
+ // ensure AY2027 in existing calendar so 2027-1 appears in options (with year via termNames)
+ try{var c=S.v51&&S.v51.cal61;if(c&&c.years&&!c.years.some(function(Y){return Y.id==='AY2027'||(Y.terms||[]).some(function(t){return t.id==='2027-1'})})){
+   var mk=W.V51&&W.V51.core&&W.V51.core.V5&&W.V51.core.V5.mkYear61;
+   c.years.push(mk?mk(2027,"2027-08-15","2028-01-06","2028-01-16","2028-06-08",1):{id:"AY2027",start:"2027-08-15",end:"2028-06-08",proposed:1,terms:[{id:"2027-1",n:1,start:"2027-08-15",end:"2028-01-06"},{id:"2027-2",n:2,start:"2028-01-16",end:"2028-06-08"}]});
+   ch=true}}catch(e){}
+ // Bashir 202620272 -> first semester next year 2027-1, request + student sync
+ var isB=function(x){return x&&(String(x.id)==='202620272'||String(x.sid)==='202620272'||/ghlamabw8@gmail\.com/i.test(x.email||''))};
+ (S.requests||[]).forEach(function(r){if(isB(r)||String(r.sid)==='202620272'){if(r.q64_term!=='2027-1'){r.q64_term='2027-1';ch=true}if(r.term&&r.term!=='2027-1'){r.term='2027-1';ch=true}if(r.semester&&r.semester!=='2027-1'){r.semester='2027-1';ch=true}}});
+ (S.students||[]).forEach(function(st){if(isB(st)){if(st.admTerm!=='2027-1'){st.admTerm='2027-1';ch=true}if(st.term&&st.term!=='2027-1'){st.term='2027-1';ch=true}}});
+ if(ch){try{save()}catch(e){} try{go()}catch(e){}}
+}catch(e){}}
+setInterval(sync,1500);setTimeout(sync,800);
+})();
+</script>
 </body>
 </html>
