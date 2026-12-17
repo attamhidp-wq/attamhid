@@ -1,5 +1,5 @@
 {
- "build": "v429",
+ "build": "v430",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,15 +7,15 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 91188
+   "bytes": 91260
   },
   {
    "path": "index.html",
-   "bytes": 172237
+   "bytes": 170563
   },
   {
    "path": "sw.js",
-   "bytes": 6404
+   "bytes": 6429
   },
   {
    "path": "version.json",
@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 34586
+   "bytes": 34611
   },
   {
    "path": "manifest.webmanifest",
@@ -452,6 +452,10 @@
   {
    "path": "js/v429-775c8ddad9.js",
    "bytes": 4730
+  },
+  {
+   "path": "js/v430-695aefb0ae.js",
+   "bytes": 5734
   }
  ]
 }
