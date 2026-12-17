@@ -457,20 +457,58 @@ Deno.serve(async (req) => {
         return /^https:\/\/(www\.)?attamhid\.com(\/|$)/.test(u) ? { url: u.slice(0, 300), ar: cut(bt?.ar, 100), en: cut(bt?.en, 100) } : undefined; })(),
       from: Array.isArray(rawTpl.from) ? [cut(rawTpl.from[0], 120), cut(rawTpl.from[1], 120)] as [string, string] : undefined,
     } : undefined;
-    // v427: رد عام/منحة لا يُصيَّر أبداً بعنوان «نقص مستندات» — تصحيح خادمي قبل الإرسال
+    // v432: احترام القالب المخصص كما هو، ومنع قاطع لقالب «نقص مستندات» عن غير مستحقه.
+    // السبب الجذري سابقاً: العميل كان يرسل قالب المستندات المحفوظ متجاهلاً نص النموذج،
+    // وحارس v427 كان يستثني «تذكير مستندات حقيقي» فيمرّ. الآن: لا استثناء للأستاذ/المقبول نهائياً/المنحة.
     if (tpl) {
-      const scholar = /منحة|المنح/.test(String(b.subject || "") + " " + tpl.ar);
+      const subj = String(b.subject || "");
+      const scholar = /منحة|المنح/.test(subj + " " + tpl.ar);
       const docsTitle = /نقص مستندات|Missing documents|Admission Documents/.test(tpl.titleAr + " " + tpl.titleEn);
-      const isDocs = /تذكير: مستندات|مستندات طلب القبول/.test(String(b.subject || "")) && /مستنداتك لم تصلنا/.test(tpl.ar);
-      if ((scholar || docsTitle) && !(isDocs && !scholar)) {
+      const docsBody = /مستنداتك لم تصلنا|documents have not reached/.test(tpl.ar + " " + tpl.en);
+      const kind = String((b as Record<string, unknown>).tpl_kind || "");
+      const recipKind = String((b as Record<string, unknown>).recipient_kind || "");
+      const isDocs = kind === "docs" || /tpl375_(preview_)?docs$/.test(String(b.type || "")) || (docsTitle && docsBody);
+      if (isDocs) {
+        // هل المستلم أستاذ؟ بالبريد أو بالاسم في التحية أو برقم وظيفي
+        let facultyHit = recipKind === "faculty" || kind === "vacancy" || /^1\d{7}$/.test(String(b.ref_id || ""));
+        let acceptedHit = false;
+        try {
+          const { data: fac } = await admin.from("faculty").select("id,data").limit(300);
+          for (const r of fac || []) { const d = (r.data || {}) as Record<string, unknown>;
+            if (d.deleted) continue;
+            if (String(d.email || "").toLowerCase() === String(b.to).toLowerCase() && String(b.to).toLowerCase() !== "attamhidp@gmail.com") facultyHit = true;
+            if (d.name && tpl.dearAr.includes(String(d.name))) facultyHit = true; }
+        } catch { /* */ }
+        try {
+          const { data: stu } = await admin.from("students").select("id,data").limit(500);
+          for (const r of stu || []) { const d = (r.data || {}) as Record<string, unknown>;
+            const match = (String(d.email || "").toLowerCase() === String(b.to).toLowerCase() && String(b.to).toLowerCase() !== "attamhidp@gmail.com")
+              || (d.name && tpl.dearAr.includes(String(d.name)));
+            if (match && /منتظم|مقبول نهائي|مقبول$/.test(String(d.status || ""))) acceptedHit = true; }
+        } catch { /* */ }
+        if (facultyHit) return json({ error: "docs_blocked_faculty", detail: "ممنوع: قالب نقص مستندات لا يُرسل لأعضاء هيئة التدريس" });
+        if (acceptedHit && !/قيد المراجعة|غير مكتمل/.test(subj)) return json({ error: "docs_blocked_accepted", detail: "ممنوع: قالب نقص مستندات لا يُرسل لطالب مقبول نهائياً" });
+        if (scholar) {
+          // رد منحة وصل بعنوان مستندات: يُصحَّح كاملاً لا يُرسل كما هو
+          tpl.titleAr = "رد على طلب المنحة"; tpl.titleEn = "Reply Regarding Your Scholarship Request";
+          tpl.en = "Peace be upon you. Thank you for your sincere wish to join the Diploma in Arabic for Non-Native Speakers at At Tamhid Institute. You may apply for the Institute scholarships, which range from 20% to 100%, so do not worry; work hard and strive. We promise you a full scholarship based on your effort, seriousness, study, regular attendance and academic excellence throughout your studies, and no fees will be requested from you before the final examination. May Allah grant you success.";
+          tpl.btn = { url: "https://attamhid.com/", ar: "موقع المعهد", en: "Institute website" };
+          tpl.from = ["قسم القبول والتسجيل", "Admission and Registration Department"];
+          if (typeof b.type === "string") b.type = b.type.replace(/docs$/, "reply");
+        }
+      } else if (docsTitle && !docsBody) {
+        // عنوان مستندات فوق نص مخصص آخر: العنوان يتبع النص
         tpl.titleAr = scholar ? "رد على طلب المنحة" : "رد عام";
         tpl.titleEn = scholar ? "Reply Regarding Your Scholarship Request" : "General Reply";
-        if (scholar || /documents have not reached|not yet complete/.test(tpl.en))
+        if (/documents have not reached|not yet complete/.test(tpl.en))
           tpl.en = scholar
-            ? "Peace be upon you. Thank you for your sincere wish to join the Diploma in Arabic for Non-Native Speakers at At Tamhid Institute. You may apply for the Institute scholarships, which range from 20% to 100%, so do not worry; work hard and strive. We promise you a full scholarship based on your effort, seriousness, study, regular attendance and academic excellence throughout your studies, and no fees will be requested from you before the final examination. May Allah grant you success."
+            ? "Peace be upon you. You may apply for the Institute scholarships, which range from 20% to 100%. We promise you a full scholarship based on your effort, seriousness, study, regular attendance and academic excellence, and no fees will be requested before the final examination. May Allah grant you success."
             : "Peace be upon you. This is a reply from At Tamhid Institute to your message, as set out in Arabic above. May Allah grant you success.";
         tpl.btn = { url: "https://attamhid.com/", ar: "موقع المعهد", en: "Institute website" };
       }
+      // اسم فارغ في التحية: لا معاينة ولا إرسال
+      if (/أخي\s*،|dear\s*,|الأستاذ\s*،/.test(tpl.dearAr + " " + tpl.dearEn))
+        return json({ error: "no_recipient_name", detail: "أدخل اسم المستلم أولاً" });
     }
     const payload = { to: b.to, subject: b.subject, html: b.html, text: b.text, tpl, cred_with: b.cred_with, cred_with_text: b.cred_with_text, cred_without: b.cred_without, cred_without_text: b.cred_without_text, from_name: b.from_name, reply_to: b.reply_to, attachments: b.attachments };
     // خطاب القبول/التعيين/إعادة التعيين يحمل دائماً كلمة مرور صالحة:
