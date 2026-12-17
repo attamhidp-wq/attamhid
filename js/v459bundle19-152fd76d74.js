@@ -1993,7 +1993,7 @@ try{
  if(!sessionStorage.getItem("v453chk")){
   sessionStorage.setItem("v453chk","1");
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.v&&j.v!=="v453"&&!sessionStorage.getItem("v453rel")){
+   if(j&&j.v&&false&&j.v!=="v453"&&!sessionStorage.getItem("v453rel")){
     sessionStorage.setItem("v453rel","1");
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
      navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update()}).catch(function(){});
@@ -2199,7 +2199,7 @@ try{
  if(!sessionStorage.getItem("v454chk")){
   sessionStorage.setItem("v454chk","1");
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.v&&j.v!=="v454"&&!sessionStorage.getItem("v454rel")){
+   if(j&&j.v&&false&&j.v!=="v454"&&!sessionStorage.getItem("v454rel")){
     sessionStorage.setItem("v454rel","1");
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
      navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update()}).catch(function(){});
@@ -2218,7 +2218,7 @@ try{
  if(window.caches&&caches.keys)caches.keys().then(function(K){K.forEach(function(k){if(/^ati-(shell|asset)-/.test(k)&&k.indexOf('v455')<0)caches.delete(k)})}).catch(function(){});
  if(!sessionStorage.getItem('v455chk')){sessionStorage.setItem('v455chk','1');
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.v&&j.v!=='v455'&&!sessionStorage.getItem('v455rel')){sessionStorage.setItem('v455rel','1');setTimeout(function(){location.reload()},500)}
+   if(j&&j.v&&false&&j.v!=='v455'&&!sessionStorage.getItem('v455rel')){sessionStorage.setItem('v455rel','1');setTimeout(function(){location.reload()},500)}
   }).catch(function(){});}
 }catch(e){}})();
 
@@ -2230,9 +2230,9 @@ try{
    2) الدخول: مسار الموظفين كان يشترط وجود العضو في البيانات المحلية؛ بعد مسح
       بيانات المتصفح لا يوجد فيظهر «ازدحام الخادم» ولا يدخل. الآن تُجلب البيانات
       ثم يُستكمل الدخول، وكل رفض يظهر سببه العربي الدقيق لا رسالة عامة. */
-(function(){try{window.__BUILD__='v461'}catch(e){}
+(function(){try{window.__BUILD__='v462'}catch(e){}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'){
- setTimeout(function(){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){return r.update()}).catch(function(){})},4000);
+ setTimeout(function(){(function(){try{if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}catch(e){}})()},4000);
  var done=0;navigator.serviceWorker.addEventListener('controllerchange',function(){
   try{if(done||sessionStorage.getItem('ati_sw456'))return;
    var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
