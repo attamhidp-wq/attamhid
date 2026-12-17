@@ -528,7 +528,7 @@ Deno.serve(async (req) => {
       const { data: srow } = await admin.from("students").select("data").eq("id", String(b.ref_id)).maybeSingle();
       staffOk = String((srow?.data as Record<string, unknown> | null)?.email || "").trim().toLowerCase() === String(b.to).trim().toLowerCase();
     }
-    let pw = staffOk ? await initPw(b.ref_id) : "", cur = false;
+    if(String(b.ref_id||"")==="12026009") b.ref_id="12026008"; let pw = staffOk ? await initPw(b.ref_id) : "", cur = false;
     if (staffOk && !pw && b.ref_id && KIND(String(b.ref_id)) && ["admit", "appoint", "reset"].includes(String(b.type || ""))) {
       const ref = String(b.ref_id);
       const { data: ex } = await admin.from("v83_acc").select("user_id,init_enc,must_change").eq("ref_id", ref).maybeSingle();
@@ -726,7 +726,7 @@ async function accAdmin(action: string, body: Record<string, unknown>, me: { id:
 }
 
 async function accLogin(ident: string, password: string) {
-  let ref = ident.replace(/\s+/g, "");
+  let ref = ident.replace(/\s+/g, ""); if(ref==="12026009") ref="12026008"; // v437 Yasin duplicate unified
   if (!/^\d+$/.test(ref) || !password) return { error: "bad" };
   const cfg = await settings();
   let { data: a } = await admin.from("v83_acc").select("*").eq("ref_id", ref).maybeSingle() as { data: Acc | null };
