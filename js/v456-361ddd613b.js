@@ -4,14 +4,14 @@
    2) الدخول: مسار الموظفين كان يشترط وجود العضو في البيانات المحلية؛ بعد مسح
       بيانات المتصفح لا يوجد فيظهر «ازدحام الخادم» ولا يدخل. الآن تُجلب البيانات
       ثم يُستكمل الدخول، وكل رفض يظهر سببه العربي الدقيق لا رسالة عامة. */
-(function(){try{window.__BUILD__='v456'}catch(e){}
+(function(){try{window.__BUILD__='v461'}catch(e){}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'){
- navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){return r.update()}).catch(function(){});
+ setTimeout(function(){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){return r.update()}).catch(function(){})},4000);
  var done=0;navigator.serviceWorker.addEventListener('controllerchange',function(){
   try{if(done||sessionStorage.getItem('ati_sw456'))return;
    var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
    if(/exam|quiz|test/i.test(location.hash))return;
-   done=1;sessionStorage.setItem('ati_sw456','1');location.reload()}catch(e){}});
+   done=1;sessionStorage.setItem('ati_sw456','1')}catch(e){}});
 }}catch(e){}
 var C=window.__c51;if(!C||!C.V5)return;
 function out(h){var o=document.getElementById('out')||document.getElementById('out63a');if(o)o.innerHTML=h}

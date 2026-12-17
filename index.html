@@ -73,7 +73,7 @@
     D.documentElement.classList.add('ati-booting');D.documentElement.classList.add('ati-hide'); /* v359: hide shell immediately so page is not shown twice */
     fetchApp().then(function (t) {
       return preload(t).then(function () {
-        try { if (sessionStorage.getItem('ati_rp')) t = t.replace(/<\/body>(?![\s\S]*<\/body>)/, REPLAY + '<script>try{if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){});var swr=0;navigator.serviceWorker.addEventListener('controllerchange',function(){try{if(swr||sessionStorage.getItem('ati_sw455'))return;swr=1;sessionStorage.setItem('ati_sw455','1');location.reload()}catch(e){}})}}catch(e){}
+        try { if (sessionStorage.getItem('ati_rp')) t = t.replace(/<\/body>(?![\s\S]*<\/body>)/, REPLAY + '<script>try{if('serviceWorker' in navigator&&location.protocol==='https:'){setTimeout(function(){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})},4000);var swr=0;navigator.serviceWorker.addEventListener('controllerchange',function(){try{if(swr||sessionStorage.getItem('ati_sw455'))return;swr=1;sessionStorage.setItem('ati_sw455','1')}catch(e){}})}}catch(e){}
 </script></body>'); } catch (e) { }
         D.open(); D.write(t); D.close();
       });

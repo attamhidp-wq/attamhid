@@ -19625,7 +19625,7 @@ window.__BUILD__='v358';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
-if('serviceWorker' in N&&(location.protocol==='https:'||location.hostname==='localhost')){var reg=function(){setTimeout(function(){N.serviceWorker.register('sw.js').catch(function(e){console.warn('sw',e)})},2500)};if(D.readyState==='complete')reg();else W.addEventListener('load',reg)}
+if('serviceWorker' in N&&(location.protocol==='https:'||location.hostname==='localhost')){var reg=function(){setTimeout(function(){N.serviceWorker.register('sw.js').catch(function(e){console.warn('sw',e)})},4000)};if(D.readyState==='complete')reg();else W.addEventListener('load',reg)}
 var dp=null,KEY='pwa132';
 var standalone=function(){try{return (W.matchMedia&&W.matchMedia('(display-mode: standalone)').matches)||N.standalone===true}catch(e){return false}};
 var ios=/iphone|ipad|ipod/i.test(N.userAgent)||(N.platform==='MacIntel'&&N.maxTouchPoints>1);
