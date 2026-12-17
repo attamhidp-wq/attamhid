@@ -220,6 +220,58 @@ async function retryDue() {
   return { ok: true, due: (data || []).length, sent, failed };
 }
 
+// v386: نظام تقديم شواغر هيئة التدريس — حجز ذري للمقرر بمفتاح فريد، طلبات في v51_settings بلا قراءة عامة
+const VAC386: Record<string,string> = {"1102":"مهارة الكتابة ١","1103":"الاستماع والمحادثة ١","1104":"المفردات والتعبيرات","1202":"الأصوات والنطق","1203":"التراكيب اللغوية"};
+async function vac386(action:string, body:Record<string,unknown>, req:Request){
+  const claims = async()=>{ const {data}=await admin.from("v51_settings").select("key,data").like("key","vac386claim-%"); return data||[]; };
+  if(action==="vac386_list"){ const cl=await claims(); const taken=new Set(cl.map((r:any)=>String(r.key).slice(12)));
+    return {ok:true,courses:Object.entries(VAC386).map(([code,name])=>({code,name,available:!taken.has(code)}))}; }
+  if(action==="vac386_submit"){
+    const a=(body.app||{}) as Record<string,unknown>; const t=(k:string)=>String(a[k]??"").trim().slice(0,300);
+    const reqF=["name","nameEn","nat","pid","country","city","email","phone","whatsapp","qual","university","college","spec","course","time"];
+    const days=Array.isArray(a.days)?a.days.map(String).filter(d=>/^[0-6]$/.test(d)):[];
+    const miss=reqF.filter(k=>!t(k)); if(!days.length)miss.push("days");
+    if(miss.length)return{error:"incomplete",missing:miss};
+    if(t("name").split(/\s+/).length<2)return{error:"incomplete",missing:["name_full"]};
+    if(!EMAIL.test(t("email")))return{error:"incomplete",missing:["email"]};
+    if(t("pid").replace(/[^A-Za-z0-9]/g,"").length<5)return{error:"incomplete",missing:["pid"]};
+    if(t("phone").replace(/\D/g,"").length<7||t("whatsapp").replace(/\D/g,"").length<7)return{error:"incomplete",missing:["phone"]};
+    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t("time")))return{error:"incomplete",missing:["time"]};
+    const course=t("course"); if(!VAC386[course])return{error:"course_invalid"};
+    const id="VAC-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+    const {error:ce}=await admin.from("v51_settings").insert({key:"vac386claim-"+course,data:{app:id,at:new Date().toISOString()}});
+    if(ce)return{error:"course_taken",course:VAC386[course]};
+    const app={id,status:"pending",at:new Date().toISOString(),course,courseName:VAC386[course],days,
+      name:t("name"),nameEn:t("nameEn"),nat:t("nat"),pid:t("pid"),country:t("country"),city:t("city"),
+      email:t("email").toLowerCase(),phone:t("phone"),whatsapp:t("whatsapp"),qual:t("qual"),
+      university:t("university"),college:t("college"),spec:t("spec"),time:t("time")};
+    const {error:ae}=await admin.from("v51_settings").insert({key:"vac386app-"+id,data:app});
+    if(ae){await admin.from("v51_settings").delete().eq("key","vac386claim-"+course);return{error:"db",detail:ae.message};}
+    return{ok:true,id,course:app.courseName};
+  }
+  const me=await caller(req);
+  if(!me||me.role!=="admin")return{error:"forbidden"};
+  if(me.mfa&&me.aal!=="aal2")return{error:"mfa_required"};
+  if(action==="vac386_admin"){ const {data}=await admin.from("v51_settings").select("key,data").like("key","vac386app-%");
+    const apps=(data||[]).map((r:any)=>r.data).sort((x:any,y:any)=>String(y.at).localeCompare(String(x.at)));
+    return{ok:true,apps}; }
+  if(action==="vac386_decide"){
+    const id=String(body.id||""),dec=String(body.decision||"");
+    const {data:row}=await admin.from("v51_settings").select("data").eq("key","vac386app-"+id).maybeSingle();
+    if(!row)return{error:"not_found"};
+    const app=row.data as Record<string,unknown>;
+    if(dec==="reject"){ app.status="rejected"; app.decidedAt=new Date().toISOString(); app.by=me.email;
+      await admin.from("v51_settings").update({data:app}).eq("key","vac386app-"+id);
+      await admin.from("v51_settings").delete().eq("key","vac386claim-"+String(app.course));
+      return{ok:true,status:"rejected"}; }
+    if(dec==="approve"){ app.status="approved"; app.decidedAt=new Date().toISOString(); app.by=me.email; app.facultyId=String(body.facultyId||"");
+      await admin.from("v51_settings").update({data:app}).eq("key","vac386app-"+id);
+      return{ok:true,status:"approved"}; }
+    return{error:"decision_invalid"};
+  }
+  return{error:"fn_unavailable"};
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   let body: Record<string, unknown> = {};
@@ -227,6 +279,7 @@ Deno.serve(async (req) => {
   const action = String(body.action || "");
   await loadCred(["mail_test", "mail_status", "mail_ready", "probe"].includes(action));
 
+  if (action.startsWith("vac386_")) return json(await vac386(action, body, req));
   if (action === "probe") return json({ ok: true, v: "v119-accounts", mail: ON, provider: PROVIDER() });
 
   // فحص ذاتي من الخادم: يرسل رسالة اختبار إلى بريد المعهد نفسه؛ محمي برمز في الخزنة
