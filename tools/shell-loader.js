@@ -5,8 +5,10 @@
    v252: رابط رمز QR (‎/?v=الرقم) يُجاب في هذه الصفحة الخفيفة لأنواع الوثائق المتحقَّق من تطابق نصها مع التطبيق (tools/lightcheck.js). */
 (function () {
   var W = window, D = document, booted = 0, appP = null;
+  try{if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){});var swr=0;navigator.serviceWorker.addEventListener('controllerchange',function(){try{if(swr||sessionStorage.getItem('ati_sw455'))return;swr=1;sessionStorage.setItem('ati_sw455','1');location.reload()}catch(e){}})}}catch(e){}
   /* v420: رابط الدخول المباشر يذهب إلى التطبيق نفسه؛ إقلاع القشرة بـdocument.write كان يترك صفحة الدخول مكسورة على الجوال */
-  if (/^#\/login(\/|$)/.test(location.hash || '')) { location.replace('/app.html' + location.search + location.hash); return; }
+  /* v455: القشرة الثابتة قديمة الشكل؛ كل زائر بشيفرة يذهب فوراً للتطبيق الجديد */
+  location.replace('/app.html' + location.search + location.hash); return;
   var APP = '/app.html';
   function routeNeedsApp() {
     var h = (location.hash || '').replace(/^#\/?/, '').split(/[/?]/)[0];
@@ -23,7 +25,7 @@
     return false;
   }
   function fetchApp() {
-    if (!appP) appP = fetch(APP, { credentials: 'same-origin', cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('app ' + r.status); return r.text(); });
+    if (!appP) appP = fetch(APP, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('app ' + r.status); return r.text(); });
     return appP;
   }
   function preload(t) {
