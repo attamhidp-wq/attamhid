@@ -1,5 +1,5 @@
 {
- "build": "v433",
+ "build": "v434",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,7 +7,7 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 91476
+   "bytes": 91548
   },
   {
    "path": "index.html",
@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 35818
+   "bytes": 35836
   },
   {
    "path": "manifest.webmanifest",
@@ -468,6 +468,10 @@
   {
    "path": "js/v433-32611f7a2a.js",
    "bytes": 5461
+  },
+  {
+   "path": "js/v434-cdf0cadf57.js",
+   "bytes": 2159
   }
  ]
 }
