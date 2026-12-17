@@ -1,5 +1,5 @@
 {
- "build": "v421",
+ "build": "v422",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -35,7 +35,7 @@
   },
   {
    "path": "faculty-apply.html",
-   "bytes": 7933
+   "bytes": 8248
   },
   {
    "path": "js/font170-385072754f.js",
@@ -342,8 +342,8 @@
    "bytes": 7419
   },
   {
-   "path": "js/v386-ef34b11909.js",
-   "bytes": 15198
+   "path": "js/v386-cf04cc43e5.js",
+   "bytes": 16369
   },
   {
    "path": "js/v397fix-ef46f16c9a.js",
