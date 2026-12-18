@@ -100,3 +100,39 @@
     return { ok: true, removed: n };
   };
 })();
+/* v463b: واجهة الإدارة كانت تعزل حساب الطالب المستجد (dup357) لمجرد مطابقة
+   بريده/هويته لسجل متخرج، فيختفي من القوائم ولا تثبت مقرراته.
+   القاعدة: حساب نشط (منتظم/مقبول) لا يُعزل أبداً بسبب متخرج؛ يُعاد من
+   S.dup357 إلى S.students ويُمسح علم العزل عنه، مع حفظ. */
+(function () {
+  function active(s) {
+    var st = String((s && s.status) || '');
+    return /(منتظم|مقبول)/.test(st) && !/(متخرج|خريج|منسحب|مفصول|graduat|withdr|dismiss)/i.test(st)
+      && !(s.deleted === true || s.deleted === 1 || s.deleted === 'true');
+  }
+  function unisolate() {
+    try {
+      if (typeof S === 'undefined' || !S) return 0;
+      var n = 0;
+      (S.students || []).forEach(function (s) {
+        if (s && s.dup357 && active(s)) { delete s.dup357; n++; }
+      });
+      if (Array.isArray(S.dup357)) {
+        for (var i = S.dup357.length - 1; i >= 0; i--) {
+          var s = S.dup357[i];
+          if (s && active(s)) {
+            delete s.dup357;
+            S.dup357.splice(i, 1);
+            if (!S.students.some(function (y) { return String(y.id) === String(s.id); }))
+              S.students.push(s);
+            n++;
+          }
+        }
+      }
+      if (n && typeof save === 'function') save();
+      return n;
+    } catch (x) { return 0; }
+  }
+  if (window.V463) window.V463.unisolate = unisolate;
+  unisolate(); setInterval(unisolate, 2500);
+})();

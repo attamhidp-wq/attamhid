@@ -22,7 +22,7 @@ begin
   if exists (
     select 1 from public.requests r
     where coalesce(r.data->>'status','') in ('قيد المراجعة','بانتظار المستندات','جديد')
-      and coalesce((r.data->>'deleted')::boolean, false) = false
+      and coalesce(r.data->>'deleted','') not in ('true','t','1')
       and (
         (length(n) >= 5 and regexp_replace(coalesce(r.data->>'pid',''), '\D','','g') = n)
         or (e <> '' and lower(trim(coalesce(r.data->>'email',''))) = e)
@@ -36,8 +36,8 @@ begin
   --    مانع حقيقي. المتخرج وحده لا يمنع أبداً.
   if exists (
     select 1 from public.students s
-    where coalesce((s.data->>'deleted')::boolean, false) = false
-      and coalesce((s.data->>'dup357')::boolean, false) = false
+    where coalesce(s.data->>'deleted','') not in ('true','t','1')
+      and coalesce(s.data->>'dup357','') in ('','false','f','0')
       and coalesce(s.data->>'status','') !~ '(متخرج|خريج|منسحب|مفصول|محروم|موقوف|graduat|withdr|dismiss)'
       and (cur_term is null or cur_term = ''
            or coalesce(s.data->>'regTerm64', s.data->>'term', s.data->>'semester','') = cur_term
