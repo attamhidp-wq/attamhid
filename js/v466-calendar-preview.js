@@ -149,8 +149,93 @@
     } catch (e) {}
   }
 
-  function tick() { fixNav(); fixSearch(); injectPreviewButtons(); movePortalBox(); fixUpcoming(); }
+  /* 4) بحث Ctrl+K فعلياً: واجهة البحث تستعمل دالة داخلية مغلقة لا search69 المكشوفة،
+        فنحقن نتيجة التقويم في قائمة النتائج نفسها عند مطابقة الاستعلام. */
+  function fixSearchUI() {
+    try {
+      var gs = document.getElementById('gs69');
+      if (!gs) return;
+      var inp = gs.querySelector('#gs69q') || gs.querySelector('input[type="search"]');
+      var rs = gs.querySelector('.rs') || gs.querySelector('#gs69r');
+      if (!inp || !rs) return;
+      if (!/تقويم|calendar|ক্যালেন্ডার/i.test(inp.value || '')) return;
+      if (rs.querySelector('[data-v466-search-cal]')) return;
+      var empty = rs.querySelector('.em69');
+      if (empty) empty.remove();
+      var grp = document.createElement('div');
+      grp.className = 'gp'; grp.setAttribute('role', 'group');
+      grp.innerHTML = '<b>' + esc(L('الصفحات', 'Pages')) + '</b>';
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'it'; b.setAttribute('role', 'option');
+      b.setAttribute('data-v466-search-cal', '1');
+      b.innerHTML = '<span><span>' + esc(L('التقويم الأكاديمي', 'Academic Calendar', 'একাডেমিক ক্যালেন্ডার')) + '</span><small>1448/1449هـ (2026/2027م)</small></span>';
+      b.onclick = function () {
+        try { if (typeof V51 !== 'undefined' && V51.gsClose69) V51.gsClose69(); } catch (e) {}
+        location.hash = '#/calendar';
+      };
+      grp.appendChild(b);
+      rs.insertBefore(grp, rs.firstChild);
+    } catch (e) {}
+  }
+
+  /* 5) ترويسة بلا تداخل: روابط القائمة لا تزحف فوق أزرار الإجراءات (عربي/بحث/دخول) */
+  function fixHeaderCSS() {
+    try {
+      if (document.getElementById('v466hdr')) return;
+      var st = document.createElement('style');
+      st.id = 'v466hdr';
+      st.textContent =
+        '.h69-ln{overflow:hidden!important;flex-wrap:nowrap!important;min-width:0!important}' +
+        '.h69-ln>a{padding-inline:7px!important;font-size:13.5px!important}' +
+        '.h69-ac{flex:none!important;position:relative;z-index:2}' +
+        '@media(max-width:1180px){.h69-ln>a{padding-inline:6px!important;font-size:13px!important}}';
+      document.head.appendChild(st);
+    } catch (e) {}
+  }
+
+  /* 6) اسم المعتمِد: لا أسماء/ألقاب مخترعة — قيمة قديمة في قاعدة البيانات تُستبدل بجهة مخولة محايدة،
+        وإشعار إعلان التقويم مرة واحدة عند دخول الإدارة المركزية (v465 كان يرجع مبكراً عند تطابق
+        البصمة فلا يصل للإشعار، وشرط !me.unit قد يمنعه). */
+  var noticeTried = false;
+  function sanitizeAndNotify() {
+    try {
+      if (!isAdmin()) return;
+      var cal = S && S.v51 && S.v51.cal61;
+      if (!cal || !Array.isArray(cal.years)) return;
+      var y = cal.years.find(function (x) { return x.id === 'AY2026'; });
+      if (!y || y.state !== 'published') return;
+      var changed = false;
+      ['okBy', 'pubBy'].forEach(function (k) {
+        if (y[k] && /شعيب/.test(String(y[k]))) { y[k] = 'مجلس الشؤون التعليمية'; changed = true; }
+      });
+      if (!cal.v465notified && !cal.v466notified && !noticeTried && typeof notify === 'function') {
+        noticeTried = true;
+        var seen = {}, list = [];
+        (S.students || []).forEach(function (t) { if (!t.deleted && t.email) list.push(t.email); });
+        (S.faculty || []).forEach(function (t) { if (t.email) list.push(t.email); });
+        ((S.v51 && S.v51.members) || []).forEach(function (t) { if (!t.deleted && t.email) list.push(t.email); });
+        var uniq = list.filter(function (e) { return !seen[e] && (seen[e] = 1); }).slice(0, 500);
+        if (uniq.length) {
+          cal.v465notified = new Date().toISOString();
+          cal.v466notified = cal.v465notified;
+          changed = true;
+          uniq.forEach(function (e) {
+            try { notify(e, 'التقويم الأكاديمي / Academic Calendar', [
+              'أُعلن التقويم الأكاديمي للعام الدراسي 1448/1449هـ (2026/2027م). بداية دراسة الفصل الثاني يوم الأحد 17 يناير 2027م، وتسجيل المقررات من 20 ديسمبر 2026 إلى 2 يناير 2027م. التفاصيل: https://attamhid.com/#/calendar',
+              'The Academic Calendar for the Academic Year 1448/1449 AH (2026/2027 AD) has been published. Second-semester classes begin Sunday 17 January 2027; course registration runs 20 December 2026 to 2 January 2027. Details: https://attamhid.com/#/calendar'
+            ]); } catch (x) {}
+          });
+        }
+      }
+      if (changed) {
+        try { if (W.__c51 && __c51.setTouch) __c51.setTouch('cal61'); } catch (e) {}
+        try { if (typeof save === 'function') save(); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  function tick() { fixNav(); fixSearch(); fixSearchUI(); fixHeaderCSS(); injectPreviewButtons(); movePortalBox(); fixUpcoming(); sanitizeAndNotify(); }
   tick();
   setInterval(tick, 1500);
-  try { new MutationObserver(function () { injectPreviewButtons(); movePortalBox(); fixUpcoming(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  try { new MutationObserver(function () { injectPreviewButtons(); movePortalBox(); fixUpcoming(); fixSearchUI(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
