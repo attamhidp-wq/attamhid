@@ -12,7 +12,7 @@
       الإشعار في الصادر لا بنموّ الطول. علم v470 قد وُضع دون إرسال فلا يُعتمد. */
 (function () {
   var W = window;
-  try { W.__BUILD__ = 'v471'; } catch (e) {}
+  try { W.__BUILD__='v474'; } catch (e) {}
   function role() { try { return (typeof me !== 'undefined' && me && me.r) || null; } catch (e) { return null; } }
   var TITLE = /التقويم الأكاديمي للعام الدراسي 1448\/1449|Academic Calendar for the Academic Year 1448\/1449/;
 
@@ -153,12 +153,12 @@
   }
 
   function tick() {
-    try { W.__BUILD__ = 'v471'; } catch (e) {}
+    try { W.__BUILD__='v474'; } catch (e) {}
     studentBox();
     if (role() === 'admin') { sendNotice(); noticeButton(); }
   }
   tick();
-  setInterval(tick, 400);
+  setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
   try {
     var pending = false;
     new MutationObserver(function () {

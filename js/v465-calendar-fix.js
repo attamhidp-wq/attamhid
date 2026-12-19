@@ -176,6 +176,6 @@
   }
   function tick() { fixData(); injectNav(); portalNotice(); searchInject(); }
   tick();
-  setInterval(tick, 2000);
+  setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
   try { new MutationObserver(function () { injectNav(); portalNotice(); searchInject(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();

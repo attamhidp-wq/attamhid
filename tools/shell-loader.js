@@ -5,7 +5,7 @@
    v252: رابط رمز QR (‎/?v=الرقم) يُجاب في هذه الصفحة الخفيفة لأنواع الوثائق المتحقَّق من تطابق نصها مع التطبيق (tools/lightcheck.js). */
 (function () {
   var W = window, D = document, booted = 0, appP = null;
-  try{if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){});var swr=0;navigator.serviceWorker.addEventListener('controllerchange',function(){try{if(swr||sessionStorage.getItem('ati_sw455'))return;swr=1;sessionStorage.setItem('ati_sw455','1');location.reload()}catch(e){}})}}catch(e){}
+try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}}}catch(e){}
   /* v420: رابط الدخول المباشر يذهب إلى التطبيق نفسه؛ إقلاع القشرة بـdocument.write كان يترك صفحة الدخول مكسورة على الجوال */
   /* v455: القشرة الثابتة قديمة الشكل؛ كل زائر بشيفرة يذهب فوراً للتطبيق الجديد */
   location.replace('/app.html' + location.search + location.hash); return;

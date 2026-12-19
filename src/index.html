@@ -19621,11 +19621,11 @@ try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A vali
 </script>
 <script>
 /* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v358';
+window.__BUILD__='v474';
 /* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
 (function(){var W=window,N=navigator,D=document;
 var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
-if('serviceWorker' in N&&(location.protocol==='https:'||location.hostname==='localhost')){var reg=function(){setTimeout(function(){N.serviceWorker.register('sw.js').catch(function(e){console.warn('sw',e)})},4000)};if(D.readyState==='complete')reg();else W.addEventListener('load',reg)}
+if('serviceWorker' in N&&(location.protocol==='https:'||location.hostname==='localhost')){var reg=function(){setTimeout(function(){(navigator.serviceWorker.getRegistrations?navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}):Promise.resolve()).catch(function(e){console.warn('sw',e)})},4000)};if(D.readyState==='complete')reg();else W.addEventListener('load',reg)}
 var dp=null,KEY='pwa132';
 var standalone=function(){try{return (W.matchMedia&&W.matchMedia('(display-mode: standalone)').matches)||N.standalone===true}catch(e){return false}};
 var ios=/iphone|ipad|ipod/i.test(N.userAgent)||(N.platform==='MacIntel'&&N.maxTouchPoints>1);
@@ -19687,8 +19687,8 @@ try{var l=document.querySelector('link[rel~="icon"]')||document.createElement('l
 /* تحديث تلقائي: إن نُشرت نسخة أحدث يُعاد تحميل الصفحة دون انتظار ذاكرة المتصفح */
 var pend=null;
 function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;try{if(/exam|quiz|test/i.test(location.hash))return true}catch(e){}return false}
-function go2(v){try{var q=new URLSearchParams(location.search);if(q.get('p')||q.get('go')||(q.get('v')&&!/^v\d+$/.test(q.get('v'))))return;q.delete('v');q.set('_b',v);location.replace(location.pathname+'?'+q.toString()+location.hash)}catch(e){location.reload()}}
-function bar(v){if(document.getElementById('upd84'))return;var d=document.createElement('div');d.id='upd84';d.setAttribute('dir','rtl');
+function go2(v){try{if(sessionStorage.getItem("ati_go_"+v))return;sessionStorage.setItem("ati_go_"+v,"1")}catch(e){}try{var q=new URLSearchParams(location.search);if(q.get('p')||q.get('go')||(q.get('v')&&!/^v\d+$/.test(q.get('v'))))return;q.delete('v');q.set('_b',v);location.replace(location.pathname+'?'+q.toString()+location.hash)}catch(e){location.reload()}}
+function bar(v){try{if(sessionStorage.getItem("ati_bar_"+v))return;sessionStorage.setItem("ati_bar_"+v,"1")}catch(e){}if(document.getElementById("upd84"))return;var d=document.createElement('div');d.id='upd84';d.setAttribute('dir','rtl');
  d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1A3360;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 15px/1.5 system-ui,sans-serif;display:flex;gap:12px;align-items:center;justify-content:space-between';
  d.innerHTML='<span>يتوفر تحديث جديد للموقع / A new version is available</span>';var b=document.createElement('button');b.textContent='تحديث الآن';b.style.cssText='background:#fff;color:#1A3360;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer';b.onclick=function(){go2(v)};d.appendChild(b);document.body.appendChild(d)}
 function check(first){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===window.__BUILD__)return;
@@ -19722,7 +19722,7 @@ function tick(){try{if(!central()||!S||!S.v51)return;var X=S.v51,ch=0;if(!X.grad
   var iss=String(G.c.at||G.c.date||'').slice(0,10);
   if(!st.gradMail98&&st.email&&iss>=base&&V5.autoMail64){st.gradMail98={q:new Date().toISOString()};try{touch(st)}catch(e){}ch=1;V5.autoMail64(String(st.id),'grad')}});
  if(ch){try{save()}catch(e){}}}catch(e){console.warn('v98',e)}}
-setTimeout(tick,4000);setInterval(tick,30000);
+setTimeout(tick,4000);setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
 (function(){function wrap(f){if(!f||f.__m103)return f;var g=function(el,o){o=Object.assign({},o||{});if(window.__mailQ&&!(o.scale<=1.6))o.scale=1.6;return f.call(this,el,o)};g.__m103=1;return g}
  var cur=wrap(window.html2canvas);try{Object.defineProperty(window,'html2canvas',{configurable:true,enumerable:true,get:function(){return cur},set:function(v){cur=wrap(v)}})}catch(e){}})();
 /* إرسال رسالة التهنئة بالتخرج بضغطة واحدة (مع شهادة التخرج والسجل الأكاديمي وخطاب التوصية) */
@@ -25985,7 +25985,7 @@ function wrap(){var g0=W.go;if(typeof g0!=='function'||g0.__p354)return;var g=fu
   var r=g0.apply(this,arguments);
   if(o&&(Object.keys(o.v).length||o.f||o.y)){try{restore(o)}catch(x){}setTimeout(function(){try{restore(o)}catch(x){}},0)}
   return r};g.__p354=1;W.go=g;try{go=g}catch(x){}}
-wrap();setInterval(wrap,1500);
+wrap();setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;wrap()},6000);
 W.snap354=snap;W.restore354=restore;
 })();
 </script>
@@ -26066,7 +26066,7 @@ function inject(){try{seedPerms();
 try{if(window.V){V.home=V[''];V.reg=V.register;var _p=V.portals;V.portals=function(){if(typeof me!=='undefined'&&me){location.hash=me.r==='student'?'#/student':me.r==='faculty'?'#/fp':'#/admin';return ''}return V.login?V.login():_p()}}}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){setTimeout(inject,600)});
 window.addEventListener('hashchange',function(){setTimeout(inject,600)});
-setInterval(inject,4000);
+setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;inject()},6000);
 })();
 </script>
 <script id="v373">/* v373: لوحة المتابعة اليومية — توحيد المتشتت: طلبات، مستندات ناقصة، تنبيهات، صحة المنفذ والبريد والنسخ، تقرير أسبوعي */

@@ -236,6 +236,6 @@
 
   function tick() { fixNav(); fixSearch(); fixSearchUI(); fixHeaderCSS(); injectPreviewButtons(); /* v467: لا نقل لصندوق التقويم لأعلى البوابة — الزر المباشر يعرضه في مجموعته */ fixUpcoming(); sanitizeAndNotify(); }
   tick();
-  setInterval(tick, 1500);
+  setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
   try { new MutationObserver(function () { injectPreviewButtons(); fixUpcoming(); fixSearchUI(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();

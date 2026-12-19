@@ -73,6 +73,6 @@ function tick(){try{wrap();
  if(!badSince)badSince=Date.now();
  if(Date.now()-badSince>2000)renderDetail(A.cid||lastCid||'1101');
 }catch(e){}}
-setInterval(tick,250);
+setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
 W.__att433render=renderDetail;
 }catch(e){console.error('v433',e)}})();

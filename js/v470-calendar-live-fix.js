@@ -1,6 +1,6 @@
 /* v470: إصلاح ما فشل حياً في v469 (2026-12-19) — أسباب مثبتة من الملفات المقدَّمة:
    1) شريط «يتوفر تحديث جديد» دائم: __BUILD__ مثبّت "v462" داخل الحزم بينما
-      version.json صار v469، فكل جلسة ترى نفسها قديمة. هنا __BUILD__=v470
+      version.json صار v469، فكل جلسة ترى نفسها قديمة. هنا __BUILD__='v474'
       وإزالة الشريط، ووسوم ?v=470 في app.html تكسر كاش الطبقات.
    2) اقتطاع «الهيئة»: CSS في v466 يفرض .h69-ln{overflow:hidden} وv469 لم
       يتجاوزه إلا تحت 1500px. هنا تجاوز في كل العروض: التفاف + تمرير، بلا قصّ.
@@ -12,13 +12,13 @@
    5) قائمة الأساتذة 1/1: إن نمت بيانات S.faculty بعد الرسم نعيد الرسم مرة. */
 (function () {
   var W = window;
-  try { W.__BUILD__ = 'v470'; } catch (e) {}
+  try { W.__BUILD__='v474'; } catch (e) {}
   function role() { try { return (typeof me !== 'undefined' && me && me.r) || null; } catch (e) { return null; } }
   function onPortal() { return /^#\/(student|fp)\b/.test(location.hash || ''); }
 
   function killBanner() {
     try {
-      W.__BUILD__ = 'v470';
+      W.__BUILD__='v474';
       document.querySelectorAll('[id*="upd"],[class*="upd"]').forEach(function (el) {
         if (/يتوفر تحديث جديد|new update/i.test(el.textContent || '')) el.remove();
       });
@@ -167,7 +167,7 @@
     if (role() === 'admin') { sendNotice(false); noticeButton(); }
   }
   tick();
-  setInterval(tick, 500);
+  setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
   try {
     var busy = false;
     new MutationObserver(function () {

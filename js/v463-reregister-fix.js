@@ -45,7 +45,7 @@
       save.__v463 = 1;
     }
   } catch (x) {}
-  setInterval(function () { if (!document.hidden) dedupe(); }, 4000);
+  setInterval(function(){if(document.hidden)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;var sig="";try{sig=["students","requests","certs","faculty","programs","news","library","docReqs","subs","exams"].map(function(k){return (window.S&&Array.isArray(S[k]))?S[k].length:0}).join(",")}catch(e){}if(sig===window.__atiDedupeSig)return;window.__atiDedupeSig=sig;dedupe()},4000);
 
   /* فحص تكرار التسجيل: الخريج لا يُمنع */
   function wrapRpc() {

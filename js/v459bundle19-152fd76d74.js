@@ -1423,7 +1423,7 @@ function tick(){try{wrap();
  if(!badSince)badSince=Date.now();
  if(Date.now()-badSince>2000)renderDetail(A.cid||lastCid||'1101');
 }catch(e){}}
-setInterval(tick,250);
+setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
 W.__att433render=renderDetail;
 }catch(e){console.error('v433',e)}})();
 
@@ -1997,7 +1997,7 @@ try{
     sessionStorage.setItem("v453rel","1");
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
      navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update()}).catch(function(){});
-    setTimeout(function(){location.reload()},600);
+    setTimeout(function(){},600);
    }}).catch(function(){});
  }
 }catch(e){}
@@ -2203,7 +2203,7 @@ try{
     sessionStorage.setItem("v454rel","1");
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
      navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update()}).catch(function(){});
-    setTimeout(function(){location.reload()},600);
+    setTimeout(function(){},600);
    }}).catch(function(){});
  }
 }catch(e){}
@@ -2218,7 +2218,7 @@ try{
  if(window.caches&&caches.keys)caches.keys().then(function(K){K.forEach(function(k){if(/^ati-(shell|asset)-/.test(k)&&k.indexOf('v455')<0)caches.delete(k)})}).catch(function(){});
  if(!sessionStorage.getItem('v455chk')){sessionStorage.setItem('v455chk','1');
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.v&&false&&j.v!=='v455'&&!sessionStorage.getItem('v455rel')){sessionStorage.setItem('v455rel','1');setTimeout(function(){location.reload()},500)}
+   if(j&&j.v&&false&&j.v!=='v455'&&!sessionStorage.getItem('v455rel')){sessionStorage.setItem('v455rel','1');setTimeout(function(){},500)}
   }).catch(function(){});}
 }catch(e){}})();
 
@@ -2230,7 +2230,7 @@ try{
    2) الدخول: مسار الموظفين كان يشترط وجود العضو في البيانات المحلية؛ بعد مسح
       بيانات المتصفح لا يوجد فيظهر «ازدحام الخادم» ولا يدخل. الآن تُجلب البيانات
       ثم يُستكمل الدخول، وكل رفض يظهر سببه العربي الدقيق لا رسالة عامة. */
-(function(){try{window.__BUILD__='v462'}catch(e){}
+(function(){try{window.__BUILD__='v474'}catch(e){}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'){
  setTimeout(function(){(function(){try{if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}catch(e){}})()},4000);
  var done=0;navigator.serviceWorker.addEventListener('controllerchange',function(){

@@ -4,9 +4,9 @@
    2) الدخول: مسار الموظفين كان يشترط وجود العضو في البيانات المحلية؛ بعد مسح
       بيانات المتصفح لا يوجد فيظهر «ازدحام الخادم» ولا يدخل. الآن تُجلب البيانات
       ثم يُستكمل الدخول، وكل رفض يظهر سببه العربي الدقيق لا رسالة عامة. */
-(function(){try{window.__BUILD__='v461'}catch(e){}
+(function(){try{window.__BUILD__='v474'}catch(e){}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'){
- setTimeout(function(){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(r){return r.update()}).catch(function(){})},4000);
+ setTimeout(function(){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){})},4000);
  var done=0;navigator.serviceWorker.addEventListener('controllerchange',function(){
   try{if(done||sessionStorage.getItem('ati_sw456'))return;
    var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;

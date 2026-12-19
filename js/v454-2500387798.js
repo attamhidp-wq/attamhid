@@ -196,7 +196,7 @@ try{
     sessionStorage.setItem("v454rel","1");
     if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
      navigator.serviceWorker.getRegistration().then(function(reg){if(reg)reg.update()}).catch(function(){});
-    setTimeout(function(){location.reload()},600);
+    setTimeout(function(){},600);
    }}).catch(function(){});
  }
 }catch(e){}

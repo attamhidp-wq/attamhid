@@ -10,7 +10,7 @@
       وإعادة رسم، ثم إشعار تلقائي مرة واحدة بمستلمين حقيقيين. */
 (function () {
   var W = window;
-  try { W.__BUILD__ = 'v473'; } catch (e) {}
+  try { W.__BUILD__='v474'; } catch (e) {}
   function role() { try { return (typeof me !== 'undefined' && me && me.r) || null; } catch (e) { return null; } }
   function arr(k) { try { return (S && S[k]) || []; } catch (e) { return []; } }
   function cal() { try { return S && S.v51 && S.v51.cal61; } catch (e) { return null; } }
@@ -276,14 +276,14 @@
   W.__v472fetchData = fetchData;
 
   function tick() {
-    try { W.__BUILD__ = 'v473'; } catch (e) {}
+    try { W.__BUILD__='v474'; } catch (e) {}
     if (role() !== 'admin') return;
     fetchData();
     if (!dataEmpty()) sendNotice();
     noticeButton();
   }
   tick();
-  setInterval(tick, 500);
+  setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
   try {
     var pending = false;
     new MutationObserver(function () {
