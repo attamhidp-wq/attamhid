@@ -1,5 +1,5 @@
 {
- "build": "v454",
+ "build": "v465",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,15 +7,15 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 94514
+   "bytes": 48147
   },
   {
    "path": "index.html",
-   "bytes": 124011
+   "bytes": 48147
   },
   {
    "path": "sw.js",
-   "bytes": 7013
+   "bytes": 503
   },
   {
    "path": "version.json",
@@ -524,6 +524,14 @@
   {
    "path": "js/v454-2500387798.js",
    "bytes": 11765
+  },
+  {
+   "path": "js/v465-calendar-fix.js",
+   "bytes": 12586
+  },
+  {
+   "path": "sitemap.xml",
+   "bytes": 2458
   }
  ]
 }
