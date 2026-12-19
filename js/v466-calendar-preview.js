@@ -234,8 +234,8 @@
     } catch (e) {}
   }
 
-  function tick() { fixNav(); fixSearch(); fixSearchUI(); fixHeaderCSS(); injectPreviewButtons(); movePortalBox(); fixUpcoming(); sanitizeAndNotify(); }
+  function tick() { fixNav(); fixSearch(); fixSearchUI(); fixHeaderCSS(); injectPreviewButtons(); /* v467: لا نقل لصندوق التقويم لأعلى البوابة — الزر المباشر يعرضه في مجموعته */ fixUpcoming(); sanitizeAndNotify(); }
   tick();
   setInterval(tick, 1500);
-  try { new MutationObserver(function () { injectPreviewButtons(); movePortalBox(); fixUpcoming(); fixSearchUI(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  try { new MutationObserver(function () { injectPreviewButtons(); fixUpcoming(); fixSearchUI(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
