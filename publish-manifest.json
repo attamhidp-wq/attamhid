@@ -1,5 +1,5 @@
 {
- "build": "v469",
+ "build": "v470",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,11 +7,11 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 48445
+   "bytes": 48555
   },
   {
    "path": "index.html",
-   "bytes": 48445
+   "bytes": 48555
   },
   {
    "path": "sw.js",
@@ -548,6 +548,10 @@
   {
    "path": "js/v469-calendar-dedupe.js",
    "bytes": 7316
+  },
+  {
+   "path": "js/v470-calendar-live-fix.js",
+   "bytes": 9111
   }
  ]
 }
