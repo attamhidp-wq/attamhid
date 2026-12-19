@@ -1,5 +1,5 @@
 {
- "build": "v470",
+ "build": "v471",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,11 +7,11 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 48555
+   "bytes": 48633
   },
   {
    "path": "index.html",
-   "bytes": 48555
+   "bytes": 48633
   },
   {
    "path": "sw.js",
@@ -19,7 +19,7 @@
   },
   {
    "path": "version.json",
-   "bytes": 12
+   "bytes": 13
   },
   {
    "path": "js/manifest.json",
@@ -552,6 +552,10 @@
   {
    "path": "js/v470-calendar-live-fix.js",
    "bytes": 9111
+  },
+  {
+   "path": "js/v471-student-notice.js",
+   "bytes": 8515
   }
  ]
 }
