@@ -67,7 +67,7 @@ window.MAKKAH_TZ=Z;window.makkahToday=function(){return new I('en-CA',{timeZone:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js?v=v482"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js?v=v482"></script>
 <script>(function(){try{var t=localStorage.getItem("tth");if(t!="dark"&&t!="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})()</script>
-<link rel="stylesheet" href="js/c73-ba0477d9cd.css">
+<link rel="stylesheet" href="js/c72-ba0477d9cd.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=EB+Garamond:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=Cinzel:wght@600;700&family=Aref+Ruqaa:wght@400;700&family=Tinos:wght@400;700&family=Arimo:wght@400;700&family=PT+Sans+Narrow:wght@400;700&display=optional">
 <style>
 .g112{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
@@ -119,7 +119,7 @@ window.hydrate108=function(){if(P)return P;var fs={};window.__IH108.forEach(func
 </script>
 <script charset="utf-8" src="js/s04-f25a285d24.js"></script>
 <script charset="utf-8" src="js/s05-8846362e1b.js"></script>
-<link rel="stylesheet" href="js/c74-a3c33a7382.css">
+<link rel="stylesheet" href="js/c73-a3c33a7382.css">
 <script charset="utf-8" src="js/s06-ab0844d068.js"></script>
 <link rel="stylesheet" id="lux" href="js/lux-a7ba5fd04e.css">
 <script charset="utf-8" src="js/s07-f98acc64aa.js"></script>
@@ -532,8 +532,8 @@ function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
 </script>
-<script charset="utf-8" src="js/s42-82d1bffff9.js"></script>
-<script charset="utf-8" src="js/s43-d17786a54d.js"></script>
+<script>window.__BUILD__='v489';</script>
+<script charset="utf-8" src="js/s42-d17786a54d.js"></script>
 <script>
 /* v100: شريط «جارٍ تحميل أحدث البيانات» أثناء التحميل الخلفي بعد الدخول */
 (function(){function bar(){try{var V5=window.V51,on=V5&&V5.sync100,b=document.getElementById('sync100');if(on&&!b){b=document.createElement('div');b.id='sync100';b.setAttribute('role','status');b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99998;background:#1A3360;color:#fff;text-align:center;padding:6px 10px;font:600 14px/1.5 system-ui,sans-serif';b.textContent='⟳ جارٍ تحميل أحدث البيانات من الخادم… · Loading the latest data…';document.body.appendChild(b)}else if(!on&&b)b.remove()}catch(e){}}
@@ -660,20 +660,5 @@ var same=rk===r,y=window.scrollY;rk=r;var out=orig.apply(this,arguments);dedupe(
 if(same&&Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);return out}}wrap();
 try{new MutationObserver(dedupe).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 window.__p355dedupe=dedupe})();
-</script><script>/*p356 old-UI update: explicit cleanup SW, version check, one guarded reload, defer unsaved work*/
-(function(){if(window.__p356)return;window.__p356=1;var dirty=false,pend=null;
-addEventListener('input',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);
-addEventListener('change',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);
-addEventListener('submit',function(){dirty=false},true);
-function busy(){var a=document.activeElement;return dirty||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||/exam|quiz|test/.test(location.hash)}
-function go(v){try{if(sessionStorage.getItem('ati_p356_'+v))return;sessionStorage.setItem('ati_p356_'+v,'1')}catch(e){}
-var q=new URLSearchParams(location.search);q.set('_b',v);location.replace(location.pathname+'?'+q.toString()+location.hash)}
-function check(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-if(!j||!j.v||j.v===window.__BUILD__)return;pend=j.v;if(!busy())go(pend)}).catch(function(){})}catch(e){}}
-try{if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})}}catch(e){}
-check();setInterval(function(){if(pend&&!busy())go(pend);else check()},60000);
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(pend&&!busy())go(pend);else check()}});
-function foot(){try{var f=document.getElementById('ft')||document.querySelector('footer');if(f&&!document.getElementById('ati-version')){var s=document.createElement('div');s.id='ati-version';s.textContent='الإصدار '+window.__BUILD__;s.style.cssText='text-align:center;padding:8px;font-size:12px;opacity:.75';f.appendChild(s)}}catch(e){}}
-try{new MutationObserver(foot).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}foot();window.__p356check=check})();
-</script></body>
+</script><script id=p357>(function(){if(window.__p357)return;window.__p357=1;var B=window.__BUILD__||"",dirty=false,pend=null,checking=false;function busy(){var a=document.activeElement;return dirty||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||/quiz|exam|test/.test(location.hash)}function bar(v){if(document.getElementById("ati-upd"))return;var d=document.createElement("div");d.id="ati-upd";d.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#123;color:#fff;padding:10px;border-radius:10px;text-align:center";d.textContent="يتوفر إصدار جديد "+v+" احفظ عملك ثم حدث ";var b=document.createElement("button");b.textContent="تحديث الآن";b.onclick=function(){dirty=false;go(v)};d.appendChild(b);document.body.appendChild(d)}async function clean(){try{var ps=[];if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){var rs=await navigator.serviceWorker.getRegistrations();rs.forEach(function(r){ps.push(r.unregister())})}if(window.caches){var ks=await caches.keys();ks.forEach(function(k){ps.push(caches.delete(k))})}await Promise.race([Promise.all(ps),new Promise(function(r){setTimeout(r,900)})])}catch(e){}}async function go(v){try{if(sessionStorage.getItem("ati_p357_"+v))return;sessionStorage.setItem("ati_p357_"+v,"1")}catch(e){}await clean();var u=new URL(location.href);u.searchParams.set("_b",v);location.replace(u.pathname+u.search+u.hash)}async function check(){if(checking)return;checking=true;try{var c=new AbortController();setTimeout(function(){c.abort()},2500);var r=await fetch("version.json?r="+Math.random().toString(36).slice(2)+Date.now(),{cache:"no-store",signal:c.signal});if(!r.ok)return;var j=await r.json();var v=j&&j.v;if(v&&B&&v!==B){if(busy()){pend=v;bar(v)}else go(v)}}catch(e){}finally{checking=false}}document.addEventListener("input",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);document.addEventListener("submit",function(){dirty=false;if(pend)setTimeout(function(){if(!busy())go(pend)},800)},true);if(navigator.serviceWorker){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){})}function foot(){if(document.getElementById("ati-version"))return;var f=document.getElementById("ft")||document.querySelector("footer");if(!f)return;var s=document.createElement("div");s.id="ati-version";s.textContent="الإصدار "+B;f.appendChild(s)}new MutationObserver(foot).observe(document.documentElement,{childList:true,subtree:true});foot();check();setInterval(check,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("online",check);})();</script></body>
 </html>

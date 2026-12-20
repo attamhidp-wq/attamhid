@@ -83,7 +83,7 @@ out = re.sub(r'<link[^>]*rel="stylesheet"[^>]*>|<link[^>]*href="https://fonts[^>
 if 'rel="preconnect" href="https://fonts.gstatic.com"' not in out:
     out = out.replace('<head>', '<head>\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', 1)
 TOOLS=os.path.join(R,'tools')
-assert "serviceWorker.register" in src, "p356 SW register missing"
+assert "serviceWorker.register" in src, "p357 SW register missing"
 # v231: التطبيق الكامل في app.html؛ وindex.html صفحة رئيسية خفيفة مُصيَّرة مسبقاً (tools/prerender.js على GitHub Actions)
 open(os.path.join(R, 'app.html'), 'w', encoding='utf-8', newline='').write(out)
 _ix = os.path.join(R, 'index.html')

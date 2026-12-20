@@ -19619,84 +19619,7 @@ function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
 </script>
-<script>
-/* v84 — الشعار الرسمي الجديد في كل مكان + تحديث تلقائي لنسخة الموقع */
-window.__BUILD__='v488';
-/* v132 — تطبيق قابل للتثبيت (PWA): عامل خدمة للسرعة والعمل دون اتصال، ودعوة لطيفة للتثبيت */
-(function(){var W=window,N=navigator,D=document;
-var T=function(a,b,c){var l=D.documentElement.lang;return l==='en'?b:l==='bn'?c:a};
-if('serviceWorker' in N&&(location.protocol==='https:'||location.hostname==='localhost')){var reg=function(){setTimeout(function(){(navigator.serviceWorker.getRegistrations?navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}):Promise.resolve()).catch(function(e){console.warn('sw',e)})},4000)};if(D.readyState==='complete')reg();else W.addEventListener('load',reg)}
-var dp=null,KEY='pwa132';
-var standalone=function(){try{return (W.matchMedia&&W.matchMedia('(display-mode: standalone)').matches)||N.standalone===true}catch(e){return false}};
-var ios=/iphone|ipad|ipod/i.test(N.userAgent)||(N.platform==='MacIntel'&&N.maxTouchPoints>1);
-var safari=ios&&!/crios|fxios|edgios/i.test(N.userAgent);
-var later=function(){try{var t=+localStorage.getItem(KEY)||0;return Date.now()<t}catch(e){return false}};
-var snooze=function(d){try{localStorage.setItem(KEY,String(Date.now()+d*864e5))}catch(e){}};
-function hide(){var b=D.getElementById('pwa132');if(b)b.remove()}
-function show(){if(standalone()||later()||D.getElementById('pwa132')||!D.body)return;if(!dp&&!safari)return;if(/^#\/admin/.test(location.hash||''))return;
- var b=D.createElement('div');b.id='pwa132';b.setAttribute('role','dialog');b.setAttribute('aria-label',T('تثبيت التطبيق','Install the app','অ্যাপ ইনস্টল করুন'));
- b.innerHTML='<img src="img/app-192-v132.png" alt="" width="44" height="44"><div class="t"><b>'+T('ثبّت تطبيق معهد التمهيد','Install the At Tamhid Institute app','আত তামহীদ ইনস্টিটিউট অ্যাপ ইনস্টল করুন')+'</b><small>'+(dp?T('يفتح بسرعة من شاشتك الرئيسية ويعمل بملء الشاشة.','Opens quickly from your home screen, full screen.','হোম স্ক্রিন থেকে দ্রুত খোলে, পূর্ণ পর্দায় চলে।'):T('في Safari: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».','In Safari: tap Share, then “Add to Home Screen”.','Safari-তে: শেয়ার বোতাম চাপুন, তারপর “Add to Home Screen”।'))+'</small></div>'+
-  (dp?'<button type="button" class="btn" data-a="i">'+T('تثبيت','Install','ইনস্টল')+'</button>':'')+'<button type="button" class="btn s" data-a="x">'+T('لاحقاً','Later','পরে')+'</button>';
- b.addEventListener('click',function(e){var a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='x'){snooze(14);hide();return}
-  if(dp){var p=dp;dp=null;p.prompt();(p.userChoice||Promise.resolve({})).then(function(c){if(c&&c.outcome==='accepted')snooze(3650);else snooze(14);hide()})}});
- D.body.appendChild(b)}
-W.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;setTimeout(show,4000)});
-W.addEventListener('appinstalled',function(){snooze(3650);hide()});
-if(safari)setTimeout(show,8000);
-W.pwaInstall132=function(){if(dp){var p=dp;dp=null;p.prompt();return true}return false};
-/* v136: زر ثابت «تطبيق المعهد» في تذييل الموقع — يثبّت مباشرة إن أمكن، وإلا يعرض طريقة التثبيت */
-W.pwaHelp136=function(){if(dp){var p=dp;dp=null;p.prompt();(p.userChoice||Promise.resolve({})).then(function(c){if(c&&c.outcome==='accepted')snooze(3650)});return}
- var m=D.getElementById('pwa136');if(m){m.remove();return}m=D.createElement('div');m.id='pwa136';m.setAttribute('role','dialog');
- var inst=standalone(),and=/android/i.test(N.userAgent);
- m.innerHTML='<div class="c"><img src="img/app-192-v132.png" alt="" width="56" height="56"><h3>'+T('تطبيق معهد التمهيد','At Tamhid Institute app','আত তামহীদ ইনস্টিটিউট অ্যাপ')+'</h3>'+
-  (inst?'<p>'+T('أنت تستخدم التطبيق الآن، وهو مثبّت على جهازك ويتحدّث تلقائياً.','You are using the app now; it is installed on your device and updates automatically.','আপনি এখন অ্যাপটি ব্যবহার করছেন; এটি ইনস্টল করা আছে এবং স্বয়ংক্রিয়ভাবে আপডেট হয়।')+'</p>':
-  ios?'<ol><li>'+T('افتح الموقع في متصفح Safari.','Open the site in Safari.','Safari-তে সাইটটি খুলুন।')+'</li><li>'+T('اضغط زر المشاركة (المربع والسهم للأعلى).','Tap the Share button (square with an up arrow).','শেয়ার বোতাম চাপুন।')+'</li><li>'+T('اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».','Choose “Add to Home Screen”, then “Add”.','“Add to Home Screen” বেছে নিন, তারপর “Add”।')+'</li></ol>':
-  '<ol><li>'+T('افتح الموقع في متصفح Chrome.','Open the site in Chrome.','Chrome-এ সাইটটি খুলুন।')+'</li><li>'+T('اضغط قائمة المتصفح ⋮ في الأعلى.','Tap the browser menu ⋮ at the top.','উপরের ⋮ মেনু চাপুন।')+'</li><li>'+T('اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','Choose “Install app” or “Add to Home screen”.','“Install app” বা “Add to Home screen” বেছে নিন।')+'</li></ol><p class="mu">'+T('إن لم يظهر خيار التثبيت فالتطبيق مثبّت على جهازك مسبقاً؛ افتحه من أيقونة «معهد التمهيد».','If the install option does not appear, the app is already installed on your device; open it from the “معهد التمهيد” icon.','ইনস্টল অপশন না দেখালে অ্যাপটি আগেই ইনস্টল করা আছে।')+'</p>')+
-  '<button type="button" class="btn">'+T('حسناً','OK','ঠিক আছে')+'</button></div>';
- m.addEventListener('click',function(e){if(e.target===m||e.target.closest('button'))m.remove()});D.body.appendChild(m)};
-setInterval(function(){try{var ft=D.getElementById('ft');if(!ft||ft.querySelector('.app136'))return;var a0=ft.querySelector('a');if(!a0)return;var a=D.createElement('a');a.href='javascript:void 0';a.className='app136';a.setAttribute('role','button');a.textContent='📱 '+T('تطبيق المعهد','Institute app','ইনস্টিটিউট অ্যাপ');a.addEventListener('click',function(e){e.preventDefault();W.pwaHelp136()});a0.parentNode.insertBefore(a,a0);a0.parentNode.insertBefore(D.createTextNode(' '),a0)}catch(e){}},1500);
-var st=D.createElement('style');st.textContent='#pwa132{position:fixed;z-index:9000;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:520px;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--sf,#fff);color:var(--tx,#14284B);border:1px solid var(--bd,#d9dee7);border-radius:14px;box-shadow:0 10px 30px rgba(10,20,40,.18);animation:pw132 .35s ease-out}#pwa132 img{border-radius:10px;flex:none}#pwa132 .t{flex:1;min-width:0;display:grid;gap:2px}#pwa132 .t small{opacity:.8;line-height:1.5}#pwa132 .btn{flex:none}@keyframes pw132{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){#pwa132{animation:none}}@media print{#pwa132{display:none}}#pwa136{position:fixed;inset:0;z-index:9100;background:rgba(10,20,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}#pwa136 .c{background:var(--sf,#fff);color:var(--tx,#14284B);border-radius:16px;max-width:420px;width:100%;padding:20px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.25)}#pwa136 img{border-radius:12px}#pwa136 h3{margin:8px 0}#pwa136 ol{text-align:start;line-height:1.9;padding-inline-start:22px}#pwa136 .mu{opacity:.8;font-size:.92em}';(D.head||D.documentElement).appendChild(st);
-})();
-/* v94 — الخادم صار يحفظ الهيكل الإداري (الجهات والمناصب والأختام وأعضاء الإدارة…)؛
-   المتصفحات التي سجّلت سابقاً أن هذه الجداول «غير موجودة» تعيد الفحص مرة واحدة فتُرفع بياناتها وتُسحب بيانات الخادم */
-(function(){try{var X=typeof S!=='undefined'&&S&&S.v51;if(X&&X.sync&&!X.sync.m94){X.sync.missing={};X.sync.m94=1;try{save()}catch(e){}
- setTimeout(function(){try{if(V5.v51Pull)V5.v51Pull().then(function(){try{V5.v51Push&&V5.v51Push()}catch(e){}try{go()}catch(e){}})}catch(e){}},2500)}}catch(e){}})();
-(function(){
-var OLD={"LOGO": "data:image/webp;base64,UklGRkY1AQBXRUJQVlA4TDo1AQAvFUNNAA34liTJkiTJtpJZWETl4v7/H6xqFh4R2VZV/RTR/wnA/zPzn4HbP4Gq+kfgTj4+M3jYc+LnVvaTgj5jZp5FPqeQPmDlGR75lKIXmtKXzNqSlWmPyH1F+MqW7tl4d8Z4+dPprGh3n1i+PJd0w8wiVne9PefZdHZGvIMR0b5ypUsXZu7LwrrT4sEUPLvHM2NlRuLd7uVLOpiVqqsiujvtoWREuVf3WssjsEvyWt4SYGaxEr5HxDPJUnjs7BWB603mSwIyKjO3XrG4P4m1EpndHWd8UWpV9ZKg9LWyy93nWajNfS1PxIpcbYYPSpnVDe3db/tj3RXLnoTcPZavbkXPzHwCk", "LOGO2": "data:image/webp;base64,UklGRjIpAABXRUJQVlA4TCUpAAAvFUNNEBcjEEjyl15ggPmff4Js29C2S7wKDY4QhrD1QQqENpIkSZHR/FHXs7t1ByAiJoB/MDmXY/pytCg1V2XWKwkWTeWsThdBFVAje418PaBRUC0qqqCKgpJBQE3sQd8HyyFToNRnD+zsakOSkJGkZIaEXXq5qkmC30bFukGTuH6rJXtvftAK8BMHh/dr/q5Ea9sUp5m4uyssCSGe4ESRGi6BGt65/6sg27SZ/WYmnT2nRPRfFmxbUSuds+vFCh3sOGQQuKD5s65te9pIkqeZZneHmam7h5maixyD6CM5UKDzP4r4k6vGXXVNX9o/Ef2HBABI3AZpGi+021wSOTSmL4+2batWs", "HDR": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAGPBjQDASIAAhEBAxEB/8QAHgABAAAHAQEBAAAAAAAAAAAAAAECAwQHCAkFBgr/xABxEAABAwIDBAQGCgkOCgYIAQ0BAAIDBAUGBxEIEiExE0FRkwkUFSKR4RYZMlRWYXGBktEXGCNGUlN1lNMzNDY3OEJEVXODl", "SEAL58": "data:image/webp;base64,UklGRmzVAQBXRUJQVlA4TF/VAQAvg8OIEFX5f/9/+zancfxvVEJKb9DaHc91Hu/35/ie17i381Ol/AP8PfnTVz6Oz/E5vud5fs/zusY/vYuVmHoAL3ZUyhidFhpU6wqpWYt2imr28FE5zd3lOmIcILBbuFLvQDXWHh7ZTfN1NgNbM5GpITJybxDFJkEMcVUS0ptEliO6VsgqkzsZktMnXZNove7dt/UiahsZQs6u7YPB0xtz4tbJ4mZsGqv39U+V7HHvLMKCx7PCVw9jk92dsUs1myK5snbpnWWqQ0grWbS0dh1ssl5fBCvu7VV1z0qX+IEqNc4Xx/bmWLRR9mZoEEdiW9lBCusqktX5gXVvku3CxtwEexMvDioqG", "SEAL59": "data:image/webp;base64,UklGRrq+AQBXRUJQVlA4TK2+AQAvg8OIEFX5f/9/2ze1ceifUcnS9sZa6DDX93i/P8f5vYbezk+V9h/w35M/fcVxfI7PcX6/3/P8XtfFT+96lOAyjgkmKvVgfZE1ltAVR2SRVWQV78FRkSa7vShRhtgO7ta+Ijq4GpSDETTNSXbH3mKicbEjLHrjWmF8I49DVG+IVsoKEaWx4qwyTmxhJxenG5yoLL07W9ZyAQs79ncLnB5Db/DXbNnU0x3wht63/FQJht4hxxt7mJW5emDw3szgUk3TSFR0k95ZuDpkaSXkjSsoMeMsy2UbhfTu6s33hxFqXUWYnCbA5lirUZTNuLZ8JIDSQUqWKhLq/ODSm2S7dkLsxLBZYhIV1"};
-var NEWV=function(k){try{return {SEAL58:window.__SEAL58,SEAL59:window.__SEAL59,LOGO:LOGO,LOGO2:LOGO2}[k]||null}catch(e){return null}};
-var up={};
-function mig(){try{if(typeof S==='undefined'||!S||!S.v51)return;var im=S.v51.imgs||{},ch=0;
- Object.keys(im).forEach(function(h){var v=im[h];if(typeof v!=='string')return;for(var k in OLD){if(v.slice(0,OLD[k].length)===OLD[k]){var n=NEWV(k);if(n){im[h]=n;ch=1;up[h]=n}}}});
- if(ch){try{save()}catch(e){}}
- var c=false;try{c=typeof me!=='undefined'&&me&&me.r==='admin'&&!me.unit&&typeof sb!=='undefined'&&sb}catch(e){}
- if(c){Object.keys(up).forEach(function(h){var v=up[h];delete up[h];try{sb.from('v51_images').upsert({id:h,data:v}).then(function(r){if(r&&r.error)up[h]=v},function(){up[h]=v})}catch(e){up[h]=v}})}
-}catch(e){}}
-setTimeout(mig,1500);setInterval(mig,8000);
-/* v85: حذف جذري — إزالة السجلات المحذوفة نهائياً من الخادم (v81_retired) من النسخة المحفوظة في المتصفح */
-function purge85(){try{if(typeof sb==='undefined'||!sb||typeof S==='undefined'||!S)return;sb.rpc('v84_retired').then(function(r){var L=r&&r.data;if(!L||!L.length)return;
- var M={students:'students',requests:'requests',certs:'certs',submissions:'subs',faculty:'faculty',doc_requests:'docReqs',exams:'exams'},dead={},stu={},ch=0;
- L.forEach(function(x){(dead[x.tbl]=dead[x.tbl]||{})[String(x.id)]=1;if(x.tbl==='students')stu[String(x.id)]=1});
- Object.keys(M).forEach(function(t){var k=M[t];if(!Array.isArray(S[k]))return;var n=S[k].length;S[k]=S[k].filter(function(o){if(!o)return false;var id=String(o.id!=null?o.id:o.rec);if(dead[t]&&dead[t][id])return false;
-  if(t!=='students'&&t!=='faculty'&&(stu[String(o.sid||'')]||stu[String(o.uid||'')]))return false;return true});if(S[k].length!==n)ch=1});
- if(ch){try{save()}catch(e){}try{go()}catch(e){}}},function(){})}catch(e){}}
-setTimeout(purge85,3000);setInterval(purge85,60000);
-
-/* أيقونة الموقع */
-try{var l=document.querySelector('link[rel~="icon"]')||document.createElement('link');l.rel='icon';l.type='image/png';l.href=IMG108('favicon-512aae70.png');document.head.appendChild(l);
- var a=document.createElement('link');a.rel='apple-touch-icon';a.href=l.href;document.head.appendChild(a)}catch(e){}
-/* تحديث تلقائي: إن نُشرت نسخة أحدث يُعاد تحميل الصفحة دون انتظار ذاكرة المتصفح */
-var pend=null;
-function busy(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;try{if(/exam|quiz|test/i.test(location.hash))return true}catch(e){}return false}
-function go2(v){try{if(sessionStorage.getItem("ati_go_"+v))return;sessionStorage.setItem("ati_go_"+v,"1")}catch(e){}try{var q=new URLSearchParams(location.search);if(q.get('p')||q.get('go')||(q.get('v')&&!/^v\d+$/.test(q.get('v'))))return;q.delete('v');q.set('_b',v);location.replace(location.pathname+'?'+q.toString()+location.hash)}catch(e){location.reload()}}
-function bar(v){try{if(sessionStorage.getItem("ati_bar_"+v))return;sessionStorage.setItem("ati_bar_"+v,"1")}catch(e){}if(document.getElementById("upd84"))return;var d=document.createElement('div');d.id='upd84';d.setAttribute('dir','rtl');
- d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1A3360;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 15px/1.5 system-ui,sans-serif;display:flex;gap:12px;align-items:center;justify-content:space-between';
- d.innerHTML='<span>يتوفر تحديث جديد للموقع / A new version is available</span>';var b=document.createElement('button');b.textContent='تحديث الآن';b.style.cssText='background:#fff;color:#1A3360;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer';b.onclick=function(){go2(v)};d.appendChild(b);document.body.appendChild(d)}
-function check(first){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===window.__BUILD__)return;
- pend=j.v;var q=new URLSearchParams(location.search);if(q.get('_b')===j.v){pend=null;return}if(first&&!busy()){go2(j.v);return}bar(j.v)},function(){})}catch(e){}}
-setTimeout(function(){check(true)},2500);setInterval(function(){check(false)},180000);
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(pend&&!busy())go2(pend);else check(false)}});
-})();
-</script>
+<script>window.__BUILD__='v489';</script>
 <script>
 /* v98 — بعد صدور شهادة التخرج: تتحدث شهادة التعريف، وتصدر «خطاب توصية» في الخدمات الذاتية للطلاب والطالبات، وتُرسل رسالة التهنئة بالتخرج مع شهادة التخرج والسجل الأكاديمي وخطاب التوصية */
 (function(){var V5=window.V51;if(!V5)return;var L=function(a,b){try{return V5.L?V5.L(a,b):a}catch(e){return a}};
@@ -26182,20 +26105,5 @@ var same=rk===r,y=window.scrollY;rk=r;var out=orig.apply(this,arguments);dedupe(
 if(same&&Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);return out}}wrap();
 try{new MutationObserver(dedupe).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 window.__p355dedupe=dedupe})();
-</script><script>/*p356 old-UI update: explicit cleanup SW, version check, one guarded reload, defer unsaved work*/
-(function(){if(window.__p356)return;window.__p356=1;var dirty=false,pend=null;
-addEventListener('input',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);
-addEventListener('change',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);
-addEventListener('submit',function(){dirty=false},true);
-function busy(){var a=document.activeElement;return dirty||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||/exam|quiz|test/.test(location.hash)}
-function go(v){try{if(sessionStorage.getItem('ati_p356_'+v))return;sessionStorage.setItem('ati_p356_'+v,'1')}catch(e){}
-var q=new URLSearchParams(location.search);q.set('_b',v);location.replace(location.pathname+'?'+q.toString()+location.hash)}
-function check(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-if(!j||!j.v||j.v===window.__BUILD__)return;pend=j.v;if(!busy())go(pend)}).catch(function(){})}catch(e){}}
-try{if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})}}catch(e){}
-check();setInterval(function(){if(pend&&!busy())go(pend);else check()},60000);
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(pend&&!busy())go(pend);else check()}});
-function foot(){try{var f=document.getElementById('ft')||document.querySelector('footer');if(f&&!document.getElementById('ati-version')){var s=document.createElement('div');s.id='ati-version';s.textContent='الإصدار '+window.__BUILD__;s.style.cssText='text-align:center;padding:8px;font-size:12px;opacity:.75';f.appendChild(s)}}catch(e){}}
-try{new MutationObserver(foot).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}foot();window.__p356check=check})();
-</script></body>
+</script><script id=p357>(function(){if(window.__p357)return;window.__p357=1;var B=window.__BUILD__||"",dirty=false,pend=null,checking=false;function busy(){var a=document.activeElement;return dirty||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||/quiz|exam|test/.test(location.hash)}function bar(v){if(document.getElementById("ati-upd"))return;var d=document.createElement("div");d.id="ati-upd";d.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#123;color:#fff;padding:10px;border-radius:10px;text-align:center";d.textContent="يتوفر إصدار جديد "+v+" احفظ عملك ثم حدث ";var b=document.createElement("button");b.textContent="تحديث الآن";b.onclick=function(){dirty=false;go(v)};d.appendChild(b);document.body.appendChild(d)}async function clean(){try{var ps=[];if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){var rs=await navigator.serviceWorker.getRegistrations();rs.forEach(function(r){ps.push(r.unregister())})}if(window.caches){var ks=await caches.keys();ks.forEach(function(k){ps.push(caches.delete(k))})}await Promise.race([Promise.all(ps),new Promise(function(r){setTimeout(r,900)})])}catch(e){}}async function go(v){try{if(sessionStorage.getItem("ati_p357_"+v))return;sessionStorage.setItem("ati_p357_"+v,"1")}catch(e){}await clean();var u=new URL(location.href);u.searchParams.set("_b",v);location.replace(u.pathname+u.search+u.hash)}async function check(){if(checking)return;checking=true;try{var c=new AbortController();setTimeout(function(){c.abort()},2500);var r=await fetch("version.json?r="+Math.random().toString(36).slice(2)+Date.now(),{cache:"no-store",signal:c.signal});if(!r.ok)return;var j=await r.json();var v=j&&j.v;if(v&&B&&v!==B){if(busy()){pend=v;bar(v)}else go(v)}}catch(e){}finally{checking=false}}document.addEventListener("input",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);document.addEventListener("submit",function(){dirty=false;if(pend)setTimeout(function(){if(!busy())go(pend)},800)},true);if(navigator.serviceWorker){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){return r.update()}).catch(function(){})}function foot(){if(document.getElementById("ati-version"))return;var f=document.getElementById("ft")||document.querySelector("footer");if(!f)return;var s=document.createElement("div");s.id="ati-version";s.textContent="الإصدار "+B;f.appendChild(s)}new MutationObserver(foot).observe(document.documentElement,{childList:true,subtree:true});foot();check();setInterval(check,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("online",check);})();</script></body>
 </html>
