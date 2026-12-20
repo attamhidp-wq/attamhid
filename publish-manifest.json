@@ -1,5 +1,5 @@
 {
- "build": "v486",
+ "build": "v487",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,15 +7,15 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 86884
+   "bytes": 88431
   },
   {
    "path": "index.html",
-   "bytes": 86884
+   "bytes": 88431
   },
   {
    "path": "sw.js",
-   "bytes": 380
+   "bytes": 715
   },
   {
    "path": "version.json",
@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 34931
+   "bytes": 34728
   },
   {
    "path": "manifest.webmanifest",
@@ -198,7 +198,7 @@
    "bytes": 14033
   },
   {
-   "path": "js/s42-986c5d4061.js",
+   "path": "js/s42-f6cd090a09.js",
    "bytes": 14882
   },
   {

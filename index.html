@@ -532,7 +532,7 @@ function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
 </script>
-<script charset="utf-8" src="js/s42-986c5d4061.js"></script>
+<script charset="utf-8" src="js/s42-f6cd090a09.js"></script>
 <script charset="utf-8" src="js/s43-d17786a54d.js"></script>
 <script>
 /* v100: شريط «جارٍ تحميل أحدث البيانات» أثناء التحميل الخلفي بعد الدخول */
@@ -660,5 +660,19 @@ var same=rk===r,y=window.scrollY;rk=r;var out=orig.apply(this,arguments);dedupe(
 if(same&&Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);return out}}wrap();
 try{new MutationObserver(dedupe).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 window.__p355dedupe=dedupe})();
+</script><script>/*p356 old-UI update: explicit cleanup SW, version check, one guarded reload, defer unsaved work*/
+(function(){if(window.__p356)return;window.__p356=1;var dirty=false,pend=null;
+addEventListener('input',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);
+addEventListener('change',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);
+addEventListener('submit',function(){dirty=false},true);
+function busy(){var a=document.activeElement;return dirty||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||/exam|quiz|test/.test(location.hash)}
+function go(v){try{if(sessionStorage.getItem('ati_p356_'+v))return;sessionStorage.setItem('ati_p356_'+v,'1')}catch(e){}
+var q=new URLSearchParams(location.search);q.set('_b',v);location.replace(location.pathname+'?'+q.toString()+location.hash)}
+function check(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(!j||!j.v||j.v===window.__BUILD__)return;pend=j.v;if(!busy())go(pend)}).catch(function(){})}catch(e){}}
+try{if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})}}catch(e){}
+check();setInterval(function(){if(pend&&!busy())go(pend);else check()},60000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(pend&&!busy())go(pend);else check()}});
+window.__p356check=check})();
 </script></body>
 </html>

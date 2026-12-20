@@ -83,8 +83,7 @@ out = re.sub(r'<link[^>]*rel="stylesheet"[^>]*>|<link[^>]*href="https://fonts[^>
 if 'rel="preconnect" href="https://fonts.gstatic.com"' not in out:
     out = out.replace('<head>', '<head>\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', 1)
 TOOLS=os.path.join(R,'tools')
-assert "serviceWorker.register" not in src, "SW registration is banned (v474)"
-assert "serviceWorker.register" not in open(os.path.join(TOOLS,"shell-loader.js"),encoding="utf-8").read(), "SW registration is banned in shell (v474)"
+assert "serviceWorker.register" in src, "p356 SW register missing"
 # v231: التطبيق الكامل في app.html؛ وindex.html صفحة رئيسية خفيفة مُصيَّرة مسبقاً (tools/prerender.js على GitHub Actions)
 open(os.path.join(R, 'app.html'), 'w', encoding='utf-8', newline='').write(out)
 _ix = os.path.join(R, 'index.html')
@@ -92,7 +91,9 @@ if not (os.path.exists(_ix) and 'data-ati-shell=' in open(_ix, encoding='utf-8')
     open(_ix, 'w', encoding='utf-8', newline='').write(out)  # قبل أول توليد للصفحة الخفيفة: نسخة كاملة تعمل كما كانت
 # تنظيف (v291): تبقى ملفات آخر 12 بناءً مختلفاً، حتى لا تنكسر صفحة محفوظة مؤقتاً لدى زائر بعد عدة تحديثات متتالية
 mp = os.path.join(R, 'js/manifest.json')
-out=out.replace('</body>',''.join('<script src="'+x+'?v=485"></script>' for x in EXTRA485)+'</body>')
+bv=(re.search(r"__BUILD__='(v\d+)'",src) or [None,'v0'])[1]
+bv=(re.search(r"__BUILD__='(v\d+)'",src) or [None,'v0'])[1]
+out=out.replace('</body>',''.join('<script src="'+x+'?v='+bv+'"></script>' for x in EXTRA485)+'</body>')
 hist = []
 if os.path.exists(mp):
     try:
