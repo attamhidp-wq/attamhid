@@ -134,5 +134,5 @@
 
   function tick() { headerCSS(); placeBox(); notifyOnce(); if (onPortal() && !appHasContent()) forceRender(); }
   tick();
-  setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
+
 })();

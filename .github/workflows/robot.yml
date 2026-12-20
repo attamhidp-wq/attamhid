@@ -30,6 +30,10 @@ jobs:
             tools
             js
             app.html
+            index.html
+            404.html
+            version.json
+            src/index.html
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

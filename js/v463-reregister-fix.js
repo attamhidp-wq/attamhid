@@ -45,7 +45,6 @@
       save.__v463 = 1;
     }
   } catch (x) {}
-  setInterval(function(){if(document.hidden)return;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;var sig="";try{sig=["students","requests","certs","faculty","programs","news","library","docReqs","subs","exams"].map(function(k){return (window.S&&Array.isArray(S[k]))?S[k].length:0}).join(",")}catch(e){}if(sig===window.__atiDedupeSig)return;window.__atiDedupeSig=sig;dedupe()},4000);
 
   /* فحص تكرار التسجيل: الخريج لا يُمنع */
   function wrapRpc() {
@@ -72,7 +71,6 @@
     }
     } catch (x) {}
   }
-  wrapRpc(); setInterval(wrapRpc, 3000);
 
   /* إلغاء تسجيل مقرر من الإدارة المركزية فقط، دون مساس بالدرجات/الشهادات */
   W.V463.unreg = function (sid, courseId) {
@@ -134,5 +132,5 @@
     } catch (x) { return 0; }
   }
   if (window.V463) window.V463.unisolate = unisolate;
-  unisolate(); setInterval(unisolate, 2500);
+
 })();

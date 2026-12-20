@@ -1,5 +1,5 @@
 {
- "build": "v481",
+ "build": "v485",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,23 +7,23 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 48708
+   "bytes": 86828
   },
   {
    "path": "index.html",
-   "bytes": 48708
+   "bytes": 86828
   },
   {
    "path": "sw.js",
-   "bytes": 503
+   "bytes": 380
   },
   {
    "path": "version.json",
-   "bytes": 12
+   "bytes": 13
   },
   {
    "path": "js/manifest.json",
-   "bytes": 36468
+   "bytes": 35787
   },
   {
    "path": "manifest.webmanifest",
@@ -32,10 +32,6 @@
   {
    "path": "i18n-bn.js",
    "bytes": 1194530
-  },
-  {
-   "path": "faculty-apply.html",
-   "bytes": 8248
   },
   {
    "path": "js/font170-385072754f.js",
@@ -50,8 +46,8 @@
    "bytes": 2844
   },
   {
-   "path": "js/s04-08bb5d3092.js",
-   "bytes": 358001
+   "path": "js/s04-f25a285d24.js",
+   "bytes": 356250
   },
   {
    "path": "js/s05-8846362e1b.js",
@@ -154,32 +150,32 @@
    "bytes": 137588
   },
   {
-   "path": "js/v51-6059004142.js",
-   "bytes": 454178
+   "path": "js/v51-e7c5429182.js",
+   "bytes": 453696
   },
   {
-   "path": "js/v51x1-5f11a8a2fa.js",
-   "bytes": 201874
+   "path": "js/v51x1-372aeea469.js",
+   "bytes": 201674
   },
   {
-   "path": "js/v51x2-67e843ae7f.js",
-   "bytes": 239010
+   "path": "js/v51x2-43de2c33bf.js",
+   "bytes": 237872
   },
   {
-   "path": "js/v51x3-4199b165ce.js",
-   "bytes": 212198
+   "path": "js/v51x3-822dec1edb.js",
+   "bytes": 212192
   },
   {
-   "path": "js/v51x4-d36255353a.js",
-   "bytes": 238932
+   "path": "js/v51x4-9a45ea270f.js",
+   "bytes": 238802
   },
   {
-   "path": "js/v51x5-0278e48039.js",
-   "bytes": 233281
+   "path": "js/v51x5-b67ce5c1db.js",
+   "bytes": 233232
   },
   {
-   "path": "js/v51x6-36e88aed13.js",
-   "bytes": 206153
+   "path": "js/v51x6-11e280a21d.js",
+   "bytes": 205960
   },
   {
    "path": "js/v51x7-a210aa0d36.js",
@@ -202,28 +198,28 @@
    "bytes": 14033
   },
   {
-   "path": "js/s42-164ceb77cf.js",
-   "bytes": 14553
+   "path": "js/s42-a47a75b5f6.js",
+   "bytes": 14882
   },
   {
-   "path": "js/s43-2c8b92a185.js",
-   "bytes": 8563
+   "path": "js/s43-d17786a54d.js",
+   "bytes": 8691
   },
   {
    "path": "js/p138-e22a4e9dd7.js",
    "bytes": 83256
   },
   {
-   "path": "js/p140-872e904bf8.js",
-   "bytes": 21369
+   "path": "js/p140-102d1d3279.js",
+   "bytes": 21275
   },
   {
-   "path": "js/p225-4e0f8d6d71.js",
-   "bytes": 327311
+   "path": "js/p225-ca464b449b.js",
+   "bytes": 326499
   },
   {
-   "path": "js/p235-c74854039c.js",
-   "bytes": 70468
+   "path": "js/p235-5f0844efdb.js",
+   "bytes": 69960
   },
   {
    "path": "js/p236-77cc934dd3.js",
@@ -234,24 +230,24 @@
    "bytes": 10962
   },
   {
-   "path": "js/p263-3e68fcf95b.js",
-   "bytes": 64773
+   "path": "js/p263-71cde0efda.js",
+   "bytes": 62015
   },
   {
    "path": "js/p270-9683e301ff.js",
    "bytes": 14238
   },
   {
-   "path": "js/p274-253be045a8.js",
-   "bytes": 8195
+   "path": "js/p274-62c4e54b62.js",
+   "bytes": 8156
   },
   {
    "path": "js/p279-f3c00fb934.js",
    "bytes": 90001
   },
   {
-   "path": "js/p287-51b07c42a3.js",
-   "bytes": 12793
+   "path": "js/p287-f6281a8966.js",
+   "bytes": 12833
   },
   {
    "path": "js/p289-57b8d221c6.js",
@@ -266,8 +262,8 @@
    "bytes": 21735
   },
   {
-   "path": "js/p323-c7ba313ee9.js",
-   "bytes": 57048
+   "path": "js/p323-2cd26acc82.js",
+   "bytes": 56899
   },
   {
    "path": "js/p334-0a8d6abc87.js",
@@ -306,63 +302,31 @@
    "bytes": 5026
   },
   {
-   "path": "js/p304-dba30ffefc.js",
-   "bytes": 30756
+   "path": "js/p304-33a5197dbf.js",
+   "bytes": 31100
   },
   {
-   "path": "js/p345-5170e16279.js",
-   "bytes": 13187
+   "path": "js/p345-04644adddb.js",
+   "bytes": 13155
   },
   {
-   "path": "js/p354-a4ca4ec281.js",
-   "bytes": 4508
+   "path": "js/p354-3c6da9f257.js",
+   "bytes": 4635
   },
   {
-   "path": "js/v361-e1ef5b28de.js",
-   "bytes": 10263
+   "path": "js/v361-9702df9f59.js",
+   "bytes": 9883
   },
   {
-   "path": "js/v373-51dbd82c2f.js",
-   "bytes": 13816
+   "path": "js/v373-894c4aaae3.js",
+   "bytes": 12029
   },
   {
-   "path": "js/v374-14f7799604.js",
-   "bytes": 15222
-  },
-  {
-   "path": "js/v375-f0d50d2e44.js",
-   "bytes": 32571
-  },
-  {
-   "path": "js/v376-f4d06b7b57.js",
-   "bytes": 5391
-  },
-  {
-   "path": "js/v385-4d40d45d35.js",
-   "bytes": 7419
-  },
-  {
-   "path": "js/v386-cf04cc43e5.js",
-   "bytes": 16369
-  },
-  {
-   "path": "js/v397fix-ef46f16c9a.js",
-   "bytes": 4106
-  },
-  {
-   "path": "js/v411-ce09a59200.js",
-   "bytes": 7719
-  },
-  {
-   "path": "js/v415-d561fafcbc.js",
-   "bytes": 8551
-  },
-  {
-   "path": "js/c81-ba0477d9cd.css",
+   "path": "js/c73-ba0477d9cd.css",
    "bytes": 44637
   },
   {
-   "path": "js/c82-a3c33a7382.css",
+   "path": "js/c74-a3c33a7382.css",
    "bytes": 7508
   },
   {
@@ -420,146 +384,6 @@
   {
    "path": "js/css253-3e61acfe44.css",
    "bytes": 7932
-  },
-  {
-   "path": "js/v421-9334857350.js",
-   "bytes": 1023
-  },
-  {
-   "path": "js/v423-ba6af92920.js",
-   "bytes": 3206
-  },
-  {
-   "path": "js/v424-c00e7de3b7.js",
-   "bytes": 5250
-  },
-  {
-   "path": "js/v425-fbf081adb6.js",
-   "bytes": 2219
-  },
-  {
-   "path": "js/v426-7ff258dffe.js",
-   "bytes": 4132
-  },
-  {
-   "path": "js/v427-ba07c49dbd.js",
-   "bytes": 5032
-  },
-  {
-   "path": "js/v428-9bd2570bf0.js",
-   "bytes": 6127
-  },
-  {
-   "path": "js/v429-775c8ddad9.js",
-   "bytes": 4730
-  },
-  {
-   "path": "js/v430-695aefb0ae.js",
-   "bytes": 5734
-  },
-  {
-   "path": "js/v431-fd7393d730.js",
-   "bytes": 6588
-  },
-  {
-   "path": "js/v432-96960a1846.js",
-   "bytes": 11811
-  },
-  {
-   "path": "js/v433-32611f7a2a.js",
-   "bytes": 5461
-  },
-  {
-   "path": "js/v434-cdf0cadf57.js",
-   "bytes": 2159
-  },
-  {
-   "path": "js/v435-057b6792b1.js",
-   "bytes": 2140
-  },
-  {
-   "path": "js/v439-c7f054a720.js",
-   "bytes": 3575
-  },
-  {
-   "path": "js/v440-a14f4ec480.js",
-   "bytes": 2683
-  },
-  {
-   "path": "js/v441-ceb765acc1.js",
-   "bytes": 3023
-  },
-  {
-   "path": "js/v443-80d0c0513c.js",
-   "bytes": 842
-  },
-  {
-   "path": "js/v445-43cc44741a.js",
-   "bytes": 3015
-  },
-  {
-   "path": "js/v448-c67dcf8558.js",
-   "bytes": 2537
-  },
-  {
-   "path": "js/v449-f6e336f3cf.js",
-   "bytes": 2188
-  },
-  {
-   "path": "js/v450-a09d7c8170.js",
-   "bytes": 8238
-  },
-  {
-   "path": "js/v451-025e8d11f9.js",
-   "bytes": 8234
-  },
-  {
-   "path": "js/v452-56052a6371.js",
-   "bytes": 2228
-  },
-  {
-   "path": "js/v453-42c6a7ba37.js",
-   "bytes": 2064
-  },
-  {
-   "path": "js/v454-2500387798.js",
-   "bytes": 11765
-  },
-  {
-   "path": "js/v465-calendar-fix.js",
-   "bytes": 13091
-  },
-  {
-   "path": "sitemap.xml",
-   "bytes": 2458
-  },
-  {
-   "path": "js/v466-calendar-preview.js",
-   "bytes": 13702
-  },
-  {
-   "path": "js/v467-portal-calendar.js",
-   "bytes": 8601
-  },
-  {
-   "path": "js/v468-portal-return.js",
-   "bytes": 7283
-  },
-  {
-   "path": "js/v469-calendar-dedupe.js",
-   "bytes": 7316
-  },
-  {
-   "path": "js/v470-calendar-live-fix.js",
-   "bytes": 9111
-  },
-  {
-   "path": "js/v471-student-notice.js",
-   "bytes": 8515
-  },
-  {
-   "path": "js/v472-notice-data.js",
-   "bytes": 9572
   }
  ]
 }

@@ -158,7 +158,7 @@
     if (role() === 'admin') { sendNotice(); noticeButton(); }
   }
   tick();
-  setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
+
   try {
     var pending = false;
     new MutationObserver(function () {

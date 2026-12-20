@@ -152,7 +152,7 @@
     } catch (e) {}
   }
   tick();
-  setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(a&&a.isContentEditable))return;tick()},2000);
+
   try {
     var busy = false;
     new MutationObserver(function () {
