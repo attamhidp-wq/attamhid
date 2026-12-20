@@ -1,5 +1,5 @@
 {
- "build": "v498",
+ "build": "v499",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 31202
+   "bytes": 31177
   },
   {
    "path": "manifest.webmanifest",
@@ -34,7 +34,7 @@
    "bytes": 1194530
   },
   {
-   "path": "js/s01-85356f221e.js",
+   "path": "js/s01-8667145bde.js",
    "bytes": 3762
   },
   {
