@@ -11,4 +11,5 @@ if(!j||!j.v||j.v===window.__BUILD__)return;pend=j.v;if(!busy())go(pend)}).catch(
 try{if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})}}catch(e){}
 check();setInterval(function(){if(pend&&!busy())go(pend);else check()},60000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){if(pend&&!busy())go(pend);else check()}});
-window.__p356check=check})();
+function foot(){try{var f=document.getElementById('ft')||document.querySelector('footer');if(f&&!document.getElementById('ati-version')){var s=document.createElement('div');s.id='ati-version';s.textContent='الإصدار '+window.__BUILD__;s.style.cssText='text-align:center;padding:8px;font-size:12px;opacity:.75';f.appendChild(s)}}catch(e){}}
+try{new MutationObserver(foot).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}foot();window.__p356check=check})();
