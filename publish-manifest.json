@@ -1,5 +1,5 @@
 {
- "build": "v489",
+ "build": "v502",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
