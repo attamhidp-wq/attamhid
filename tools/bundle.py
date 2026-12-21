@@ -28,3 +28,12 @@ def _bundle_css(out):
         return first+''.join('<style id="%s"></style>'%i for i in ids[1:])
     return pat.sub(rep,out)
 out=_bundle_css(_bundle_js(out))
+
+def _move_scripts(out):
+    scripts=[]
+    def rep(m):
+        if 'id=p358' in m.group(0): return m.group(0)
+        scripts.append(m.group(0));return ''
+    out=re.sub(r'<script[^>]*>[\s\S]*?</script>',rep,out)
+    return out.replace('</body>',''.join(scripts)+'</body>',1)
+out=_move_scripts(out)
