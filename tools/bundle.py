@@ -1,0 +1,30 @@
+import hashlib as _hl
+def _bundle_js(out):
+    pat=re.compile(r'(?:<script[^>]*src="js/[^"]+\.js"[^>]*></script>\s*){3,}')
+    def rep(m):
+        tags=re.findall(r'<script([^>]*)src="(js/[^"]+\.js)"([^>]*)></script>',m.group(0))
+        parts=[];ids=[]
+        for a,src,b in tags:
+            parts.append(open(os.path.join(R,src),encoding='utf-8').read())
+            mm=re.search(r'id="([^"]+)"',a+b)
+            if mm: ids.append(mm.group(1))
+        body='\n;\n'.join(parts);h=_hl.sha256(body.encode()).hexdigest()[:10]
+        name='js/bundle-%s.js'%h;open(os.path.join(R,name),'w',encoding='utf-8',newline='').write(body)
+        first='<script id="%s" charset="utf-8" src="%s"></script>'%(ids[0],name) if ids else '<script charset="utf-8" src="%s"></script>'%name
+        return first+''.join('<script id="%s"></script>'%i for i in ids[1:])
+    return pat.sub(rep,out)
+def _bundle_css(out):
+    pat=re.compile(r'(?:<link[^>]*rel="stylesheet"[^>]*href="js/[^"]+\.css"[^>]*>\s*){2,}')
+    def rep(m):
+        tags=re.findall(r'<link([^>]*)href="(js/[^"]+\.css)"([^>]*)>',m.group(0))
+        parts=[];ids=[]
+        for a,src,b in tags:
+            parts.append(open(os.path.join(R,src),encoding='utf-8').read())
+            mm=re.search(r'id="([^"]+)"',a+b)
+            if mm: ids.append(mm.group(1))
+        body='\n'.join(parts);h=_hl.sha256(body.encode()).hexdigest()[:10]
+        name='js/bundle-%s.css'%h;open(os.path.join(R,name),'w',encoding='utf-8',newline='').write(body)
+        first='<link rel="stylesheet" id="%s" href="%s">'%(ids[0],name) if ids else '<link rel="stylesheet" href="%s">'%name
+        return first+''.join('<style id="%s"></style>'%i for i in ids[1:])
+    return pat.sub(rep,out)
+out=_bundle_css(_bundle_js(out))

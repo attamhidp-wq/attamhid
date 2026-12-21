@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><link rel="preconnect" href="https://ttuelhswxyjbjdnjtnln.supabase.co" crossorigin><script id=p358>window.__BUILD__='v502';(function(){var st=document.createElement("style");st.id="ati-gate-css";st.textContent="body>*:not(#ati-gate){visibility:hidden!important}#ati-gate{position:fixed;inset:0;z-index:2147483647;background:#f7f5ef;color:#123;display:flex;align-items:center;justify-content:center;font:600 18px system-ui;visibility:visible!important}";document.head.appendChild(st);function ov(){if(window.__atiGateDone)return;if(!document.body||document.getElementById("ati-gate"))return;var d=document.createElement("div");d.id="ati-gate";d.textContent="جارٍ التحميل…";document.body.appendChild(d)}window.__atiGateObs=new MutationObserver(ov).observe(document.documentElement,{childList:true,subtree:true});ov();window.__atiReveal=function(){if(window.__atiGateObs)window.__atiGateObs.disconnect();var d=document.getElementById("ati-gate");if(d)d.remove();var s=document.getElementById("ati-gate-css");if(s)s.remove()};if(location.search.indexOf("v501")>=0){window.__atiGateDone=1;setTimeout(function(){window.__atiReveal()},50)}setTimeout(function(){window.__atiReveal()},6000);})();(function(){if(window.__p358)return;window.__p358=1;var B=window.__BUILD__||"",dirty=false,pend=null,checking=false;function busy(){var a=document.activeElement;return dirty||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||/quiz|exam|test/.test(location.hash)}function bar(v){if(document.getElementById("ati-upd"))return;var d=document.createElement("div");d.id="ati-upd";d.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#123;color:#fff;padding:10px;border-radius:10px;text-align:center";d.textContent="يتوفر إصدار جديد "+v+" احفظ عملك ثم حدث ";var b=document.createElement("button");b.textContent="تحديث الآن";b.onclick=function(){dirty=false;go(v)};d.appendChild(b);document.body.appendChild(d)}async function clean(){try{var ps=[];if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){var rs=await navigator.serviceWorker.getRegistrations();rs.forEach(function(r){ps.push(r.unregister())})}if(window.caches){var ks=await caches.keys();ks.forEach(function(k){ps.push(caches.delete(k))})}await Promise.race([Promise.all(ps),new Promise(function(r){setTimeout(r,900)})])}catch(e){}}async function go(v){try{if(sessionStorage.getItem("ati_p358_"+v)){window.__atiGateDone=1;window.__atiReveal();return;}sessionStorage.setItem("ati_p358_"+v,"1")}catch(e){}await clean();var u=new URL(location.href);u.searchParams.set("_b",v);location.replace(u.pathname+u.search+u.hash)}async function check(){if(checking)return;checking=true;try{var c=new AbortController();setTimeout(function(){c.abort()},2500);var r=await fetch("version.json",{cache:"no-store",signal:c.signal});if(!r.ok){window.__atiGateDone=1;window.__atiReveal();return;}var j=await r.json();var v=j&&j.v;if(v&&B&&v===B){window.__atiGateDone=1;window.__atiReveal()}else if(v&&B&&v!==B){if(busy()){pend=v;bar(v)}else go(v)}}catch(e){window.__atiGateDone=1;window.__atiReveal()}finally{checking=false}}document.addEventListener("input",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);document.addEventListener("submit",function(){dirty=false;if(pend)setTimeout(function(){if(!busy())go(pend)},800)},true);if(navigator.serviceWorker){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})}function foot(){if(document.getElementById("ati-version"))return;var f=document.getElementById("ft")||document.querySelector("footer");if(!f)return;var s=document.createElement("div");s.id="ati-version";s.textContent="الإصدار "+B;f.appendChild(s)}window.__atiFootObs=new MutationObserver(foot);window.__atiFootObs.observe(document.documentElement,{childList:true,subtree:true});foot();check();})();</script>
+<head><link rel="preconnect" href="https://ttuelhswxyjbjdnjtnln.supabase.co" crossorigin><link rel=preload as=fetch href=version.json crossorigin><script id=p358>window.__BUILD__='v503';(function(){var st=document.createElement("style");st.id="ati-gate-css";st.textContent="body>*:not(#ati-gate){visibility:hidden!important}#ati-gate{position:fixed;inset:0;z-index:2147483647;background:#f7f5ef;color:#123;display:flex;align-items:center;justify-content:center;font:600 18px system-ui;visibility:visible!important}";document.head.appendChild(st);function ov(){if(window.__atiGateDone)return;if(!document.body||document.getElementById("ati-gate"))return;var d=document.createElement("div");d.id="ati-gate";d.textContent="جارٍ التحميل…";document.body.appendChild(d)}window.__atiGateObs=new MutationObserver(ov).observe(document.documentElement,{childList:true,subtree:true});ov();window.__atiReveal=function(){if(window.__atiGateObs)window.__atiGateObs.disconnect();var d=document.getElementById("ati-gate");if(d)d.remove();var s=document.getElementById("ati-gate-css");if(s)s.remove()};})();(function(){if(window.__p358)return;window.__p358=1;var B=window.__BUILD__||"",dirty=false,pend=null,checking=false;function busy(){var a=document.activeElement;return dirty||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||/quiz|exam|test/.test(location.hash)}function bar(v){if(document.getElementById("ati-upd"))return;var d=document.createElement("div");d.id="ati-upd";d.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#123;color:#fff;padding:10px;border-radius:10px;text-align:center";d.textContent="يتوفر إصدار جديد "+v+" احفظ عملك ثم حدث ";var b=document.createElement("button");b.textContent="تحديث الآن";b.onclick=function(){dirty=false;go(v)};d.appendChild(b);document.body.appendChild(d)}async function go(v){try{if(sessionStorage.getItem("ati_p358_"+v)){window.__atiGateDone=1;window.__atiReveal();return;}sessionStorage.setItem("ati_p358_"+v,"1")}catch(e){}var u=new URL(location.href);u.searchParams.set("_b",v);location.replace(u.pathname+u.search+u.hash)}async function check(){if(checking)return;checking=true;try{var c=new AbortController();setTimeout(function(){c.abort()},2500);var r=await fetch("version.json",{cache:"no-store",signal:c.signal,priority:"high"});if(!r.ok){window.__atiGateDone=1;window.__atiReveal();return;}var j=await r.json();var v=j&&j.v;if(v&&B&&v===B){window.__atiGateDone=1;window.__atiReveal()}else if(v&&B&&v!==B){if(busy()){pend=v;bar(v)}else go(v)}}catch(e){window.__atiGateDone=1;window.__atiReveal()}finally{checking=false}}document.addEventListener("input",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);document.addEventListener("submit",function(){dirty=false;if(pend)setTimeout(function(){if(!busy())go(pend)},800)},true);if(navigator.serviceWorker){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){})}function foot(){if(document.getElementById("ati-version"))return;var f=document.getElementById("ft")||document.querySelector("footer");if(!f)return;var s=document.createElement("div");s.id="ati-version";s.textContent="الإصدار "+B;f.appendChild(s)}window.__atiFootObs=new MutationObserver(foot);window.__atiFootObs.observe(document.documentElement,{childList:true,subtree:true});foot();check();})();</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -122,14 +122,7 @@ window.hydrate108=function(){if(P)return P;var fs={};window.__IH108.forEach(func
 <link rel="stylesheet" href="js/c72-a3c33a7382.css">
 <script charset="utf-8" src="js/s06-ab0844d068.js"></script>
 <link rel="stylesheet" id="lux" href="js/lux-a7ba5fd04e.css">
-<script charset="utf-8" src="js/s07-f98acc64aa.js"></script>
-<script charset="utf-8" src="js/s08-779e8ff0c0.js"></script>
-<script charset="utf-8" src="js/s09-dda4c1daa1.js"></script>
-<script charset="utf-8" src="js/s10-02699d3b76.js"></script>
-<script id="g47" charset="utf-8" src="js/g47-716ec8f680.js"></script>
-<script charset="utf-8" src="js/s12-bcc74904f0.js"></script>
-
-<style id="v5css">
+<script id="g47" charset="utf-8" src="js/bundle-521f6873ec.js"></script><style id="v5css">
 /* ===== v5: الوضع الداكن/الفاتح بهوية المعهد ===== */
 html:root[data-theme="light"]{color-scheme:light}
 html:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1526;--sf:#142038;--bg2:#101b31;--tx:#eef2fb;--mu:#a9b5cd;--pr:#9cc0ff;--ac:#6aa8f5;--gd:#e2bf68;--bd:#2c3d63;--ok:#4cc58a;--er:#ff8a80}
@@ -217,13 +210,7 @@ if(c.revoked)h=h.replace('<div class="sb"','<div class="rvk">ملغاة</div><di
 const _g=certHTML;certHTML=function(c){if(c&&c.type==='dgrad'){const h=gradHTML(c);try{return applyTheme(h,c)}catch(e){return h}}return _g.apply(this,arguments)};
 }catch(e){console.error('grad landscape',e)}})();
 </script>
-<script charset="utf-8" src="js/s17-da1b700bb6.js"></script>
-<script id="gd12" charset="utf-8" src="js/gd12-02baa8013d.js"></script>
-
-<script id="gd13" charset="utf-8" src="js/gd13-96bf2895db.js"></script>
-<script id="acal" charset="utf-8" src="js/acal-ec751e9ad9.js"></script>
-<script id="blk" charset="utf-8" src="js/blk-f5869d5ad6.js"></script>
-<script id="qbank">
+<script id="gd12" charset="utf-8" src="js/bundle-22e624852a.js"></script><script id="gd13"></script><script id="acal"></script><script id="blk"></script><script id="qbank">
 (()=>{try{
 const BANK={}; /* v221: حُذفت بنوك المسودة القديمة المضمّنة نهائياً */
 window.QBANK36=BANK;
@@ -291,11 +278,7 @@ function sweep(){try{let n=0;S.subs.forEach(b=>{if(b.st!='بانتظار الت�
 sweep();setInterval(sweep,3000);
 }catch(e){console.error('auto2',e)}})();
 </script>
-<script id="adm" charset="utf-8" src="js/adm-436c5bd905.js"></script>
-<script id="doc14" charset="utf-8" src="js/doc14-78af5126dc.js"></script>
-<script id="v36" charset="utf-8" src="js/v36-3690669fa8.js"></script>
-
-<link rel="stylesheet" id="v37css" href="js/v37css-6e7442e547.css">
+<script id="adm" charset="utf-8" src="js/bundle-fa4f75bf53.js"></script><script id="doc14"></script><script id="v36"></script><link rel="stylesheet" id="v37css" href="js/v37css-6e7442e547.css">
 <script id="v37" charset="utf-8" src="js/v37-e637f65a53.js"></script>
 
 <script id="v43" charset="utf-8" src="js/v43-4d94b0a919.js"></script>
@@ -439,18 +422,7 @@ window.exSub=w;try{exSub=w}catch(e){}
 
 <script>window.__JSQR="js/jsqr-fbca081d05.js"</script>
 <link rel="stylesheet" id="v51css" href="js/v51css-8c955ea967.css">
-<script id="v51" charset="utf-8" src="js/v51-e7c5429182.js"></script>
-<script id="v51x1" charset="utf-8" src="js/v51x1-372aeea469.js"></script>
-<script id="v51x2" charset="utf-8" src="js/v51x2-43de2c33bf.js"></script>
-<script id="v51x3" charset="utf-8" src="js/v51x3-822dec1edb.js"></script>
-<script id="v51x4" charset="utf-8" src="js/v51x4-9a45ea270f.js"></script>
-<script id="v51x5" charset="utf-8" src="js/v51x5-b67ce5c1db.js"></script>
-<script id="v51x6" charset="utf-8" src="js/v51x6-11e280a21d.js"></script>
-<script id="v51x7" charset="utf-8" src="js/v51x7-a210aa0d36.js"></script>
-<script id="v51x8" charset="utf-8" src="js/v51x8-261cf87c89.js"></script>
-<script id="v51z" charset="utf-8" src="js/v51z-22de807573.js"></script>
-<script charset="utf-8" src="js/s40-cc369a53f6.js"></script>
-<style>/* v86: مكانة الشعار في شهادة التخرج */.g8-lg{height:80px!important;max-width:160px!important;margin:6px auto 2px!important}.sp6-lg{left:461px!important}.sp6-lg{top:18px!important}.cert3 .mn{position:relative}.cert3 .mlg92{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:66px;width:auto;object-fit:contain;z-index:2}.cert3 .mn{padding-top:84px!important}.cert3 .sb .lg{display:none!important}.l59-hc{left:317px!important;width:160px!important}.l59-lg{max-width:150px!important;max-height:76px!important}.sp6-lg img{max-height:60px!important;max-width:118px!important}.sp6-wm{left:391px!important}.g9-sth,.g9-sr{grid-template-columns:14% 1.2fr 1.2fr 1.2fr 1fr 1fr!important}.g9-sth>div:nth-child(2) b,.g9-sth>div:nth-child(3) b,.g9-sth>div:nth-child(4) b{font-size:11.5px!important}.g8-wml{opacity:.06!important}</style>
+<script id="v51" charset="utf-8" src="js/bundle-5525b323ee.js"></script><script id="v51x1"></script><script id="v51x2"></script><script id="v51x3"></script><script id="v51x4"></script><script id="v51x5"></script><script id="v51x6"></script><script id="v51x7"></script><script id="v51x8"></script><script id="v51z"></script><style>/* v86: مكانة الشعار في شهادة التخرج */.g8-lg{height:80px!important;max-width:160px!important;margin:6px auto 2px!important}.sp6-lg{left:461px!important}.sp6-lg{top:18px!important}.cert3 .mn{position:relative}.cert3 .mlg92{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:66px;width:auto;object-fit:contain;z-index:2}.cert3 .mn{padding-top:84px!important}.cert3 .sb .lg{display:none!important}.l59-hc{left:317px!important;width:160px!important}.l59-lg{max-width:150px!important;max-height:76px!important}.sp6-lg img{max-height:60px!important;max-width:118px!important}.sp6-wm{left:391px!important}.g9-sth,.g9-sr{grid-template-columns:14% 1.2fr 1.2fr 1.2fr 1fr 1fr!important}.g9-sth>div:nth-child(2) b,.g9-sth>div:nth-child(3) b,.g9-sth>div:nth-child(4) b{font-size:11.5px!important}.g8-wml{opacity:.06!important}</style>
 <script>(function(){try{var im=new Image();im.onload=function(){if(im.naturalWidth&&im.naturalHeight)window.LGAR89=im.naturalWidth/im.naturalHeight};im.src=(typeof LOGO2!=='undefined'&&LOGO2)||''}catch(e){}window.LGAR89=1600/431})();window.LOGOS=IMG108('logos-a2f6204d.webp');window.LOGOM=IMG108('logom-243bc940.webp');IMGH108('logos-a2f6204d.webp',function(v){window.LOGOS=v});IMGH108('logom-243bc940.webp',function(v){window.LOGOM=v});</script>
 <style id="v121doc">/* v121 — لمسات رسمية على الوثائق (مظهر فقط، دون تغيير المقاسات أو المواضع) */
 .g8-vf,.l59-vb{display:none!important}
@@ -532,7 +504,7 @@ function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
 </script>
-<script>window.__BUILD__='v502';</script>
+<script>window.__BUILD__='v503';</script>
 <script charset="utf-8" src="js/s42-d17786a54d.js"></script>
 <script>
 /* v100: شريط «جارٍ تحميل أحدث البيانات» أثناء التحميل الخلفي بعد الدخول */
@@ -549,12 +521,7 @@ if(document.readyState==='complete')idle();else window.addEventListener('load',i
 try{var _mb=window.mkBlob;if(typeof _mb==='function'){window.mkBlob=async function(){try{await Promise.race([window.hydrate108(),new Promise(function(r){setTimeout(r,5000)})])}catch(e){}return _mb.apply(this,arguments)};try{mkBlob=window.mkBlob}catch(e){}}}catch(e){}
 })();
 </script>
-<link rel="stylesheet" id="css142" href="js/css142-84af881588.css">
-<link rel="stylesheet" id="css138" href="js/css138-0299587f8e.css">
-<link rel="stylesheet" id="css149" href="js/css149-3000325621.css">
-<link rel="stylesheet" id="css151" href="js/css151-6ab4470dea.css">
-<link rel="stylesheet" id="css152" href="js/css152-08e4bf4218.css">
-<style id="css153">
+<link rel="stylesheet" id="css142" href="js/bundle-be62db680b.css"><style id="css138"></style><style id="css149"></style><style id="css151"></style><style id="css152"></style><style id="css153">
 /* v153 — الملصق الإنجليزي (من اليسار إلى اليمين) */
 .pz149.z-en{direction:ltr;font-family:'Cairo','IBM Plex Sans Arabic',sans-serif}
 .pz149.z-en h1{letter-spacing:-1px}.pz149.z-en.z-adm h1{font-size:94px;line-height:1.05}
@@ -578,12 +545,7 @@ try{var _mb=window.mkBlob;if(typeof _mb==='function'){window.mkBlob=async functi
 .zt.zt-en .zt-my{font-size:28px}
 .zt.f-sq .zt-body{justify-content:center}
 </style>
-<link rel="stylesheet" id="css146" href="js/css146-32fc03f973.css">
-<link rel="stylesheet" id="css177" href="js/css177-492d211d3e.css">
-<link rel="stylesheet" id="css181" href="js/css181-5485453e5e.css">
-<link rel="stylesheet" id="css184" href="js/css184-05f74af7eb.css">
-<link rel="stylesheet" id="css185" href="js/css185-a716426463.css">
-<!-- v249: كانت كتلة s35 واحدة؛ صارت سكربتات مستقلة بالترتيب نفسه (لا متغيرات مشتركة بينها). كل إصدار جديد يُضاف في سكربت جديد خاص به. -->
+<link rel="stylesheet" id="css146" href="js/bundle-a8afc0e58c.css"><style id="css177"></style><style id="css181"></style><style id="css184"></style><style id="css185"></style><!-- v249: كانت كتلة s35 واحدة؛ صارت سكربتات مستقلة بالترتيب نفسه (لا متغيرات مشتركة بينها). كل إصدار جديد يُضاف في سكربت جديد خاص به. -->
 <script id="p138" charset="utf-8" src="js/p138-e22a4e9dd7.js"></script>
 <script id="p139">
 /* v221: في الواجهة الإنجليزية تظهر أسماء المقررات بالإنجليزية في كل عرض (الجداول، مقررات الطلاب وهيئة التدريس، الحزم، الدرجات، التسكين، التسجيل) */
@@ -596,12 +558,7 @@ try{var _mb=window.mkBlob;if(typeof _mb==='function'){window.mkBlob=async functi
  try{Object.assign(EN,{'دون المستوى A2':'Below level A2','المستوى التمهيدي — غير معتمد (فصل مكثف، 20 ساعة اتصال أسبوعياً) ثم اختبار انتقال بمستوى A2':'Preparatory Level — non-credit (intensive semester, 20 contact hours a week), then a transition test at level A2','70 فأقل':'70 or below','المستوى الأول — 84 ساعة':'Level One — 84 hours','أكثر من 70':'Above 70','المستوى الثاني — 63 ساعة':'Level Two — 63 hours','أكثر من 80':'Above 80','المستوى الثالث — 42 ساعة':'Level Three — 42 hours','أكثر من 90':'Above 90','المستوى الرابع — 21 ساعة':'Level Four — 21 hours','معايير التسكين حسب اختبار تحديد المستوى':'Placement criteria by placement test','الدرجة':'Score','الخطة':'Plan'})}catch(e){}
 }catch(e){console.error('v221 en',e)}})();
 </script>
-<script id="p140" charset="utf-8" src="js/p140-102d1d3279.js"></script>
-<script id="p225" charset="utf-8" src="js/p225-ca464b449b.js"></script>
-<script id="p235" charset="utf-8" src="js/p235-5f0844efdb.js"></script>
-<script id="p236" charset="utf-8" src="js/p236-77cc934dd3.js"></script>
-<script id="p237" charset="utf-8" src="js/p237-f0ee5a731f.js"></script>
-<script id="r173">
+<script id="p140" charset="utf-8" src="js/bundle-e86dca90cb.js"></script><script id="p225"></script><script id="p235"></script><script id="p236"></script><script id="p237"></script><script id="r173">
 
 /* v173: اكتمل التحميل — أعد العرض مرة واحدة بكل الدوال معرّفة */
 try{window.__ready173=1;window.go()}catch(e){console.error('v173 ready',e);try{window.__rep175('ready',String(e&&e.message||e),'')}catch(_){}}
@@ -623,30 +580,7 @@ if(!sec){sec=document.createElement('section');sec.className='adm255';sec.innerH
 sec.style.display='';var g=sec.querySelector('.adm255g');bx.forEach(function(b){b.style.display='';if(b.parentNode!==g)g.appendChild(b)})}catch(e){}}
 try{GOH.post.push(function(){setTimeout(fix,0);setTimeout(fix,400)})}catch(e){}window.addEventListener('hashchange',function(){setTimeout(fix,300)});setTimeout(fix,1500)})();
 </script>
-<script id="p263" charset="utf-8" src="js/p263-71cde0efda.js"></script>
-<script id="p270" charset="utf-8" src="js/p270-9683e301ff.js"></script>
-<script id="p274" charset="utf-8" src="js/p274-62c4e54b62.js"></script>
-<script id="p279" charset="utf-8" src="js/p279-f3c00fb934.js"></script>
-<script id="p287" charset="utf-8" src="js/p287-f6281a8966.js"></script>
-<script id="p289" charset="utf-8" src="js/p289-57b8d221c6.js"></script>
-<script id="p293" charset="utf-8" src="js/p293-8636011750.js"></script>
-<script id="p294" charset="utf-8" src="js/p294-93b15e69d0.js"></script>
-<script id="p323" charset="utf-8" src="js/p323-2cd26acc82.js"></script>
-<script id="p334" charset="utf-8" src="js/p334-0a8d6abc87.js"></script>
-<script id="p337" charset="utf-8" src="js/p337-ca4f929f61.js"></script>
-<script id="p339" charset="utf-8" src="js/p339-981b18f07d.js"></script>
-<script id="p296" charset="utf-8" src="js/p296-8fa7b49661.js"></script>
-<script id="p297" charset="utf-8" src="js/p297-00658e9309.js"></script>
-<script id="p298" charset="utf-8" src="js/p298-f4673e216b.js"></script>
-<script id="p299" charset="utf-8" src="js/p299-8e71c74321.js"></script>
-<script id="p302" charset="utf-8" src="js/p302-899e276884.js"></script>
-<script id="p303" charset="utf-8" src="js/p303-1c60a16079.js"></script>
-<script id="p304" charset="utf-8" src="js/p304-33a5197dbf.js"></script>
-
-<script id="p354" charset="utf-8" src="js/p354-3c6da9f257.js"></script>
-<script id="v361" charset="utf-8" src="js/v361-9702df9f59.js"></script>
-<script id="v373" charset="utf-8" src="js/v373-894c4aaae3.js"></script>
-<script>/*p355 stop background rerender at source; explicit only; idempotent appends; no interval/pending*/
+<script id="p263" charset="utf-8" src="js/bundle-eacb6e8193.js"></script><script id="p270"></script><script id="p274"></script><script id="p279"></script><script id="p287"></script><script id="p289"></script><script id="p293"></script><script id="p294"></script><script id="p323"></script><script id="p334"></script><script id="p337"></script><script id="p339"></script><script id="p296"></script><script id="p297"></script><script id="p298"></script><script id="p299"></script><script id="p302"></script><script id="p303"></script><script id="p304"></script><script id="p354"></script><script id="v361"></script><script id="v373"></script><script>/*p355 stop background rerender at source; explicit only; idempotent appends; no interval/pending*/
 (function(){if(window.__p355)return;window.__p355=1;var exp=Date.now(),rk='';
 ['pointerdown','click','keydown','submit','hashchange','popstate'].forEach(function(e){addEventListener(e,function(){exp=Date.now()},true)});
 ['touchmove','wheel'].forEach(function(e){addEventListener(e,function(){exp=0},{passive:true,capture:true})});

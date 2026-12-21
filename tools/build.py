@@ -83,7 +83,7 @@ out = re.sub(r'<link[^>]*rel="stylesheet"[^>]*>|<link[^>]*href="https://fonts[^>
 if 'rel="preconnect" href="https://fonts.gstatic.com"' not in out:
     out = out.replace('<head>', '<head>\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', 1)
 TOOLS=os.path.join(R,'tools')
-out=out.replace("<head>","<head><script id=p358>"+open(os.path.join(TOOLS,"p358.js"),encoding="utf-8").read()+"</script>",1)
+out=out.replace("<head>","<head><link rel=preload as=fetch href=version.json crossorigin><script id=p358>"+open(os.path.join(TOOLS,"p358.js"),encoding="utf-8").read()+"</script>",1)
 assert "ati-gate" in out, "p358 gate missing"
 assert "serviceWorker.register" in out, "p358 SW register missing"
 # v231: التطبيق الكامل في app.html؛ وindex.html صفحة رئيسية خفيفة مُصيَّرة مسبقاً (tools/prerender.js على GitHub Actions)
@@ -91,6 +91,7 @@ assert "serviceWorker.register" in out, "p358 SW register missing"
 if 'rel="preconnect" href="https://ttuelhswxyjbjdnjtnln.supabase.co"' not in out:
     out=out.replace('<head>','<head><link rel="preconnect" href="https://ttuelhswxyjbjdnjtnln.supabase.co" crossorigin>',1)
 out=re.sub(r'<script(?![^>]*\bdefer\b)([^>]*src="[^"]*qrcode\.min\.js[^"]*"[^>]*)>',r'<script defer\1>',out)
+exec(open(os.path.join(R,'tools/bundle.py'),encoding='utf-8').read())
 open(os.path.join(R, 'app.html'), 'w', encoding='utf-8', newline='').write(out)
 _ix = os.path.join(R, 'index.html')
 if not (os.path.exists(_ix) and 'data-ati-shell=' in open(_ix, encoding='utf-8').read(400)):
@@ -109,16 +110,16 @@ if os.path.exists(mp):
 hist = [h for h in hist if h]
 if not hist or set(hist[0]) != set(files): hist = [files] + hist
 hist = hist[:12]
-keep = set(x for h in hist for x in h)|{os.path.basename(x) for x in EXTRA485}
+keep = set(x for h in hist for x in h)|{os.path.basename(x) for x in EXTRA485}|{os.path.basename(x) for x in re.findall('js/bundle-[^'+chr(34)+']+',out)}
 for f in os.listdir(os.path.join(R, 'js')):
     p = 'js/' + f
-    if (f.endswith('.js') or f.endswith('.css')) and p not in keep:
+    if (f.endswith('.js') or f.endswith('.css')) and p not in keep and not f.startswith("bundle-"):
         os.remove(os.path.join(R, p))
 json.dump({'cur': files, 'prev': hist[1] if len(hist) > 1 else [], 'hist': hist}, open(mp, 'w'), indent=0)
 # v132: عامل الخدمة (تطبيق قابل للتثبيت يعمل دون اتصال): يُولَّد بإصدار البناء وقائمة الملفات الحالية
 try:
     bv = re.search(r"__BUILD__='(v\d+)'", src).group(1)
-    pre = files + ['app.html',  # v380: i18n-bn.js يُحمَّل عند الحاجة في الوضع البنغالي فقط، لا يُخزَّن مسبقاً للجميع
+    pre = ['app.html',  # v380: i18n-bn.js يُحمَّل عند الحاجة في الوضع البنغالي فقط، لا يُخزَّن مسبقاً للجميع
                       'manifest.webmanifest', 'img/app-192-v132.png', 'img/logom-243bc940.webp', 'img/logo-a8d46018.webp', 'img/favicon-512aae70.png', 'fonts/amiri-400-v171.woff', 'fonts/amiri-700-v171.woff', 'fonts/ruqaa-400-v171.woff', 'fonts/ruqaa-700-v171.woff', 'fonts/tinos-400-v171.woff', 'fonts/tinos-700-v171.woff']
     tpl = open(os.path.join(R, 'tools/sw.tpl.js'), encoding='utf-8').read()
     open(os.path.join(R, 'sw.js'), 'w', encoding='utf-8', newline='').write(tpl.replace('__V__', bv + '-' + hashlib.sha256(''.join(files).encode()).hexdigest()[:8]).replace('__PRE__', json.dumps(pre)))
