@@ -85,8 +85,12 @@ if 'rel="preconnect" href="https://fonts.gstatic.com"' not in out:
 TOOLS=os.path.join(R,'tools')
 out=out.replace("<head>","<head><script id=p358>"+open(os.path.join(TOOLS,"p358.js"),encoding="utf-8").read()+"</script>",1)
 assert "ati-gate" in out, "p358 gate missing"
-assert "serviceWorker.register" in src, "p358 SW register missing"
+assert "serviceWorker.register" in out, "p358 SW register missing"
 # v231: التطبيق الكامل في app.html؛ وindex.html صفحة رئيسية خفيفة مُصيَّرة مسبقاً (tools/prerender.js على GitHub Actions)
+# p502 perf: warm the data origin early; QR lib is not needed during parsing (deferred, still before DOMContentLoaded)
+if 'rel="preconnect" href="https://ttuelhswxyjbjdnjtnln.supabase.co"' not in out:
+    out=out.replace('<head>','<head><link rel="preconnect" href="https://ttuelhswxyjbjdnjtnln.supabase.co" crossorigin>',1)
+out=re.sub(r'<script(?![^>]*\bdefer\b)([^>]*src="[^"]*qrcode\.min\.js[^"]*"[^>]*)>',r'<script defer\1>',out)
 open(os.path.join(R, 'app.html'), 'w', encoding='utf-8', newline='').write(out)
 _ix = os.path.join(R, 'index.html')
 if not (os.path.exists(_ix) and 'data-ati-shell=' in open(_ix, encoding='utf-8').read(400)):

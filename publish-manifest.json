@@ -1,5 +1,5 @@
 {
- "build": "v501",
+ "build": "v489",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,15 +7,15 @@
  "files": [
   {
    "path": "app.html",
-   "bytes": 93319
+   "bytes": 90719
   },
   {
    "path": "index.html",
-   "bytes": 93319
+   "bytes": 90719
   },
   {
    "path": "sw.js",
-   "bytes": 3393
+   "bytes": 3733
   },
   {
    "path": "version.json",
@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 31151
+   "bytes": 31103
   },
   {
    "path": "manifest.webmanifest",
@@ -32,10 +32,6 @@
   {
    "path": "i18n-bn.js",
    "bytes": 1194530
-  },
-  {
-   "path": "js/s01-b645cc9a4c.js",
-   "bytes": 3611
   },
   {
    "path": "js/font170-385072754f.js",
@@ -50,31 +46,31 @@
    "bytes": 2844
   },
   {
-   "path": "js/s05-f25a285d24.js",
+   "path": "js/s04-f25a285d24.js",
    "bytes": 356250
   },
   {
-   "path": "js/s06-8846362e1b.js",
+   "path": "js/s05-8846362e1b.js",
    "bytes": 22987
   },
   {
-   "path": "js/s07-ab0844d068.js",
+   "path": "js/s06-ab0844d068.js",
    "bytes": 11346
   },
   {
-   "path": "js/s08-f98acc64aa.js",
+   "path": "js/s07-f98acc64aa.js",
    "bytes": 20571
   },
   {
-   "path": "js/s09-779e8ff0c0.js",
+   "path": "js/s08-779e8ff0c0.js",
    "bytes": 19182
   },
   {
-   "path": "js/s10-dda4c1daa1.js",
+   "path": "js/s09-dda4c1daa1.js",
    "bytes": 8162
   },
   {
-   "path": "js/s11-02699d3b76.js",
+   "path": "js/s10-02699d3b76.js",
    "bytes": 36590
   },
   {
@@ -82,7 +78,7 @@
    "bytes": 49878
   },
   {
-   "path": "js/s13-bcc74904f0.js",
+   "path": "js/s12-bcc74904f0.js",
    "bytes": 84573
   },
   {
@@ -98,11 +94,11 @@
    "bytes": 3497
   },
   {
-   "path": "js/s17-02e9347fd9.js",
+   "path": "js/s16-02e9347fd9.js",
    "bytes": 3164
   },
   {
-   "path": "js/s18-da1b700bb6.js",
+   "path": "js/s17-da1b700bb6.js",
    "bytes": 13032
   },
   {
@@ -194,15 +190,15 @@
    "bytes": 12123
   },
   {
-   "path": "js/s41-cc369a53f6.js",
+   "path": "js/s40-cc369a53f6.js",
    "bytes": 4924
   },
   {
-   "path": "js/s42-a8efcfdb00.js",
+   "path": "js/s41-a8efcfdb00.js",
    "bytes": 14033
   },
   {
-   "path": "js/s43-d17786a54d.js",
+   "path": "js/s42-d17786a54d.js",
    "bytes": 8691
   },
   {
@@ -318,11 +314,11 @@
    "bytes": 12029
   },
   {
-   "path": "js/c72-ba0477d9cd.css",
+   "path": "js/c71-ba0477d9cd.css",
    "bytes": 44637
   },
   {
-   "path": "js/c73-a3c33a7382.css",
+   "path": "js/c72-a3c33a7382.css",
    "bytes": 7508
   },
   {
