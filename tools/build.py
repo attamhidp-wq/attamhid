@@ -119,7 +119,7 @@ json.dump({'cur': files, 'prev': hist[1] if len(hist) > 1 else [], 'hist': hist}
 # v132: عامل الخدمة (تطبيق قابل للتثبيت يعمل دون اتصال): يُولَّد بإصدار البناء وقائمة الملفات الحالية
 try:
     bv = re.search(r"__BUILD__='(v\d+)'", src).group(1)
-    pre = ['app.html',  # v380: i18n-bn.js يُحمَّل عند الحاجة في الوضع البنغالي فقط، لا يُخزَّن مسبقاً للجميع
+    pre = [  # v380: i18n-bn.js يُحمَّل عند الحاجة في الوضع البنغالي فقط، لا يُخزَّن مسبقاً للجميع
                       'manifest.webmanifest', 'img/app-192-v132.png', 'img/logom-243bc940.webp', 'img/logo-a8d46018.webp', 'img/favicon-512aae70.png', 'fonts/amiri-400-v171.woff', 'fonts/amiri-700-v171.woff', 'fonts/ruqaa-400-v171.woff', 'fonts/ruqaa-700-v171.woff', 'fonts/tinos-400-v171.woff', 'fonts/tinos-700-v171.woff']
     tpl = open(os.path.join(R, 'tools/sw.tpl.js'), encoding='utf-8').read()
     open(os.path.join(R, 'sw.js'), 'w', encoding='utf-8', newline='').write(tpl.replace('__V__', bv + '-' + hashlib.sha256(''.join(files).encode()).hexdigest()[:8]).replace('__PRE__', json.dumps(pre)))
@@ -129,11 +129,11 @@ except Exception as e:
 try:
     bv2 = re.search(r"__BUILD__='(v\d+)'", src).group(1)
     json.dump({'v': bv2}, open(os.path.join(R, 'version.json'), 'w'))
-    pub = ['app.html', 'index.html', 'sw.js', 'version.json', 'js/manifest.json', 'manifest.webmanifest', 'i18n-bn.js'] + files
+    pub = [ 'index.html', 'sw.js', 'version.json', 'js/manifest.json', 'manifest.webmanifest', 'i18n-bn.js'] + files
     man = [{'path': f, 'bytes': os.path.getsize(os.path.join(R, f))} for f in pub if os.path.exists(os.path.join(R, f))]
     assert all(m['bytes'] < 1500000 for m in man), [m for m in man if m['bytes'] >= 1500000]
-    json.dump({'build': bv2, 'shell': 'app.html', 'exclude': ['src/index.html'], 'files': man}, open(os.path.join(R, 'publish-manifest.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump({'build': bv2, 'shell':'app.html','exclude': ['src/index.html'], 'files': man}, open(os.path.join(R, 'publish-manifest.json'), 'w'), ensure_ascii=False, indent=1)
     print('publish-manifest:', len(man), 'files, max', max(m['bytes'] for m in man), 'bytes')
 except Exception as e:
     print('publish manifest failed', e)
-print('app.html', len(out.encode()), 'bytes;', len(files), 'js files;', sum(os.path.getsize(os.path.join(R, f)) for f in files), 'bytes')
+print( len(out.encode()), 'bytes;', len(files), 'js files;', sum(os.path.getsize(os.path.join(R, f)) for f in files), 'bytes')

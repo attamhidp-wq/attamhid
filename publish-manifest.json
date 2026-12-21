@@ -1,21 +1,17 @@
 {
- "build": "v505",
+ "build": "v506",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
  ],
  "files": [
   {
-   "path": "app.html",
-   "bytes": 88643
-  },
-  {
    "path": "index.html",
-   "bytes": 88643
+   "bytes": 88932
   },
   {
    "path": "sw.js",
-   "bytes": 1561
+   "bytes": 1549
   },
   {
    "path": "version.json",
