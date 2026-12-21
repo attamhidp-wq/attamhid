@@ -55,3 +55,4 @@ def _lazy_heavy(html):
         html=html.replace('</body>',LOADER+'</body>',1)
     return html
 out=_lazy_heavy(out)
+out=re.sub(r'<div id="ati-gate".*?</div>','',out,flags=re.S)
