@@ -88,8 +88,8 @@ assert "ati-gate" in out, "p358 gate missing"
 assert "serviceWorker.register" in out, "p358 SW register missing"
 # v231: التطبيق الكامل في app.html؛ وindex.html صفحة رئيسية خفيفة مُصيَّرة مسبقاً (tools/prerender.js على GitHub Actions)
 # p502 perf: warm the data origin early; QR lib is not needed during parsing (deferred, still before DOMContentLoaded)
-if 'rel="preconnect" href="https://ttuelhswxyjbjdnjtnln.supabase.co"' not in out:
-    out=out.replace('<head>','<head><link rel="preconnect" href="https://ttuelhswxyjbjdnjtnln.supabase.co" crossorigin>',1)
+if 'rel="preconnect" href="https://ttuelhswxyjbjdnydmns.supabase.co"' not in out:
+    out=out.replace('<head>','<head><link rel="preconnect" href="https://ttuelhswxyjbjdnydmns.supabase.co" crossorigin>',1)
 out=re.sub(r'<script(?![^>]*\bdefer\b)([^>]*src="[^"]*qrcode\.min\.js[^"]*"[^>]*)>',r'<script defer\1>',out)
 exec(open(os.path.join(R,'tools/bundle.py'),encoding='utf-8').read())
 open(os.path.join(R, 'app.html'), 'w', encoding='utf-8', newline='').write(out)

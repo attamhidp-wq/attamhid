@@ -37,3 +37,21 @@ def _move_scripts(out):
     out=re.sub(r'<script[^>]*>[\s\S]*?</script>',rep,out)
     return out.replace('</body>',''.join(scripts)+'</body>',1)
 out=_move_scripts(out)
+LOADER="<script id=\"p505-lazy\">(function(){var done=false;function load(){if(done)return;done=true;var els=[].slice.call(document.querySelectorAll('script[data-lazy-src]'));var i=0;function next(){if(i>=els.length){window.__lazyDone=1;return}var s=document.createElement('script');s.src=els[i].getAttribute('data-lazy-src');s.async=false;s.onload=s.onerror=function(){i++;next()};document.body.appendChild(s)}next()}function arm(){if(window.requestIdleCallback)requestIdleCallback(load,{timeout:1500});else setTimeout(load,600)}if(document.readyState==='complete')arm();else window.addEventListener('load',arm);['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});setTimeout(load,6000)})();</script>"
+def _lazy_heavy(html):
+    seen=[False]
+    def rep(m):
+        tag,src=m.group(0),m.group(1)
+        if 'jszip' in src and ' defer' not in tag:
+            return tag.replace('<script ','<script defer ',1)
+        base=src.rsplit('/',1)[-1]
+        if base.startswith('bundle-') and os.path.exists(src) and os.path.getsize(src)>300000:
+            seen[0]=True
+        if seen[0] and src.startswith('js/'):
+            return tag.replace('src="','data-lazy-src="',1)
+        return tag
+    html=re.sub(r'<script[^>]*src="([^"]+)"[^>]*></script>',rep,html)
+    if 'data-lazy-src' in html and 'p505-lazy' not in html:
+        html=html.replace('</body>',LOADER+'</body>',1)
+    return html
+out=_lazy_heavy(out)
