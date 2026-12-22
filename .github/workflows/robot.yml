@@ -33,6 +33,7 @@ jobs:
             index.html
             404.html
             version.json
+            sw.js
             src/index.html
       - uses: actions/setup-node@v4
         with:
