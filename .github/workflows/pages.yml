@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude 'tools' --exclude 'src' --exclude '_site' ./ _site/
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
