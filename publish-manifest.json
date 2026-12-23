@@ -1,5 +1,5 @@
 {
- "build": "v520",
+ "build": "v521",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -54,8 +54,8 @@
    "bytes": 2844
   },
   {
-   "path": "js/s04-f25a285d24.js",
-   "bytes": 356250
+   "path": "js/s04-29cb04f35e.js",
+   "bytes": 356396
   },
   {
    "path": "js/s05-8846362e1b.js",
@@ -394,8 +394,8 @@
    "bytes": 218971
   },
   {
-   "path": "js/bundle-5df159d37e.js",
-   "bytes": 2117726
+   "path": "js/bundle-87832d01a1.js",
+   "bytes": 2119120
   },
   {
    "path": "js/bundle-a8afc0e58c.css",
