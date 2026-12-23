@@ -1,5 +1,5 @@
 {
- "build": "v519",
+ "build": "v520",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,11 +7,15 @@
  "files": [
   {
    "path": "index.html",
-   "bytes": 90605
+   "bytes": 89437
+  },
+  {
+   "path": "app.html",
+   "bytes": 89437
   },
   {
    "path": "sw.js",
-   "bytes": 2190
+   "bytes": 2221
   },
   {
    "path": "version.json",
@@ -19,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 30935
+   "bytes": 30911
   },
   {
    "path": "manifest.webmanifest",
@@ -154,20 +158,20 @@
    "bytes": 137588
   },
   {
-   "path": "js/v51-76822166f9.js",
-   "bytes": 453794
+   "path": "js/v51-0e3e286818.js",
+   "bytes": 453694
   },
   {
-   "path": "js/v51x1-188883658f.js",
-   "bytes": 201694
+   "path": "js/v51x1-372aeea469.js",
+   "bytes": 201674
   },
   {
    "path": "js/v51x2-43de2c33bf.js",
    "bytes": 237872
   },
   {
-   "path": "js/v51x3-08c6e4a17e.js",
-   "bytes": 221060
+   "path": "js/v51x3-822dec1edb.js",
+   "bytes": 212192
   },
   {
    "path": "js/v51x4-9a45ea270f.js",
@@ -258,8 +262,8 @@
    "bytes": 18229
   },
   {
-   "path": "js/p294-af26302b16.js",
-   "bytes": 21694
+   "path": "js/p294-93b15e69d0.js",
+   "bytes": 21735
   },
   {
    "path": "js/p323-2cd26acc82.js",
@@ -270,16 +274,16 @@
    "bytes": 21564
   },
   {
-   "path": "js/p337-4e194e1a4b.js",
-   "bytes": 29568
+   "path": "js/p337-ca4f929f61.js",
+   "bytes": 29100
   },
   {
-   "path": "js/p339-54ba1b3d16.js",
-   "bytes": 34514
+   "path": "js/p339-981b18f07d.js",
+   "bytes": 34282
   },
   {
-   "path": "js/p296-3af05bda8d.js",
-   "bytes": 13599
+   "path": "js/p296-8fa7b49661.js",
+   "bytes": 13640
   },
   {
    "path": "js/p297-00658e9309.js",
@@ -382,16 +386,16 @@
    "bytes": 7932
   },
   {
-   "path": "app.html",
-   "bytes": 90605
-  },
-  {
    "path": "js/bundle-22e624852a.js",
    "bytes": 68241
   },
   {
    "path": "js/bundle-521f6873ec.js",
    "bytes": 218971
+  },
+  {
+   "path": "js/bundle-5df159d37e.js",
+   "bytes": 2117726
   },
   {
    "path": "js/bundle-a8afc0e58c.css",
@@ -404,6 +408,10 @@
   {
    "path": "js/bundle-e86dca90cb.js",
    "bytes": 444080
+  },
+  {
+   "path": "js/bundle-eacb6e8193.js",
+   "bytes": 569500
   },
   {
    "path": "js/bundle-fa4f75bf53.js",
