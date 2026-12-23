@@ -83,7 +83,10 @@ out = re.sub(r'<link[^>]*rel="stylesheet"[^>]*>|<link[^>]*href="https://fonts[^>
 if 'rel="preconnect" href="https://fonts.gstatic.com"' not in out:
     out = out.replace('<head>', '<head>\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', 1)
 TOOLS=os.path.join(R,'tools')
-out=out.replace("<head>","<head><link rel=preload as=fetch href=version.json crossorigin><script id=p358>"+open(os.path.join(TOOLS,"p358.js"),encoding="utf-8").read()+"</script>",1)
+_bv=re.search(r"__BUILD__='(v\d+)'",src).group(1)
+_p358=re.sub(r"__BUILD__='v\d+'","__BUILD__='"+_bv+"'",open(os.path.join(TOOLS,"p358.js"),encoding="utf-8").read(),count=1)
+assert "__BUILD__='"+_bv+"'" in _p358, "p358 stamp sync"
+out=out.replace("<head>","<head><link rel=preload as=fetch href=version.json crossorigin><script id=p358>"+_p358+"</script>",1)
 assert "ati-gate" in out, "p358 gate missing"
 assert "serviceWorker.register" in out, "p358 SW register missing"
 # v231: التطبيق الكامل في app.html؛ وindex.html صفحة رئيسية خفيفة مُصيَّرة مسبقاً (tools/prerender.js على GitHub Actions)
