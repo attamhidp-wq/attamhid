@@ -1,5 +1,5 @@
 {
- "build": "v515",
+ "build": "v516",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,7 +7,7 @@
  "files": [
   {
    "path": "index.html",
-   "bytes": 89054
+   "bytes": 88966
   },
   {
    "path": "sw.js",
@@ -19,7 +19,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 30983
+   "bytes": 30935
   },
   {
    "path": "manifest.webmanifest",
@@ -28,6 +28,14 @@
   {
    "path": "i18n-bn.js",
    "bytes": 1194530
+  },
+  {
+   "path": "js/vendor/jspdf.umd.min.js",
+   "bytes": 364463
+  },
+  {
+   "path": "js/vendor/html2canvas.min.js",
+   "bytes": 198689
   },
   {
    "path": "js/font170-385072754f.js",
@@ -146,8 +154,8 @@
    "bytes": 137588
   },
   {
-   "path": "js/v51-e7c5429182.js",
-   "bytes": 453696
+   "path": "js/v51-76822166f9.js",
+   "bytes": 453794
   },
   {
    "path": "js/v51x1-188883658f.js",
@@ -250,8 +258,8 @@
    "bytes": 18229
   },
   {
-   "path": "js/p294-93b15e69d0.js",
-   "bytes": 21735
+   "path": "js/p294-af26302b16.js",
+   "bytes": 21694
   },
   {
    "path": "js/p323-2cd26acc82.js",
@@ -262,16 +270,16 @@
    "bytes": 21564
   },
   {
-   "path": "js/p337-acde0147fb.js",
-   "bytes": 29876
+   "path": "js/p337-4e194e1a4b.js",
+   "bytes": 29568
   },
   {
    "path": "js/p339-54ba1b3d16.js",
    "bytes": 34514
   },
   {
-   "path": "js/p296-8fa7b49661.js",
-   "bytes": 13640
+   "path": "js/p296-3af05bda8d.js",
+   "bytes": 13599
   },
   {
    "path": "js/p297-00658e9309.js",

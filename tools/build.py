@@ -129,7 +129,7 @@ except Exception as e:
 try:
     bv2 = re.search(r"__BUILD__='(v\d+)'", src).group(1)
     json.dump({'v': bv2}, open(os.path.join(R, 'version.json'), 'w'))
-    pub = [ 'index.html', 'sw.js', 'version.json', 'js/manifest.json', 'manifest.webmanifest', 'i18n-bn.js'] + files
+    pub = [ 'index.html', 'sw.js', 'version.json', 'js/manifest.json', 'manifest.webmanifest', 'i18n-bn.js', 'js/vendor/jspdf.umd.min.js', 'js/vendor/html2canvas.min.js'] + files
     man = [{'path': f, 'bytes': os.path.getsize(os.path.join(R, f))} for f in pub if os.path.exists(os.path.join(R, f))]
     assert all(m['bytes'] < 1500000 for m in man), [m for m in man if m['bytes'] >= 1500000]
     json.dump({'build': bv2, 'shell':'app.html','exclude': ['src/index.html'], 'files': man}, open(os.path.join(R, 'publish-manifest.json'), 'w'), ensure_ascii=False, indent=1)
