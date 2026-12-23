@@ -1,5 +1,5 @@
 {
- "build": "v518",
+ "build": "v519",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,7 +7,7 @@
  "files": [
   {
    "path": "index.html",
-   "bytes": 88966
+   "bytes": 90605
   },
   {
    "path": "sw.js",
@@ -380,6 +380,34 @@
   {
    "path": "js/css253-3e61acfe44.css",
    "bytes": 7932
+  },
+  {
+   "path": "app.html",
+   "bytes": 90605
+  },
+  {
+   "path": "js/bundle-22e624852a.js",
+   "bytes": 68241
+  },
+  {
+   "path": "js/bundle-521f6873ec.js",
+   "bytes": 218971
+  },
+  {
+   "path": "js/bundle-a8afc0e58c.css",
+   "bytes": 54520
+  },
+  {
+   "path": "js/bundle-be62db680b.css",
+   "bytes": 54062
+  },
+  {
+   "path": "js/bundle-e86dca90cb.js",
+   "bytes": 444080
+  },
+  {
+   "path": "js/bundle-fa4f75bf53.js",
+   "bytes": 64875
   }
  ]
 }

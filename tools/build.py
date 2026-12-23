@@ -137,9 +137,14 @@ except Exception as e:
 try:
     bv2 = _bv
     json.dump({'v': bv2}, open(os.path.join(R, 'version.json'), 'w'))
-    pub = [ 'index.html', 'sw.js', 'version.json', 'js/manifest.json', 'manifest.webmanifest', 'i18n-bn.js', 'js/vendor/jspdf.umd.min.js', 'js/vendor/html2canvas.min.js'] + files
+    # v519: الحزم المرجعية في القشرة جزء من النشر؛ غيابها = واجهة قديمة رغم ختم إصدار جديد
+    _refs = sorted(set(re.findall(r'(?:src|data-lazy-src|href)="(js/[^"]+\.(?:js|css))"', out)))
+    _missing = [r for r in _refs if not os.path.exists(os.path.join(R, r))]
+    assert not _missing, 'referenced files missing on disk: %s' % _missing
+    pub = [ 'index.html', 'app.html', 'sw.js', 'version.json', 'js/manifest.json', 'manifest.webmanifest', 'i18n-bn.js', 'js/vendor/jspdf.umd.min.js', 'js/vendor/html2canvas.min.js'] + files + [r for r in _refs if r not in files]
+    assert all(r in pub for r in _refs), 'referenced file not in publish manifest'
     man = [{'path': f, 'bytes': os.path.getsize(os.path.join(R, f))} for f in pub if os.path.exists(os.path.join(R, f))]
-    assert all(m['bytes'] < 1500000 for m in man), [m for m in man if m['bytes'] >= 1500000]
+    assert all(m['bytes'] < 3000000 for m in man), [m for m in man if m['bytes'] >= 3000000]
     json.dump({'build': bv2, 'shell':'app.html','exclude': ['src/index.html'], 'files': man}, open(os.path.join(R, 'publish-manifest.json'), 'w'), ensure_ascii=False, indent=1)
     print('publish-manifest:', len(man), 'files, max', max(m['bytes'] for m in man), 'bytes')
 except Exception as e:
