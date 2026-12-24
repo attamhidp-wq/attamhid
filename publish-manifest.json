@@ -1,5 +1,5 @@
 {
- "build": "v529",
+ "build": "v530",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -54,8 +54,8 @@
    "bytes": 2844
   },
   {
-   "path": "js/s04-6d41bce353.js",
-   "bytes": 357379
+   "path": "js/s04-7cc85eb2bf.js",
+   "bytes": 357500
   },
   {
    "path": "js/s05-8846362e1b.js",
@@ -158,8 +158,8 @@
    "bytes": 137588
   },
   {
-   "path": "js/v51-fe24c7e256.js",
-   "bytes": 453937
+   "path": "js/v51-b665fceb46.js",
+   "bytes": 454027
   },
   {
    "path": "js/v51x1-372aeea469.js",
@@ -182,8 +182,8 @@
    "bytes": 233232
   },
   {
-   "path": "js/v51x6-56fb3e2522.js",
-   "bytes": 206331
+   "path": "js/v51x6-b92d87e35b.js",
+   "bytes": 206420
   },
   {
    "path": "js/v51x7-a210aa0d36.js",
@@ -394,16 +394,16 @@
    "bytes": 218971
   },
   {
+   "path": "js/bundle-a7d559d35d.js",
+   "bytes": 2119933
+  },
+  {
    "path": "js/bundle-a8afc0e58c.css",
    "bytes": 54520
   },
   {
    "path": "js/bundle-be62db680b.css",
    "bytes": 54062
-  },
-  {
-   "path": "js/bundle-da2256a2ee.js",
-   "bytes": 2119754
   },
   {
    "path": "js/bundle-e86dca90cb.js",
