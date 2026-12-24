@@ -1,5 +1,5 @@
 {
- "build": "v527",
+ "build": "v528",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -54,8 +54,8 @@
    "bytes": 2844
   },
   {
-   "path": "js/s04-bd50826065.js",
-   "bytes": 357361
+   "path": "js/s04-8804cbd405.js",
+   "bytes": 357428
   },
   {
    "path": "js/s05-8846362e1b.js",

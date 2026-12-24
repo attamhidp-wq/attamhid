@@ -11,7 +11,7 @@ set data = data || jsonb_build_object(
   'program_name','الدبلوم العالي في اللغة العربية وآدابها',
   'progEn','Higher Diploma in Arabic Language and Literature',
   'academic','25/0102345',
-  'sid','25/0102345')
+  'sid','25/0102345','title','شهادة التخرج')
 where id='10202600012';
 
 drop function if exists public.verify_cert(text);
