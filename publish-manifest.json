@@ -1,5 +1,5 @@
 {
- "build": "v533",
+ "build": "v537",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,11 +7,11 @@
  "files": [
   {
    "path": "index.html",
-   "bytes": 89537
+   "bytes": 89564
   },
   {
    "path": "app.html",
-   "bytes": 89537
+   "bytes": 89564
   },
   {
    "path": "sw.js",
@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 30815
+   "bytes": 30965
   },
   {
    "path": "manifest.webmanifest",
@@ -54,8 +54,8 @@
    "bytes": 2844
   },
   {
-   "path": "js/s04-d4faee4a75.js",
-   "bytes": 356677
+   "path": "js/s04-74b7152475.js",
+   "bytes": 356821
   },
   {
    "path": "js/s05-8846362e1b.js",
@@ -322,11 +322,15 @@
    "bytes": 12029
   },
   {
-   "path": "js/c71-ba0477d9cd.css",
+   "path": "js/v535-97c87b41ac.js",
+   "bytes": 14918
+  },
+  {
+   "path": "js/c72-ba0477d9cd.css",
    "bytes": 44637
   },
   {
-   "path": "js/c72-a3c33a7382.css",
+   "path": "js/c73-a3c33a7382.css",
    "bytes": 7508
   },
   {
@@ -398,6 +402,10 @@
    "bytes": 2117728
   },
   {
+   "path": "js/bundle-933b3aea1d.js",
+   "bytes": 584421
+  },
+  {
    "path": "js/bundle-a8afc0e58c.css",
    "bytes": 54520
   },
@@ -408,10 +416,6 @@
   {
    "path": "js/bundle-e86dca90cb.js",
    "bytes": 444080
-  },
-  {
-   "path": "js/bundle-eacb6e8193.js",
-   "bytes": 569500
   },
   {
    "path": "js/bundle-fa4f75bf53.js",
