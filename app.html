@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><link rel="preconnect" href="https://ttuelhswxyjbjdnydmns.supabase.co" crossorigin><link rel=preload as=fetch href=version.json crossorigin><script id=p358>window.__BUILD__='v552';(function(){window.__atiKnown='';try{window.__atiKnown=localStorage.getItem('ati_latest')||''}catch(e){} var B=window.__BUILD__;try{window.__atiJumped=!!sessionStorage.getItem('ati_p358_'+B)}catch(e){window.__atiJumped=false}var st=document.createElement("style");st.id="ati-gate-css";st.textContent="body>*:not(#ati-gate){visibility:hidden!important}#ati-gate{position:fixed;inset:0;z-index:2147483647;background:#f7f5ef;color:#123;display:flex;align-items:center;justify-content:center;font:600 18px system-ui;visibility:visible!important}";document.head.appendChild(st);function ov(){}window.__atiGateObs=new MutationObserver(ov).observe(document.documentElement,{childList:true,subtree:true});if(window.__atiKnown!==B)ov();window.__atiReveal=function(){try{var k=localStorage.getItem('ati_latest')||'';var n=function(x){var m=/^v(\d+)$/.exec(x||'');return m?+m[1]:0};if(n(B)>=n(k))localStorage.setItem('ati_latest',B)}catch(e){}if(window.__atiGateObs)window.__atiGateObs.disconnect();var d=document.getElementById("ati-gate");if(d)d.remove();var s=document.getElementById("ati-gate-css");if(s)s.remove()};})();(function(){if(window.__p358)return;window.__p358=1;var B=window.__BUILD__||"",dirty=false,pend=null,checking=false;function busy(){if(/quiz|exam|test/.test(location.hash))return true;if(!dirty)return false;if(/#\/verify/.test(location.hash))return false;var a=document.activeElement;return !!(a&&a.form&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}function bar(v){if(document.getElementById("ati-upd"))return;var d=document.createElement("div");d.id="ati-upd";d.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#123;color:#fff;padding:10px;border-radius:10px;text-align:center";d.textContent="يتوفر إصدار جديد "+v+" احفظ عملك ثم حدث ";var b=document.createElement("button");b.textContent="تحديث الآن";b.onclick=function(){dirty=false;go(v)};d.appendChild(b);document.body.appendChild(d)}function num(x){var m=/^v(\d+)$/.exec(x||"");return m?parseInt(m[1],10):0}async function go(v){for(var i=0;i<8;i++){try{var u=(i%2?'index.html':'app.html')+"?_b="+v+"&t="+Date.now()+"_"+i;var r=await fetch(u,{cache:"no-store"});if(r.ok){var t=await r.text();var mm=t.match(/__BUILD__='(v[0-9]+)'/);var nb=mm?mm[1]:"";if(nb===v){try{localStorage.setItem('ati_latest',nb);sessionStorage.setItem('ati_p358_'+nb,'1')}catch(e){}document.open();document.write(t);document.close();return}}}catch(e){}await new Promise(function(z){setTimeout(z,700)})}window.__atiGateDone=1;window.__atiReveal();setTimeout(check,20000)}var retried=false;function fail(){window.__atiGateDone=1;window.__atiReveal();if(!retried){retried=true;setTimeout(check,20000)}}async function check(){if(checking)return;checking=true;try{var c=new AbortController();setTimeout(function(){c.abort()},4000);var r=await fetch("version.json?t="+Date.now(),{cache:"no-store",signal:c.signal,priority:"high"});if(!r.ok){fail();return;}var j=await r.json();var v=j&&j.v;if(v&&B&&num(v)<=num(B)){window.__atiGateDone=1;window.__atiReveal()}else if(v&&B){if(busy()){pend=v;bar(v);window.__atiGateDone=1;window.__atiReveal()}else go(v)}else fail()}catch(e){fail()}finally{checking=false}}document.addEventListener("input",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);document.addEventListener("submit",function(){dirty=false;if(pend)setTimeout(function(){if(!busy())go(pend)},800)},true);function swup(){if(navigator.serviceWorker){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})}}swup();window.addEventListener("pageshow",function(e){if(e.persisted){swup();check()}});window.addEventListener("hashchange",function(){dirty=false;if(pend&&!busy()){var v=pend;pend=null;go(v)}});function foot(){if(document.getElementById("ati-version"))return;var f=document.getElementById("ft")||document.querySelector("footer");if(!f)return;var s=document.createElement("div");s.id="ati-version";s.textContent="الإصدار "+B;f.appendChild(s)}window.__atiFootObs=new MutationObserver(foot);window.__atiFootObs.observe(document.documentElement,{childList:true,subtree:true});foot();if(window.__atiFresh||window.__atiJumped){window.__atiReveal();window.__atiGateDone=1;}check();setTimeout(function(){if(!window.__atiGateDone&&!checking){window.__atiReveal();window.__atiGateDone=1;}},12000);})();</script>
+<head><link rel="preconnect" href="https://ttuelhswxyjbjdnydmns.supabase.co" crossorigin><link rel=preload as=fetch href=version.json crossorigin><script id=p358>window.__BUILD__='v553';(function(){window.__atiKnown='';try{window.__atiKnown=localStorage.getItem('ati_latest')||''}catch(e){} var B=window.__BUILD__;try{window.__atiJumped=!!sessionStorage.getItem('ati_p358_'+B)}catch(e){window.__atiJumped=false}var st=document.createElement("style");st.id="ati-gate-css";st.textContent="body>*:not(#ati-gate){visibility:hidden!important}#ati-gate{position:fixed;inset:0;z-index:2147483647;background:#f7f5ef;color:#123;display:flex;align-items:center;justify-content:center;font:600 18px system-ui;visibility:visible!important}";document.head.appendChild(st);function ov(){}window.__atiGateObs=new MutationObserver(ov).observe(document.documentElement,{childList:true,subtree:true});if(window.__atiKnown!==B)ov();window.__atiReveal=function(){try{var k=localStorage.getItem('ati_latest')||'';var n=function(x){var m=/^v(\d+)$/.exec(x||'');return m?+m[1]:0};if(n(B)>=n(k))localStorage.setItem('ati_latest',B)}catch(e){}if(window.__atiGateObs)window.__atiGateObs.disconnect();var d=document.getElementById("ati-gate");if(d)d.remove();var s=document.getElementById("ati-gate-css");if(s)s.remove()};})();(function(){if(window.__p358)return;window.__p358=1;var B=window.__BUILD__||"",dirty=false,pend=null,checking=false;function busy(){if(/quiz|exam|test/.test(location.hash))return true;if(!dirty)return false;if(/#\/verify/.test(location.hash))return false;var a=document.activeElement;return !!(a&&a.form&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}function bar(v){if(document.getElementById("ati-upd"))return;var d=document.createElement("div");d.id="ati-upd";d.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#123;color:#fff;padding:10px;border-radius:10px;text-align:center";d.textContent="يتوفر إصدار جديد "+v+" احفظ عملك ثم حدث ";var b=document.createElement("button");b.textContent="تحديث الآن";b.onclick=function(){dirty=false;go(v)};d.appendChild(b);document.body.appendChild(d)}function num(x){var m=/^v(\d+)$/.exec(x||"");return m?parseInt(m[1],10):0}async function go(v){for(var i=0;i<8;i++){try{var u=(i%2?'index.html':'app.html')+"?_b="+v+"&t="+Date.now()+"_"+i;var r=await fetch(u,{cache:"no-store"});if(r.ok){var t=await r.text();var mm=t.match(/__BUILD__='(v[0-9]+)'/);var nb=mm?mm[1]:"";if(nb===v){try{localStorage.setItem('ati_latest',nb);sessionStorage.setItem('ati_p358_'+nb,'1')}catch(e){}document.open();document.write(t);document.close();return}}}catch(e){}await new Promise(function(z){setTimeout(z,700)})}window.__atiGateDone=1;window.__atiReveal();setTimeout(check,20000)}var retried=false;function fail(){window.__atiGateDone=1;window.__atiReveal();if(!retried){retried=true;setTimeout(check,20000)}}async function check(){if(checking)return;checking=true;try{var c=new AbortController();setTimeout(function(){c.abort()},4000);var r=await fetch("version.json?t="+Date.now(),{cache:"no-store",signal:c.signal,priority:"high"});if(!r.ok){fail();return;}var j=await r.json();var v=j&&j.v;if(v&&B&&num(v)<=num(B)){window.__atiGateDone=1;window.__atiReveal()}else if(v&&B){if(busy()){pend=v;bar(v);window.__atiGateDone=1;window.__atiReveal()}else go(v)}else fail()}catch(e){fail()}finally{checking=false}}document.addEventListener("input",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);document.addEventListener("submit",function(){dirty=false;if(pend)setTimeout(function(){if(!busy())go(pend)},800)},true);function swup(){if(navigator.serviceWorker){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})}}swup();window.addEventListener("pageshow",function(e){if(e.persisted){swup();check()}});window.addEventListener("hashchange",function(){dirty=false;if(pend&&!busy()){var v=pend;pend=null;go(v)}});function foot(){if(document.getElementById("ati-version"))return;var f=document.getElementById("ft")||document.querySelector("footer");if(!f)return;var s=document.createElement("div");s.id="ati-version";s.textContent="الإصدار "+B;f.appendChild(s)}window.__atiFootObs=new MutationObserver(foot);window.__atiFootObs.observe(document.documentElement,{childList:true,subtree:true});foot();if(window.__atiFresh||window.__atiJumped){window.__atiReveal();window.__atiGateDone=1;}check();setTimeout(function(){if(!window.__atiGateDone&&!checking){window.__atiReveal();window.__atiGateDone=1;}},12000);})();</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -544,7 +544,7 @@ var n=0,seen=new Set();function fx(v){if(typeof v!=='string'||v.length>200000||v
 function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add(o);for(var k in o){if(!Object.prototype.hasOwnProperty.call(o,k))continue;var v=o[k];if(typeof v==='string')o[k]=fx(v);else if(v&&typeof v==='object')walk(v,d+1)}}
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
-</script><script>window.__BUILD__='v552';</script><script charset="utf-8" data-lazy-src="js/s42-d17786a54d.js"></script><script>
+</script><script>window.__BUILD__='v553';</script><script charset="utf-8" data-lazy-src="js/s42-d17786a54d.js"></script><script>
 /* v100: شريط «جارٍ تحميل أحدث البيانات» أثناء التحميل الخلفي بعد الدخول */
 (function(){function bar(){try{var V5=window.V51,on=V5&&V5.sync100,b=document.getElementById('sync100');if(on&&!b){b=document.createElement('div');b.id='sync100';b.setAttribute('role','status');b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99998;background:#1A3360;color:#fff;text-align:center;padding:6px 10px;font:600 14px/1.5 system-ui,sans-serif';b.textContent='⟳ جارٍ تحميل أحدث البيانات من الخادم… · Loading the latest data…';document.body.appendChild(b)}else if(!on&&b)b.remove()}catch(e){}}
 setInterval(bar,400);try{GOH.post.push(bar)}catch(e){}})();
@@ -900,6 +900,84 @@ function tick(){wrapGo();safety();previewBar();lecturesButton();duesFix();if(cen
 setInterval(tick,1000);[50,400,1200,3000].forEach(function(t){setTimeout(tick,t)});
 window.addEventListener('hashchange',function(){setTimeout(tick,150)});
 window.__v552test={norm:norm,dedupe:dedupe,visible:visible,decision:decision,centralOf:centralOf};
+})();
+</script>
+<script id="v553">/* v553: admin dedupe actually applied (any admin + DOM rows/count), playable player, exam statement modal+blob, preview return reload */
+(function(){if(window.__v553)return;window.__v553=1;
+function esc(x){return String(x==null?'':x).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(x){return String(x||'').replace(/\([^)]*\)\s*$/,'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().toLowerCase()}
+function isAdmin(){try{return (typeof me!=='undefined'&&me&&me.r==='admin')||/#\/admin/.test(location.hash)}catch(e){return /#\/admin/.test(location.hash)}}
+function score(x){return (x.email?8:0)+(x.pid||x.nid||x.passport?4:0)+((x.docs||[]).length?2:0)+((x.grades&&Object.keys(x.grades).length)?1:0)}
+function dedupe(list){var del=[],g={},o=[];(list||[]).forEach(function(x){if(!x)return;if(x.deleted){del.push(x);return}var k=norm(x.name)+'|'+String(x.prog||x.program||'')+'|'+String(x.status||'');if(!g[k]){g[k]=x;o.push(k)}else if(score(x)>score(g[k]))g[k]=x});return del.concat(o.map(function(k){return g[k]}))}
+function vis(a){return (a||[]).filter(function(x){return x&&!x.deleted}).length}
+/* 1) Data-level: apply for ANY admin session, before render via go wrap + tick */
+function applyData(){if(!isAdmin()||typeof S==='undefined'||!S.students)return false;
+ var before=vis(S.students),clean=dedupe(S.students),after=vis(clean);
+ if(after!==before||clean.length!==S.students.length){S.students=clean;try{localStorage.setItem('tisa_proto_v1',JSON.stringify(S))}catch(e){}}
+ window.__v553sync={before:before,after:after,at:Date.now()};return after!==before}
+function wrapGo(){if(typeof go==='function'&&!go.__v553){var _g=go;var w=function(){applyData();var out=_g.apply(this,arguments);applyData();setTimeout(domFix,30);return out};w.__v553=1;try{go=w}catch(e){window.go=w}}}
+/* 2) DOM-level guarantee: hide duplicate student rows, fix count/search text */
+function domFix(){if(!/#\/admin/.test(location.hash))return;
+ var rows=[].slice.call(document.querySelectorAll('tr')).filter(function(tr){return /\b20\d{7}\b/.test(tr.textContent||'')&&tr.querySelectorAll('td').length>=2});
+ if(!rows.length)return;
+ var seen={},hidden=0;
+ rows.forEach(function(tr){var cells=[].slice.call(tr.querySelectorAll('td'));
+  var nameCell=cells.filter(function(td){return /[؀-ۿ]{3,}/.test(td.textContent||'')&&!/@/.test(td.textContent||'')})[0]||cells[0];
+  var key=norm((nameCell.textContent||'').replace(/\b20\d{7}\b/g,'').replace(/[\w.+-]+@[\w.-]+/g,''));
+  if(!key)return;
+  if(seen[key]){if(tr.style.display!=='none'){tr.style.display='none';tr.setAttribute('data-v553dup','1')}hidden++}
+  else{seen[key]=tr;if(tr.getAttribute('data-v553dup')){tr.style.display='';tr.removeAttribute('data-v553dup')}}});
+ var total=(typeof S!=='undefined'&&S.students)?vis(dedupe(S.students)):null;
+ var shown=rows.filter(function(tr){return tr.style.display!=='none'}).length;
+ var search=document.querySelector('input[type=search],input[placeholder*=بحث]');
+ var searching=search&&search.value&&search.value.trim();
+ document.querySelectorAll('body *').forEach(function(el){if(el.children.length)return;
+  var t=(el.textContent||'').trim();var m=t.match(/^(\d+)\s+من\s+(\d+)$/);if(!m)return;
+  if(total==null)return;
+  el.textContent=(searching?shown:total)+' من '+total;});
+ window.__v553dom={rows:rows.length,hidden:hidden,shown:shown,total:total};
+}
+/* 3) Player: youtube.com/embed + thumbnail/link fallback */
+function playerFix(){document.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"],iframe[src*="youtube.com/embed/"]').forEach(function(f){
+ var m=(f.getAttribute('src')||'').match(/embed\/([A-Za-z0-9_-]{6,})/);if(!m)return;var id=m[1];
+ var want='https://www.youtube.com/embed/'+id+'?rel=0';
+ if(f.getAttribute('src')!==want)f.setAttribute('src',want);
+ f.setAttribute('allow','accelerometer; autoplay; encrypted-media; picture-in-picture');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+ var box=f.parentElement;
+ if(box&&!box.parentElement.querySelector('[data-v553fb="'+id+'"]')){
+  var d=document.createElement('p');d.setAttribute('data-v553fb',id);
+  d.innerHTML='<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" style="width:160px;border-radius:8px;vertical-align:middle"> إن لم يعمل المشغّل، شاهد المحاضرة من هنا</a>';
+  box.parentElement.insertBefore(d,box.nextSibling);}})}
+/* 4) Exam statement: in-page modal preview + blob download */
+function examHtml(){var st=null;try{st=(window.V51&&V51.imp64)||(typeof me!=='undefined'&&me&&me.r==='student'?me:null)}catch(e){}
+ var name=(st&&st.name)||'',id=(st&&st.id)||'';
+ var dates='';var app=document.getElementById('app');
+ if(app){var lines=(app.innerText||'').split('\n').filter(function(l){return /اختبار|نهائي/.test(l)&&/\d{4}|\d{1,2}[\/-]\d{1,2}/.test(l)});dates=lines.slice(0,20).join('\n')}
+ return {name:name,id:id,dates:dates,
+  html:'<div dir="rtl" style="font-family:system-ui;line-height:1.9"><h2>إفادة مواعيد الاختبارات النهائية</h2><p>معهد التمهيد لتعليم اللغة العربية لغير الناطقين بها</p>'+(name?'<p>الطالب: <b>'+esc(name)+'</b>'+(id?' – <bdi dir="ltr">'+esc(id)+'</bdi>':'')+'</p>':'')+(dates?'<pre style="white-space:pre-wrap;font-family:inherit">'+esc(dates)+'</pre>':'<p>مواعيد الاختبارات النهائية معلنة في تقويم الطالب داخل البوابة، وتُعقد الاختبارات وفق التقويم الدراسي المعتمد للمعهد.</p>')+'<p>attamhid.com</p></div>'}}
+window.v553Exam=function(download){var e=examHtml();
+ if(download){var blob=new Blob(['<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>إفادة مواعيد الاختبارات</title>'+e.html],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='exam-dates-statement.html';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);window.__v553exam={downloaded:true};return}
+ var old=document.getElementById('v553exam');if(old)old.remove();
+ var o=document.createElement('div');o.id='v553exam';o.style.cssText='position:fixed;inset:0;z-index:2147482600;background:rgba(4,27,69,.55);overflow:auto;padding:18px';
+ o.innerHTML='<div style="max-width:760px;margin:0 auto;background:#fff;color:#123;border-radius:16px;padding:22px">'+e.html+'<p><button class="btn" onclick="v553Exam(true)">تنزيل الإفادة</button> <button class="btn s" onclick="document.getElementById(\'v553exam\').remove()">إغلاق</button></p></div>';
+ document.body.appendChild(o);window.__v553exam={preview:true}};
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button,a');if(!b)return;
+ var t=(b.textContent||'').trim();
+ if(/معاينة إفادة مواعيد الاختبارات/.test(t)){ev.preventDefault();ev.stopPropagation();window.v553Exam(false)}
+ else if(/تنزيل إفادة مواعيد الاختبارات/.test(t)){ev.preventDefault();ev.stopPropagation();window.v553Exam(true)}},true);
+/* 5) Preview return: reload students from server, never list 0 */
+var _exit=window.v552ExitPreview;
+window.v552ExitPreview=function(){if(_exit)_exit();
+ setTimeout(function(){applyData();
+  if(window.v552ServerStudents){try{var p=window.v552ServerStudents();if(p&&p.then)p.then(function(){applyData();try{window.__goK='';if(typeof go==='function')go()}catch(e){}setTimeout(domFix,200)})}catch(e){}}
+  try{window.__goK='';if(typeof go==='function')go()}catch(e){}
+  setTimeout(domFix,400);setTimeout(domFix,1500);},350)};
+function tick(){wrapGo();applyData();domFix();playerFix()}
+setInterval(tick,1000);[50,400,1200,3000].forEach(function(t){setTimeout(tick,t)});
+window.addEventListener('hashchange',function(){setTimeout(tick,150);setTimeout(domFix,600)});
+window.__v553test={norm:norm,dedupe:dedupe,vis:vis,applyData:applyData,domFix:domFix,examHtml:examHtml};
 })();
 </script>
 </body>
