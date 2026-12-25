@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 30965
+   "bytes": 30990
   },
   {
    "path": "manifest.webmanifest",
@@ -182,8 +182,8 @@
    "bytes": 233232
   },
   {
-   "path": "js/v51x6-11e280a21d.js",
-   "bytes": 205960
+   "path": "js/v51x6-fb4cda6686.js",
+   "bytes": 205974
   },
   {
    "path": "js/v51x7-a210aa0d36.js",
@@ -398,10 +398,6 @@
    "bytes": 218971
   },
   {
-   "path": "js/bundle-5525b323ee.js",
-   "bytes": 2117728
-  },
-  {
    "path": "js/bundle-933b3aea1d.js",
    "bytes": 584421
   },
@@ -412,6 +408,10 @@
   {
    "path": "js/bundle-be62db680b.css",
    "bytes": 54062
+  },
+  {
+   "path": "js/bundle-cff5490852.js",
+   "bytes": 2117742
   },
   {
    "path": "js/bundle-e86dca90cb.js",
