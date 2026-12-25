@@ -1,5 +1,5 @@
 {
- "build": "v541",
+ "build": "v542",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,11 +7,11 @@
  "files": [
   {
    "path": "index.html",
-   "bytes": 89843
+   "bytes": 89915
   },
   {
    "path": "app.html",
-   "bytes": 89843
+   "bytes": 89915
   },
   {
    "path": "sw.js",
@@ -23,7 +23,7 @@
   },
   {
    "path": "js/manifest.json",
-   "bytes": 31065
+   "bytes": 31140
   },
   {
    "path": "manifest.webmanifest",
@@ -326,11 +326,15 @@
    "bytes": 19662
   },
   {
-   "path": "js/c72-ba0477d9cd.css",
+   "path": "js/v542-d0136f9201.js",
+   "bytes": 3349
+  },
+  {
+   "path": "js/c73-ba0477d9cd.css",
    "bytes": 44637
   },
   {
-   "path": "js/c73-a3c33a7382.css",
+   "path": "js/c74-a3c33a7382.css",
    "bytes": 7508
   },
   {
