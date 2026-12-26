@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><link rel="preconnect" href="https://ttuelhswxyjbjdnydmns.supabase.co" crossorigin><link rel=preload as=fetch href=version.json crossorigin><script id=p358>window.__BUILD__='v557';(function(){window.__atiKnown='';try{window.__atiKnown=localStorage.getItem('ati_latest')||''}catch(e){} var B=window.__BUILD__;try{window.__atiJumped=!!sessionStorage.getItem('ati_p358_'+B)}catch(e){window.__atiJumped=false}var st=document.createElement("style");st.id="ati-gate-css";st.textContent="body>*:not(#ati-gate){visibility:hidden!important}#ati-gate{position:fixed;inset:0;z-index:2147483647;background:#f7f5ef;color:#123;display:flex;align-items:center;justify-content:center;font:600 18px system-ui;visibility:visible!important}";document.head.appendChild(st);function ov(){}window.__atiGateObs=new MutationObserver(ov).observe(document.documentElement,{childList:true,subtree:true});if(window.__atiKnown!==B)ov();window.__atiReveal=function(){try{var k=localStorage.getItem('ati_latest')||'';var n=function(x){var m=/^v(\d+)$/.exec(x||'');return m?+m[1]:0};if(n(B)>=n(k))localStorage.setItem('ati_latest',B)}catch(e){}if(window.__atiGateObs)window.__atiGateObs.disconnect();var d=document.getElementById("ati-gate");if(d)d.remove();var s=document.getElementById("ati-gate-css");if(s)s.remove()};})();(function(){if(window.__p358)return;window.__p358=1;var B=window.__BUILD__||"",dirty=false,pend=null,checking=false;function busy(){if(/quiz|exam|test/.test(location.hash))return true;if(!dirty)return false;if(/#\/verify/.test(location.hash))return false;var a=document.activeElement;return !!(a&&a.form&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}function bar(v){if(document.getElementById("ati-upd"))return;var d=document.createElement("div");d.id="ati-upd";d.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#123;color:#fff;padding:10px;border-radius:10px;text-align:center";d.textContent="يتوفر إصدار جديد "+v+" احفظ عملك ثم حدث ";var b=document.createElement("button");b.textContent="تحديث الآن";b.onclick=function(){dirty=false;go(v)};d.appendChild(b);document.body.appendChild(d)}function num(x){var m=/^v(\d+)$/.exec(x||"");return m?parseInt(m[1],10):0}async function go(v){for(var i=0;i<8;i++){try{var u=(i%2?'index.html':'app.html')+"?_b="+v+"&t="+Date.now()+"_"+i;var r=await fetch(u,{cache:"no-store"});if(r.ok){var t=await r.text();var mm=t.match(/__BUILD__='(v[0-9]+)'/);var nb=mm?mm[1]:"";if(nb===v){try{localStorage.setItem('ati_latest',nb);sessionStorage.setItem('ati_p358_'+nb,'1')}catch(e){}document.open();document.write(t);document.close();return}}}catch(e){}await new Promise(function(z){setTimeout(z,700)})}window.__atiGateDone=1;window.__atiReveal();setTimeout(check,20000)}var retried=false;function fail(){window.__atiGateDone=1;window.__atiReveal();if(!retried){retried=true;setTimeout(check,20000)}}async function check(){if(checking)return;checking=true;try{var c=new AbortController();setTimeout(function(){c.abort()},4000);var r=await fetch("version.json?t="+Date.now(),{cache:"no-store",signal:c.signal,priority:"high"});if(!r.ok){fail();return;}var j=await r.json();var v=j&&j.v;if(v&&B&&num(v)<=num(B)){window.__atiGateDone=1;window.__atiReveal()}else if(v&&B){if(busy()){pend=v;bar(v);window.__atiGateDone=1;window.__atiReveal()}else go(v)}else fail()}catch(e){fail()}finally{checking=false}}document.addEventListener("input",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);document.addEventListener("submit",function(){dirty=false;if(pend)setTimeout(function(){if(!busy())go(pend)},800)},true);function swup(){if(navigator.serviceWorker){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})}}swup();window.addEventListener("pageshow",function(e){if(e.persisted){swup();check()}});window.addEventListener("hashchange",function(){dirty=false;if(pend&&!busy()){var v=pend;pend=null;go(v)}});function foot(){if(document.getElementById("ati-version"))return;var f=document.getElementById("ft")||document.querySelector("footer");if(!f)return;var s=document.createElement("div");s.id="ati-version";s.textContent="الإصدار "+B;f.appendChild(s)}window.__atiFootObs=new MutationObserver(foot);window.__atiFootObs.observe(document.documentElement,{childList:true,subtree:true});foot();if(window.__atiFresh||window.__atiJumped){window.__atiReveal();window.__atiGateDone=1;}check();setTimeout(function(){if(!window.__atiGateDone&&!checking){window.__atiReveal();window.__atiGateDone=1;}},12000);})();</script>
+<head><link rel="preconnect" href="https://ttuelhswxyjbjdnydmns.supabase.co" crossorigin><link rel=preload as=fetch href=version.json crossorigin><script id=p358>window.__BUILD__='v558';(function(){window.__atiKnown='';try{window.__atiKnown=localStorage.getItem('ati_latest')||''}catch(e){} var B=window.__BUILD__;try{window.__atiJumped=!!sessionStorage.getItem('ati_p358_'+B)}catch(e){window.__atiJumped=false}var st=document.createElement("style");st.id="ati-gate-css";st.textContent="body>*:not(#ati-gate){visibility:hidden!important}#ati-gate{position:fixed;inset:0;z-index:2147483647;background:#f7f5ef;color:#123;display:flex;align-items:center;justify-content:center;font:600 18px system-ui;visibility:visible!important}";document.head.appendChild(st);function ov(){}window.__atiGateObs=new MutationObserver(ov).observe(document.documentElement,{childList:true,subtree:true});if(window.__atiKnown!==B)ov();window.__atiReveal=function(){try{var k=localStorage.getItem('ati_latest')||'';var n=function(x){var m=/^v(\d+)$/.exec(x||'');return m?+m[1]:0};if(n(B)>=n(k))localStorage.setItem('ati_latest',B)}catch(e){}if(window.__atiGateObs)window.__atiGateObs.disconnect();var d=document.getElementById("ati-gate");if(d)d.remove();var s=document.getElementById("ati-gate-css");if(s)s.remove()};})();(function(){if(window.__p358)return;window.__p358=1;var B=window.__BUILD__||"",dirty=false,pend=null,checking=false;function busy(){if(/quiz|exam|test/.test(location.hash))return true;if(!dirty)return false;if(/#\/verify/.test(location.hash))return false;var a=document.activeElement;return !!(a&&a.form&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}function bar(v){if(document.getElementById("ati-upd"))return;var d=document.createElement("div");d.id="ati-upd";d.style.cssText="position:fixed;bottom:12px;left:12px;right:12px;z-index:99999;background:#123;color:#fff;padding:10px;border-radius:10px;text-align:center";d.textContent="يتوفر إصدار جديد "+v+" احفظ عملك ثم حدث ";var b=document.createElement("button");b.textContent="تحديث الآن";b.onclick=function(){dirty=false;go(v)};d.appendChild(b);document.body.appendChild(d)}function num(x){var m=/^v(\d+)$/.exec(x||"");return m?parseInt(m[1],10):0}async function go(v){for(var i=0;i<8;i++){try{var u=(i%2?'index.html':'app.html')+"?_b="+v+"&t="+Date.now()+"_"+i;var r=await fetch(u,{cache:"no-store"});if(r.ok){var t=await r.text();var mm=t.match(/__BUILD__='(v[0-9]+)'/);var nb=mm?mm[1]:"";if(nb===v){try{localStorage.setItem('ati_latest',nb);sessionStorage.setItem('ati_p358_'+nb,'1')}catch(e){}document.open();document.write(t);document.close();return}}}catch(e){}await new Promise(function(z){setTimeout(z,700)})}window.__atiGateDone=1;window.__atiReveal();setTimeout(check,20000)}var retried=false;function fail(){window.__atiGateDone=1;window.__atiReveal();if(!retried){retried=true;setTimeout(check,20000)}}async function check(){if(checking)return;checking=true;try{var c=new AbortController();setTimeout(function(){c.abort()},4000);var r=await fetch("version.json?t="+Date.now(),{cache:"no-store",signal:c.signal,priority:"high"});if(!r.ok){fail();return;}var j=await r.json();var v=j&&j.v;if(v&&B&&num(v)<=num(B)){window.__atiGateDone=1;window.__atiReveal()}else if(v&&B){if(busy()){pend=v;bar(v);window.__atiGateDone=1;window.__atiReveal()}else go(v)}else fail()}catch(e){fail()}finally{checking=false}}document.addEventListener("input",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))dirty=true},true);document.addEventListener("submit",function(){dirty=false;if(pend)setTimeout(function(){if(!busy())go(pend)},800)},true);function swup(){if(navigator.serviceWorker){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(e){}}).catch(function(){})}}swup();window.addEventListener("pageshow",function(e){if(e.persisted){swup();check()}});window.addEventListener("hashchange",function(){dirty=false;if(pend&&!busy()){var v=pend;pend=null;go(v)}});function foot(){if(document.getElementById("ati-version"))return;var f=document.getElementById("ft")||document.querySelector("footer");if(!f)return;var s=document.createElement("div");s.id="ati-version";s.textContent="الإصدار "+B;f.appendChild(s)}window.__atiFootObs=new MutationObserver(foot);window.__atiFootObs.observe(document.documentElement,{childList:true,subtree:true});foot();if(window.__atiFresh||window.__atiJumped){window.__atiReveal();window.__atiGateDone=1;}check();setTimeout(function(){if(!window.__atiGateDone&&!checking){window.__atiReveal();window.__atiGateDone=1;}},12000);})();</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -544,7 +544,7 @@ var n=0,seen=new Set();function fx(v){if(typeof v!=='string'||v.length>200000||v
 function walk(o,d){if(!o||typeof o!=='object'||d>12||seen.has(o))return;seen.add(o);for(var k in o){if(!Object.prototype.hasOwnProperty.call(o,k))continue;var v=o[k];if(typeof v==='string')o[k]=fx(v);else if(v&&typeof v==='object')walk(v,d+1)}}
 walk(S,0);X.n121=1;X.n126=1;try{save()}catch(e){}if(n)console.info('v121 rename',n)}catch(e){console.warn('v121 rename',e)}})();
 try{Object.assign(EN,{'صدرت له شهادة التخرج سارية':'A valid graduation certificate has already been issued','الصورة ✓':'Photo ✓','+ صورة':'+ Photo','معاينة — غير معتمدة':'Preview — not approved'})}catch(e){}
-</script><script>window.__BUILD__='v557';</script><script charset="utf-8" data-lazy-src="js/s42-d17786a54d.js"></script><script>
+</script><script>window.__BUILD__='v558';</script><script charset="utf-8" data-lazy-src="js/s42-d17786a54d.js"></script><script>
 /* v100: شريط «جارٍ تحميل أحدث البيانات» أثناء التحميل الخلفي بعد الدخول */
 (function(){function bar(){try{var V5=window.V51,on=V5&&V5.sync100,b=document.getElementById('sync100');if(on&&!b){b=document.createElement('div');b.id='sync100';b.setAttribute('role','status');b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99998;background:#1A3360;color:#fff;text-align:center;padding:6px 10px;font:600 14px/1.5 system-ui,sans-serif';b.textContent='⟳ جارٍ تحميل أحدث البيانات من الخادم… · Loading the latest data…';document.body.appendChild(b)}else if(!on&&b)b.remove()}catch(e){}}
 setInterval(bar,400);try{GOH.post.push(bar)}catch(e){}})();
@@ -1094,7 +1094,66 @@ async function examDoc(){
  if(!html||String(html).length<80)html=fallbackHtml();
  html=String(html);
  if(!/^\s*<!DOCTYPE|^\s*<html/i.test(html))
-  html='<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إفادة مواعيد الاختبارات النهائية</title><style>body{font-family:system-ui;line-height:1.9;color:#123;margin:24px}table{border-collapse:collapse}td,th{border:1px solid #ccd6e4;padding:6px 10px}</style></head><body>'+html+'</body></html>';
+  html='<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إفادة مواعيد الاختبارات النهائية</title><style>body{font-family:system-ui;line-height:1.9;color:#123;margin:24px}table{border-collapse:collapse}td,th{border:1px solid #ccd6e4;padding:6px 10px}</style></head><body>'+html+'<script id="v558">/* v558: admin self-lectures settings via REST with timeout (sb.rpc hung, no timeout) */
+(function(){if(window.__v558)return;window.__v558=1;
+function esc(x){return String(x==null?'':x).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function central(){try{return typeof me!=='undefined'&&me&&me.r==='admin'&&(!me.unit||me.unit==='u-central')}catch(e){return false}}
+function apiBase(){try{return SB_URL}catch(e){return 'https://ttuelhswxyjbjdnydmns.supabase.co'}}
+function apiKey(){try{return SB_KEY}catch(e){return ''}}
+function authToken(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||'null');var t=v&&(v.access_token||(v.currentSession&&v.currentSession.access_token));if(t)return t}}}catch(e){}return apiKey()}
+async function rpc(name,body){
+ var c=new AbortController();var to=setTimeout(function(){c.abort()},8000);
+ try{var r=await fetch(apiBase()+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':apiKey(),'Authorization':'Bearer '+authToken(),'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal,cache:'no-store'});
+  if(!r.ok)throw new Error('REST '+r.status+' '+(await r.text()).slice(0,160));
+  var tx=await r.text();return tx?JSON.parse(tx):null;
+ }finally{clearTimeout(to)}}
+function courseKey(id){return /1101/.test(String(id))?'P23-1101':String(id)}
+var busy={};
+async function render(mount){
+ var raw=mount.getAttribute('data-course')||'';var key=courseKey(raw);
+ if(busy[key])return;busy[key]=1;
+ try{
+  var data=await rpc('v535_lectures_list',{p_course:key});
+  var lec=(data&&data.lectures)||[];var by={};lec.forEach(function(x){by[x.lecture_no]=x});
+  var linked=lec.filter(function(x){return x.lecture_no<=15&&x.youtube_url}).length;
+  var h='<h4>إدارة المحاضرات الذاتية</h4><div class="box"><p><b>المرتبطة: '+linked+' / 15</b> · القادمة: '+(15-linked)+'</p><div style="overflow:auto"><table class="tbl"><thead><tr><th>الخانة</th><th>العنوان</th><th>رابط YouTube غير المدرج</th><th>شاهدها</th><th></th></tr></thead><tbody>';
+  for(var n=1;n<=16;n++){var x=by[n]||{lecture_no:n};
+   h+='<tr><td>'+(n===16?'النهائي':n)+'</td><td><input id="v558t-'+n+'" value="'+esc(x.title||'')+'" placeholder="'+(n===16?'الاختبار النهائي':'المحاضرة '+n)+'"></td><td>'+(n===16?'<span class="mu">—</span>':'<input id="v558u-'+n+'" dir="ltr" value="'+esc(x.youtube_url||'')+'" placeholder="https://youtu.be/...">')+'</td><td>'+(n===16||x.watched_count==null?'—':x.watched_count)+'</td><td><button type="button" class="btn s" onclick="v558Save(\''+esc(key)+'\','+n+')">حفظ/تعديل</button> '+(x.youtube_url?'<a class="btn s" href="'+esc(x.youtube_url)+'" target="_blank" rel="noopener noreferrer">معاينة</a> ':'')+'<button type="button" class="btn d" onclick="v558Delete(\''+esc(key)+'\','+n+')">حذف</button></td></tr>';}
+  mount.innerHTML=h+'</tbody></table></div></div>';
+  window.__v558={course:key,slots:16,linked:linked,coming:15-linked,at:Date.now()};
+ }catch(e){
+  mount.innerHTML='<p class="msg er">تعذر تحميل إعدادات المحاضرات: '+esc(e&&e.message||e)+'</p><p><button type="button" class="btn" onclick="v558Retry(this)">إعادة المحاولة</button></p>';
+  window.__v558={course:key,error:String(e&&e.message||e)};
+ }finally{delete busy[key]}}
+window.v558Retry=function(btn){var m=btn.closest('.v539mount');if(m){m.innerHTML='<p class="mu">جارٍ تحميل إعدادات محاضرات هذا المقرر…</p>';render(m)}};
+window.v558Save=async function(key,n){
+ if(!central()){alert('إدارة المحاضرات الذاتية للإدارة المركزية فقط');return}
+ var t=document.getElementById('v558t-'+n),u=document.getElementById('v558u-'+n);
+ try{await rpc('v535_lecture_save',{p_course:key,p_no:n,p_title:t?t.value:'',p_url:u?u.value:'',p_exam:''});
+  if(typeof toast==='function')toast('حُفظت خانة المحاضرة '+n);
+  document.querySelectorAll('.v539mount').forEach(function(m){if(courseKey(m.getAttribute('data-course'))===key)render(m)});
+ }catch(e){alert('تعذر الحفظ: '+(e&&e.message||e))}};
+window.v558Delete=async function(key,n){
+ if(!central()){alert('إدارة المحاضرات الذاتية للإدارة المركزية فقط');return}
+ if(!confirm('حذف رابط وإعداد خانة '+(n===16?'الاختبار النهائي':'المحاضرة '+n)+'؟'))return;
+ try{await rpc('v535_lecture_delete',{p_course:key,p_no:n});
+  if(typeof toast==='function')toast('حُذفت الخانة');
+  document.querySelectorAll('.v539mount').forEach(function(m){if(courseKey(m.getAttribute('data-course'))===key)render(m)});
+ }catch(e){alert('تعذر الحذف: '+(e&&e.message||e))}};
+function tick(){
+ if(!central())return;
+ document.querySelectorAll('.v539mount').forEach(function(m){
+  var det=m.closest('details');
+  if(det&&!det.open)return;
+  if(/جارٍ تحميل إعدادات/.test(m.textContent||'')&&!m.dataset.v558){m.dataset.v558='1';render(m)}
+ });
+}
+setInterval(tick,700);[100,600,1500].forEach(function(t){setTimeout(tick,t)});
+document.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('v539self'))setTimeout(tick,50)},true);
+window.__v558test={courseKey:courseKey,central:central};
+})();
+</script>
+</body></html>';
  else if(!/charset/i.test(html))html=html.replace(/<head([^>]*)>/i,'<head$1><meta charset="utf-8">');
  return html;
 }
@@ -1236,7 +1295,66 @@ async function examDoc(){
  if(!html||String(html).replace(/<[^>]+>/g,'').trim().length<20)html=fallbackHtml();
  html=String(html);
  if(!/^\s*<!DOCTYPE|^\s*<html/i.test(html))
-  html='<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إفادة مواعيد الاختبارات النهائية</title><style>body{font-family:system-ui;line-height:1.9;color:#123;background:#fff;margin:24px}table{border-collapse:collapse}td,th{border:1px solid #ccd6e4;padding:6px 10px}</style></head><body>'+html+'</body></html>';
+  html='<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إفادة مواعيد الاختبارات النهائية</title><style>body{font-family:system-ui;line-height:1.9;color:#123;background:#fff;margin:24px}table{border-collapse:collapse}td,th{border:1px solid #ccd6e4;padding:6px 10px}</style></head><body>'+html+'<script id="v558">/* v558: admin self-lectures settings via REST with timeout (sb.rpc hung, no timeout) */
+(function(){if(window.__v558)return;window.__v558=1;
+function esc(x){return String(x==null?'':x).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function central(){try{return typeof me!=='undefined'&&me&&me.r==='admin'&&(!me.unit||me.unit==='u-central')}catch(e){return false}}
+function apiBase(){try{return SB_URL}catch(e){return 'https://ttuelhswxyjbjdnydmns.supabase.co'}}
+function apiKey(){try{return SB_KEY}catch(e){return ''}}
+function authToken(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||'null');var t=v&&(v.access_token||(v.currentSession&&v.currentSession.access_token));if(t)return t}}}catch(e){}return apiKey()}
+async function rpc(name,body){
+ var c=new AbortController();var to=setTimeout(function(){c.abort()},8000);
+ try{var r=await fetch(apiBase()+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':apiKey(),'Authorization':'Bearer '+authToken(),'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal,cache:'no-store'});
+  if(!r.ok)throw new Error('REST '+r.status+' '+(await r.text()).slice(0,160));
+  var tx=await r.text();return tx?JSON.parse(tx):null;
+ }finally{clearTimeout(to)}}
+function courseKey(id){return /1101/.test(String(id))?'P23-1101':String(id)}
+var busy={};
+async function render(mount){
+ var raw=mount.getAttribute('data-course')||'';var key=courseKey(raw);
+ if(busy[key])return;busy[key]=1;
+ try{
+  var data=await rpc('v535_lectures_list',{p_course:key});
+  var lec=(data&&data.lectures)||[];var by={};lec.forEach(function(x){by[x.lecture_no]=x});
+  var linked=lec.filter(function(x){return x.lecture_no<=15&&x.youtube_url}).length;
+  var h='<h4>إدارة المحاضرات الذاتية</h4><div class="box"><p><b>المرتبطة: '+linked+' / 15</b> · القادمة: '+(15-linked)+'</p><div style="overflow:auto"><table class="tbl"><thead><tr><th>الخانة</th><th>العنوان</th><th>رابط YouTube غير المدرج</th><th>شاهدها</th><th></th></tr></thead><tbody>';
+  for(var n=1;n<=16;n++){var x=by[n]||{lecture_no:n};
+   h+='<tr><td>'+(n===16?'النهائي':n)+'</td><td><input id="v558t-'+n+'" value="'+esc(x.title||'')+'" placeholder="'+(n===16?'الاختبار النهائي':'المحاضرة '+n)+'"></td><td>'+(n===16?'<span class="mu">—</span>':'<input id="v558u-'+n+'" dir="ltr" value="'+esc(x.youtube_url||'')+'" placeholder="https://youtu.be/...">')+'</td><td>'+(n===16||x.watched_count==null?'—':x.watched_count)+'</td><td><button type="button" class="btn s" onclick="v558Save(\''+esc(key)+'\','+n+')">حفظ/تعديل</button> '+(x.youtube_url?'<a class="btn s" href="'+esc(x.youtube_url)+'" target="_blank" rel="noopener noreferrer">معاينة</a> ':'')+'<button type="button" class="btn d" onclick="v558Delete(\''+esc(key)+'\','+n+')">حذف</button></td></tr>';}
+  mount.innerHTML=h+'</tbody></table></div></div>';
+  window.__v558={course:key,slots:16,linked:linked,coming:15-linked,at:Date.now()};
+ }catch(e){
+  mount.innerHTML='<p class="msg er">تعذر تحميل إعدادات المحاضرات: '+esc(e&&e.message||e)+'</p><p><button type="button" class="btn" onclick="v558Retry(this)">إعادة المحاولة</button></p>';
+  window.__v558={course:key,error:String(e&&e.message||e)};
+ }finally{delete busy[key]}}
+window.v558Retry=function(btn){var m=btn.closest('.v539mount');if(m){m.innerHTML='<p class="mu">جارٍ تحميل إعدادات محاضرات هذا المقرر…</p>';render(m)}};
+window.v558Save=async function(key,n){
+ if(!central()){alert('إدارة المحاضرات الذاتية للإدارة المركزية فقط');return}
+ var t=document.getElementById('v558t-'+n),u=document.getElementById('v558u-'+n);
+ try{await rpc('v535_lecture_save',{p_course:key,p_no:n,p_title:t?t.value:'',p_url:u?u.value:'',p_exam:''});
+  if(typeof toast==='function')toast('حُفظت خانة المحاضرة '+n);
+  document.querySelectorAll('.v539mount').forEach(function(m){if(courseKey(m.getAttribute('data-course'))===key)render(m)});
+ }catch(e){alert('تعذر الحفظ: '+(e&&e.message||e))}};
+window.v558Delete=async function(key,n){
+ if(!central()){alert('إدارة المحاضرات الذاتية للإدارة المركزية فقط');return}
+ if(!confirm('حذف رابط وإعداد خانة '+(n===16?'الاختبار النهائي':'المحاضرة '+n)+'؟'))return;
+ try{await rpc('v535_lecture_delete',{p_course:key,p_no:n});
+  if(typeof toast==='function')toast('حُذفت الخانة');
+  document.querySelectorAll('.v539mount').forEach(function(m){if(courseKey(m.getAttribute('data-course'))===key)render(m)});
+ }catch(e){alert('تعذر الحذف: '+(e&&e.message||e))}};
+function tick(){
+ if(!central())return;
+ document.querySelectorAll('.v539mount').forEach(function(m){
+  var det=m.closest('details');
+  if(det&&!det.open)return;
+  if(/جارٍ تحميل إعدادات/.test(m.textContent||'')&&!m.dataset.v558){m.dataset.v558='1';render(m)}
+ });
+}
+setInterval(tick,700);[100,600,1500].forEach(function(t){setTimeout(tick,t)});
+document.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('v539self'))setTimeout(tick,50)},true);
+window.__v558test={courseKey:courseKey,central:central};
+})();
+</script>
+</body></html>';
  else if(!/charset/i.test(html))html=html.replace(/<head([^>]*)>/i,'<head$1><meta charset="utf-8">');
  return html;
 }
@@ -1294,6 +1412,65 @@ window.__v556test={norm:norm,dedupeSearch:dedupeSearch,searchStudents:searchStud
  applySearch:applySearch,clearStaleSearchCache:clearStaleSearchCache,
  examDoc:examDoc,examBody:examBody,fallbackHtml:fallbackHtml,
  state:function(){return{total:visList().length,search:window.__v556search||null,exam:window.__v556exam||null}}};
+})();
+</script>
+<script id="v558">/* v558: admin self-lectures settings via REST with timeout (sb.rpc hung, no timeout) */
+(function(){if(window.__v558)return;window.__v558=1;
+function esc(x){return String(x==null?'':x).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function central(){try{return typeof me!=='undefined'&&me&&me.r==='admin'&&(!me.unit||me.unit==='u-central')}catch(e){return false}}
+function apiBase(){try{return SB_URL}catch(e){return 'https://ttuelhswxyjbjdnydmns.supabase.co'}}
+function apiKey(){try{return SB_KEY}catch(e){return ''}}
+function authToken(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)||'null');var t=v&&(v.access_token||(v.currentSession&&v.currentSession.access_token));if(t)return t}}}catch(e){}return apiKey()}
+async function rpc(name,body){
+ var c=new AbortController();var to=setTimeout(function(){c.abort()},8000);
+ try{var r=await fetch(apiBase()+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':apiKey(),'Authorization':'Bearer '+authToken(),'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal,cache:'no-store'});
+  if(!r.ok)throw new Error('REST '+r.status+' '+(await r.text()).slice(0,160));
+  var tx=await r.text();return tx?JSON.parse(tx):null;
+ }finally{clearTimeout(to)}}
+function courseKey(id){return /1101/.test(String(id))?'P23-1101':String(id)}
+var busy={};
+async function render(mount){
+ var raw=mount.getAttribute('data-course')||'';var key=courseKey(raw);
+ if(busy[key])return;busy[key]=1;
+ try{
+  var data=await rpc('v535_lectures_list',{p_course:key});
+  var lec=(data&&data.lectures)||[];var by={};lec.forEach(function(x){by[x.lecture_no]=x});
+  var linked=lec.filter(function(x){return x.lecture_no<=15&&x.youtube_url}).length;
+  var h='<h4>إدارة المحاضرات الذاتية</h4><div class="box"><p><b>المرتبطة: '+linked+' / 15</b> · القادمة: '+(15-linked)+'</p><div style="overflow:auto"><table class="tbl"><thead><tr><th>الخانة</th><th>العنوان</th><th>رابط YouTube غير المدرج</th><th>شاهدها</th><th></th></tr></thead><tbody>';
+  for(var n=1;n<=16;n++){var x=by[n]||{lecture_no:n};
+   h+='<tr><td>'+(n===16?'النهائي':n)+'</td><td><input id="v558t-'+n+'" value="'+esc(x.title||'')+'" placeholder="'+(n===16?'الاختبار النهائي':'المحاضرة '+n)+'"></td><td>'+(n===16?'<span class="mu">—</span>':'<input id="v558u-'+n+'" dir="ltr" value="'+esc(x.youtube_url||'')+'" placeholder="https://youtu.be/...">')+'</td><td>'+(n===16||x.watched_count==null?'—':x.watched_count)+'</td><td><button type="button" class="btn s" onclick="v558Save(\''+esc(key)+'\','+n+')">حفظ/تعديل</button> '+(x.youtube_url?'<a class="btn s" href="'+esc(x.youtube_url)+'" target="_blank" rel="noopener noreferrer">معاينة</a> ':'')+'<button type="button" class="btn d" onclick="v558Delete(\''+esc(key)+'\','+n+')">حذف</button></td></tr>';}
+  mount.innerHTML=h+'</tbody></table></div></div>';
+  window.__v558={course:key,slots:16,linked:linked,coming:15-linked,at:Date.now()};
+ }catch(e){
+  mount.innerHTML='<p class="msg er">تعذر تحميل إعدادات المحاضرات: '+esc(e&&e.message||e)+'</p><p><button type="button" class="btn" onclick="v558Retry(this)">إعادة المحاولة</button></p>';
+  window.__v558={course:key,error:String(e&&e.message||e)};
+ }finally{delete busy[key]}}
+window.v558Retry=function(btn){var m=btn.closest('.v539mount');if(m){m.innerHTML='<p class="mu">جارٍ تحميل إعدادات محاضرات هذا المقرر…</p>';render(m)}};
+window.v558Save=async function(key,n){
+ if(!central()){alert('إدارة المحاضرات الذاتية للإدارة المركزية فقط');return}
+ var t=document.getElementById('v558t-'+n),u=document.getElementById('v558u-'+n);
+ try{await rpc('v535_lecture_save',{p_course:key,p_no:n,p_title:t?t.value:'',p_url:u?u.value:'',p_exam:''});
+  if(typeof toast==='function')toast('حُفظت خانة المحاضرة '+n);
+  document.querySelectorAll('.v539mount').forEach(function(m){if(courseKey(m.getAttribute('data-course'))===key)render(m)});
+ }catch(e){alert('تعذر الحفظ: '+(e&&e.message||e))}};
+window.v558Delete=async function(key,n){
+ if(!central()){alert('إدارة المحاضرات الذاتية للإدارة المركزية فقط');return}
+ if(!confirm('حذف رابط وإعداد خانة '+(n===16?'الاختبار النهائي':'المحاضرة '+n)+'؟'))return;
+ try{await rpc('v535_lecture_delete',{p_course:key,p_no:n});
+  if(typeof toast==='function')toast('حُذفت الخانة');
+  document.querySelectorAll('.v539mount').forEach(function(m){if(courseKey(m.getAttribute('data-course'))===key)render(m)});
+ }catch(e){alert('تعذر الحذف: '+(e&&e.message||e))}};
+function tick(){
+ if(!central())return;
+ document.querySelectorAll('.v539mount').forEach(function(m){
+  var det=m.closest('details');
+  if(det&&!det.open)return;
+  if(/جارٍ تحميل إعدادات/.test(m.textContent||'')&&!m.dataset.v558){m.dataset.v558='1';render(m)}
+ });
+}
+setInterval(tick,700);[100,600,1500].forEach(function(t){setTimeout(tick,t)});
+document.addEventListener('toggle',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('v539self'))setTimeout(tick,50)},true);
+window.__v558test={courseKey:courseKey,central:central};
 })();
 </script>
 </body>
