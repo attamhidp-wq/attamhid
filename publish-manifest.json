@@ -1,5 +1,5 @@
 {
- "build": "v566",
+ "build": "v567",
  "shell": "app.html",
  "exclude": [
   "src/index.html"
@@ -7,11 +7,11 @@
  "files": [
   {
    "path": "index.html",
-   "bytes": 86151
+   "bytes": 86316
   },
   {
    "path": "app.html",
-   "bytes": 86151
+   "bytes": 86316
   },
   {
    "path": "sw.js",
