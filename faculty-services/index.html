@@ -13,7 +13,7 @@
 <p>جارٍ تحويلك إلى بوابة دخول أعضاء هيئة التدريس…</p>
 <p><a href="/#/login">اضغط هنا إن لم يتم التحويل تلقائيًا</a></p>
 <script>location.replace('/#/login');</script>
-<style id="nogold672">:root{--g:#2f5fb3!important;--gd:#6f9fd8!important}.an120 b{background:#13306b!important;color:#fff!important}.btn.g{background:#13306b!important;color:#fff!important;border-color:#13306b!important}</style><script id="ati675-fix">/* v679: dead buttons (v674 full computed-style scan every 1.5s + style observer loop froze account pages),
+<style id="nogold672">:root{--g:#2f5fb3!important;--gd:#6f9fd8!important}.an120 b{background:#13306b!important;color:#fff!important}.btn.g{background:#13306b!important;color:#fff!important;border-color:#13306b!important}</style><script id="ati675-fix">/* v680: dead buttons (v674 full computed-style scan every 1.5s + style observer loop froze account pages),
    accounts disappearing (client sync delete-diff deleted server rows + auth users + photos when local list was filtered/empty),
    login rejected with correct password (double sign-in, one generic message for every failure stage). */
 (function(){if(window.__ati675)return;window.__ati675=1;
@@ -55,7 +55,7 @@ async function login675(f){try{var u=(f.u.value||'').trim(),p=f.p.value||'';
  }catch(e){msg('تعذر إتمام الدخول الآن، أعد المحاولة بعد لحظات.');return false}}
 var ltries=0,liv=setInterval(function(){if(window.loginAny&&!window.loginAny.__ati675){window.loginAny=function(f){login675(f);return false};window.loginAny.__ati675=1;clearInterval(liv)}if(++ltries>100)clearInterval(liv)},200);
 })();</script>
-<script id="ati676-fix">/* v679: My Documents button/data. Root causes: panel returns "" when own person record is absent from local S (filtered/empty pull), own certs filtered out of local S.certs, and pv180 tab hiding can leave the documents section pv-off; result: button appears dead and no data shown. Fix: on documents-tab click / portal route, re-pull own certs+doc_requests (RLS-scoped) and own person record from server, merge (never delete), unhide documents sections, and if the native panel is still absent inject a documents section listing own issued docs (or a clear empty message, never blank). */
+<script id="ati676-fix">/* v680: My Documents button/data. Root causes: panel returns "" when own person record is absent from local S (filtered/empty pull), own certs filtered out of local S.certs, and pv180 tab hiding can leave the documents section pv-off; result: button appears dead and no data shown. Fix: on documents-tab click / portal route, re-pull own certs+doc_requests (RLS-scoped) and own person record from server, merge (never delete), unhide documents sections, and if the native panel is still absent inject a documents section listing own issued docs (or a clear empty message, never blank). */
 (function(){if(window.__ati676)return;window.__ati676=1;
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ownCerts(){try{if(typeof S==='undefined'||typeof me==='undefined'||!me)return[];var id=String(me.id||me.mid||'');return (S.certs||[]).filter(function(c){return c&&!c.revoked&&String(c.sid||'')===id||c&&!c.revoked&&String(c.uid||'')===id})}catch(e){return[]}}
