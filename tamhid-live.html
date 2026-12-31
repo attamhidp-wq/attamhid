@@ -11,5 +11,4 @@ for(var j=0;j<els.length;j++){var b=els[j],t=(b.textContent||'').trim();if(t.len
 function run(){scan();contact()}
 var t=0;function q(){if(t)return;t=setTimeout(function(){t=0;run()},200)}
 run();document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);window.addEventListener('resize',q);
-try{new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']})}catch(x){}
-setInterval(run,1500);})();</script>
+/* v685: bounded passes only; no perpetual 1.5s full computed-style scan / style-observer loop (freeze pattern) */setTimeout(run,800);setTimeout(run,2500);})();</script>
